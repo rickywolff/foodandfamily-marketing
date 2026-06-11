@@ -122,9 +122,9 @@ export default function MealPlannerTool() {
                 </Stack>
               </Card>
             ))}
-            <Card sx={{ bgcolor: (theme) => theme.app.primaryContainer, p: 3 }}>
+            <Card sx={{ bgcolor: '#EAF2F0', p: 3 }}>
               <Stack direction={{ xs: 'column', sm: 'row' }} spacing={2} sx={{ alignItems: { sm: 'center' }, justifyContent: 'space-between' }}>
-                <Typography sx={{ color: (theme) => theme.app.onPrimaryContainer, fontWeight: 800 }}>
+                <Typography sx={{ color: '#0D221D', fontWeight: 800 }}>
                   Want recipes, servings, and a shopping list connected?
                 </Typography>
                 <Button component="a" href={APP_URL} variant="contained">

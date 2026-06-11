@@ -6,7 +6,6 @@ import Button from '@mui/material/Button'
 import Link from '@mui/material/Link'
 import Stack from '@mui/material/Stack'
 import Typography from '@mui/material/Typography'
-import NextLink from 'next/link'
 import { ROUTES } from '@/lib/site'
 
 const COOKIE_KEY = 'ff_cookie_consent'
@@ -71,7 +70,7 @@ export default function CookieBanner() {
       <Stack direction={{ xs: 'column', sm: 'row' }} spacing={2} sx={{ alignItems: { sm: 'center' } }}>
         <Typography sx={{ flex: 1, fontSize: 14, lineHeight: 1.6 }}>
           We use cookies to improve your experience.{' '}
-          <Link component={NextLink} href={ROUTES.privacy} sx={{ color: '#A8D5CB', textDecoration: 'underline' }}>
+          <Link href={ROUTES.privacy} sx={{ color: '#A8D5CB', textDecoration: 'underline' }}>
             Learn more
           </Link>
           .

@@ -2,7 +2,6 @@ import Container from '@mui/material/Container'
 import Link from '@mui/material/Link'
 import Stack from '@mui/material/Stack'
 import Typography from '@mui/material/Typography'
-import NextLink from 'next/link'
 import { FOOTER_LINKS } from '@/lib/site'
 
 export default function SiteFooter() {
@@ -16,7 +15,6 @@ export default function SiteFooter() {
           {FOOTER_LINKS.map((link) => (
             <Link
               key={link.href}
-              component={link.href.startsWith('/') ? NextLink : 'a'}
               href={link.href}
               sx={{ color: 'text.secondary', fontSize: 14, fontWeight: 600 }}
             >

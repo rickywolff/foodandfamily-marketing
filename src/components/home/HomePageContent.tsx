@@ -12,7 +12,6 @@ import Container from '@mui/material/Container'
 import Stack from '@mui/material/Stack'
 import Typography from '@mui/material/Typography'
 import Image from 'next/image'
-import Link from 'next/link'
 import SiteShell from '@/components/SiteShell'
 import { APP_URL, FEATURE_CARDS, ROUTES } from '@/lib/site'
 
@@ -43,14 +42,14 @@ export default function HomePageContent() {
             <Button component="a" href={APP_URL} variant="contained" size="large">
               Get started free
             </Button>
-            <Button component={Link} href={ROUTES.pricing} variant="outlined" size="large">
+            <Button component="a" href={ROUTES.pricing} variant="outlined" size="large">
               See pricing
             </Button>
           </Stack>
         </Stack>
 
-        <Box sx={{ mt: { xs: 7, md: 9 }, border: 1, borderColor: 'divider', borderRadius: 2, boxShadow: (theme) => theme.app.shadowRaised, overflow: 'hidden' }}>
-          <Stack direction="row" spacing={1.5} sx={{ alignItems: 'center', bgcolor: (theme) => theme.app.surfaceContainerHigh, borderBottom: 1, borderColor: 'divider', px: 2, py: 1.5 }}>
+        <Box sx={{ mt: { xs: 7, md: 9 }, border: 1, borderColor: 'divider', borderRadius: 2, boxShadow: '0 2px 6px rgba(28, 25, 23, 0.10), 0 8px 24px rgba(28, 25, 23, 0.07)', overflow: 'hidden' }}>
+          <Stack direction="row" spacing={1.5} sx={{ alignItems: 'center', bgcolor: '#F2EFE9', borderBottom: 1, borderColor: 'divider', px: 2, py: 1.5 }}>
             <Stack direction="row" spacing={0.75}>
               {[0, 1, 2].map((dot) => (
                 <Box key={dot} sx={{ bgcolor: 'divider', borderRadius: '50%', height: 12, width: 12 }} />
@@ -85,7 +84,7 @@ export default function HomePageContent() {
             return (
               <Card key={feature.title} sx={{ p: 3 }}>
                 <Stack spacing={2}>
-                  <Box sx={{ alignItems: 'center', bgcolor: (theme) => theme.app.primaryContainer, borderRadius: 2, color: 'primary.main', display: 'flex', height: 44, justifyContent: 'center', width: 44 }}>
+                  <Box sx={{ alignItems: 'center', bgcolor: '#EAF2F0', borderRadius: 2, color: 'primary.main', display: 'flex', height: 44, justifyContent: 'center', width: 44 }}>
                     <Icon />
                   </Box>
                   <Typography component="h3" sx={{ color: 'text.primary', fontSize: 18, fontWeight: 800 }}>
