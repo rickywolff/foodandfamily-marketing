@@ -8,10 +8,18 @@ export default defineConfig({
     environment: 'jsdom',
     globals: true,
     setupFiles: ['./src/test/setup.ts'],
+    server: {
+      deps: {
+        inline: [/@mui[\\/]material/, /react-transition-group/],
+      },
+    },
   },
   resolve: {
     alias: {
       '@': fileURLToPath(new URL('./src', import.meta.url)),
+      'react-transition-group/TransitionGroupContext': fileURLToPath(
+        new URL('./node_modules/react-transition-group/cjs/TransitionGroupContext.js', import.meta.url),
+      ),
     },
   },
 })
