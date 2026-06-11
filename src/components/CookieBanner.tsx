@@ -1,6 +1,6 @@
 'use client'
 
-import { useEffect, useState } from 'react'
+import { useSyncExternalStore } from 'react'
 import Box from '@mui/material/Box'
 import Button from '@mui/material/Button'
 import Link from '@mui/material/Link'
@@ -10,6 +10,7 @@ import NextLink from 'next/link'
 import { ROUTES } from '@/lib/site'
 
 const COOKIE_KEY = 'ff_cookie_consent'
+const COOKIE_CHANGE_EVENT = 'ff_cookie_consent_change'
 
 function getConsentCookie() {
   if (typeof document === 'undefined') return null
@@ -25,16 +26,26 @@ function setConsentCookie(value: 'accepted' | 'declined') {
   document.cookie = `${COOKIE_KEY}=${value};expires=${expires.toUTCString()};path=/;SameSite=Lax`
 }
 
-export default function CookieBanner() {
-  const [visible, setVisible] = useState(false)
+function subscribeToConsentCookie(onStoreChange: () => void) {
+  if (typeof window === 'undefined') return () => {}
+  window.addEventListener(COOKIE_CHANGE_EVENT, onStoreChange)
+  return () => window.removeEventListener(COOKIE_CHANGE_EVENT, onStoreChange)
+}
 
-  useEffect(() => {
-    setVisible(!getConsentCookie())
-  }, [])
+function getCookieBannerSnapshot() {
+  return !getConsentCookie()
+}
+
+function getCookieBannerServerSnapshot() {
+  return false
+}
+
+export default function CookieBanner() {
+  const visible = useSyncExternalStore(subscribeToConsentCookie, getCookieBannerSnapshot, getCookieBannerServerSnapshot)
 
   function choose(value: 'accepted' | 'declined') {
     setConsentCookie(value)
-    setVisible(false)
+    window.dispatchEvent(new Event(COOKIE_CHANGE_EVENT))
   }
 
   if (!visible) return null
