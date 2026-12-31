@@ -2,7 +2,7 @@ import type { ImageMetadata } from 'astro'
 import recipesJson from '../content/recipes.json'
 
 export const APP = 'https://app.foodandfamily.app'
-export const SITE = 'https://foodandfamily.app'
+export const SITE = 'https://www.foodandfamily.app'
 /** Where every "Start free" button goes, with the page it was on. */
 export const start = (from: string) => `${APP}/signup?from=${from}`
 
