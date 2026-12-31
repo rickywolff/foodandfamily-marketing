@@ -5,5 +5,5 @@ interface Props { name: string; alt: string; sizes: string; class?: string; eage
 const { name, alt, sizes, class: classes, eager, widths = [240, 400, 640, 900, 1200], ...rest } = Astro.props
 const src = photo(name)
 ---
-<Picture src={src} alt={alt} widths={widths.filter((width) => width <= src.width)} sizes={sizes} formats={['avif', 'webp']} quality={62}
+<Picture src={src} alt={alt} widths={widths.filter((width) => width <= src.width)} sizes={sizes} formats={['avif']} fallbackFormat="webp" quality={62}
   pictureAttributes={{ style: 'display:contents' }} class={classes} loading={eager ? 'eager' : 'lazy'} fetchpriority={eager ? 'high' : undefined} decoding="async" {...rest} />

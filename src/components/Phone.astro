@@ -11,7 +11,7 @@ const { screen, alt, clip, class: classes, eager, sizes = '(min-width: 48rem) 30
 ---
 <div class:list={['phone', classes]}>
   <div>
-    <Picture src={screens[screen]} alt={alt} widths={[300, 420, 600]} sizes={sizes} formats={['avif', 'webp']} quality={70} loading={eager ? 'eager' : 'lazy'} fetchpriority={eager ? 'high' : undefined} pictureAttributes={{ style: 'display:contents' }} />
+    <Picture src={screens[screen]} alt={alt} widths={[300, 420, 600]} sizes={sizes} formats={['avif']} fallbackFormat="webp" quality={70} loading={eager ? 'eager' : 'lazy'} fetchpriority={eager ? 'high' : undefined} pictureAttributes={{ style: 'display:contents' }} />
     {clip && <video data-src={`/clips/${screen}.mp4`} muted loop playsinline preload="none" aria-hidden="true" class="opacity-0 transition-opacity duration-300"></video>}
   </div>
 </div>
