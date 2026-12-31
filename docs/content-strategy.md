@@ -8,7 +8,7 @@ There are many recipe apps and they all say the same. We don't win on claims. We
 
 1. **Own the question, not the category.** Nobody looks for a recipe app at six o'clock. They wonder what to eat tonight. Every page answers that.
 2. **Give the whole thing away.** A visitor gets the plan, the recipes and the grocery list without an account. The app is for doing it together, and for next week.
-3. **Make what an answer box can't.** Google and the assistants answer facts themselves. They can't show 57 dinners, let you tap what's in your fridge or put a week in your kitchen. So a page starts with something to do, and the facts stand beside it.
+3. **Make what an answer box can't.** Google and the assistants answer facts themselves. They can't show 63 dinners, let you tap what's in your fridge or put a week in your kitchen. So a page starts with something to do, and the facts stand beside it.
 4. **Meet people inside ChatGPT and Claude.** Show a real task from start to finish, not "AI-powered".
 5. **Move fast when a door opens.** Mealime closed on 21 October 2026. A page for its users comes before ten general articles.
 
@@ -26,7 +26,7 @@ There are many recipe apps and they all say the same. We don't win on claims. We
 | Hub | Pages under it | For whom |
 |---|---|---|
 | `/kitchen` | One page per food: dinners that use it up, how long it keeps, what to use instead | Someone with half a cabbage |
-| `/meal-plans` | Collections (family, high protein, vegetarian, later seasons) with weeks | Someone who doesn't want to think |
+| `/meal-plans` | Collections (family, high protein, vegetarian, healthy, budget, later seasons) with weeks | Someone who doesn't want to think |
 | `/recipes` | One page per recipe | Someone who searches a dish |
 | `/chatgpt-and-claude` | ChatGPT, Claude, one page per skill, MCP | People who already ask an assistant |
 | `/families`, `/meal-prep` | Audience pages, also for ads | Households, fit people |
@@ -43,10 +43,11 @@ An article is one file in `src/content/blog`, with a hub, recipes, foods, plans 
 ## Getting seen
 
 1. **Search:** Search Console from day one. Every two weeks: improve pages that show on places 5 to 20 before making new ones.
-2. **Pinterest:** a pin for each plan and recipe, from the same photos.
-3. **Directories:** Claude, ChatGPT, the MCP registry, Glama and Smithery.
-4. **Links:** an "Add to Food & Family" button for food bloggers, and weeks by coaches and creators under their own name.
-5. **Ads:** small tests on meal plan searches, straight to a matching plan. Labels in the link (`utm_…`) travel along to sign-up. Only once sign-up works for everyone. Spending is Ricky's decision.
+2. **Bing and assistants that use it:** `.github/workflows/indexnow.yml` tells them about our pages each time new content goes live.
+3. **Pinterest:** a pin for each plan and recipe, from the same photos.
+4. **Directories:** Claude, ChatGPT, the MCP registry, Glama and Smithery.
+5. **Links:** an "Add to Food & Family" button for food bloggers, and weeks by coaches and creators under their own name.
+6. **Ads:** small tests on meal plan searches, straight to a matching plan. Labels in the link (`utm_…`) travel along to sign-up. Only once sign-up works for everyone. Spending is Ricky's decision.
 
 New websites usually need months before Google sends many visitors. Ads and directories fill that time.
 
