@@ -62,7 +62,7 @@ export const PRIVACY: TextPageCopy = {
     {
       title: '4. Connecting Claude or ChatGPT',
       body: [
-        "If you connect Claude, ChatGPT or another assistant, it can read and change your recipes, meal plans, templates and shopping lists, and those of your household. It also sees the names of household members who can cook. We share only what is needed to answer the assistant's request.",
+        "If you connect Claude, ChatGPT or another assistant, it can read and change your recipes, meal plans, templates and shopping lists, and those of your household. That includes favorites, ratings, when a recipe was cooked and who cooks on which day. It can also turn on a public link to a recipe or template. It sees the names of household members who can cook and how many portions your household needs. We share only what is needed to answer the assistant's request.",
         'It does not get your list of allergies, and it cannot manage household members, your account or payments. A week that it asks us to suggest does take allergies and diets into account.',
         'We receive the requests the assistant makes, not the rest of your conversation. What the assistant does with the answers falls under the privacy policy of the company behind it.',
         'You choose whether to connect, and you can disconnect at any time in the app, under Profile.',
