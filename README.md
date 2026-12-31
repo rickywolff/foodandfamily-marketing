@@ -11,4 +11,4 @@ The website on foodandfamily.app: a static [Astro](https://astro.build) site wit
 
 ## Google Analytics and cookies
 
-`ANALYTICS` in `src/lib/site.ts` holds the measurement ID; leave it empty to switch Google off. The question is in `src/components/Cookies.astro`. Keep these true, because the privacy policy (`src/lib/legal.ts`) promises them: nothing from Google loads before a yes, the card names statistics and ads, Decline is as easy as Accept, foods people pick are never sent, and data retention in the Google account is 14 months at most.
+`ANALYTICS` in `src/lib/site.ts` holds the measurement ID; leave it empty to switch Google off. The question is in `src/components/Cookies.astro`. Keep these true, because the privacy policy (`src/lib/legal.ts`) promises them: nothing from Google loads before a yes, ads can be left out with "Only statistics", Decline is as easy as Accept, foods people pick are never sent, and data retention in the Google account is 14 months at most.
