@@ -5,7 +5,7 @@ import { ANALYTICS } from '../lib/site'
 <section id="cookie-choice" hidden data-nosnippet data-id={ANALYTICS} tabindex="-1" aria-labelledby="cookies-title"
   class="fixed inset-x-3 bottom-[max(0.75rem,env(safe-area-inset-bottom))] z-50 rounded-[1.75rem] bg-white p-5 shadow-card outline-none sm:right-auto sm:w-[25rem] sm:left-5 sm:bottom-5 sm:p-6">
   <h2 id="cookies-title" class="text-lg">May we use cookies?</h2>
-  <p class="mt-1.5 text-[0.95rem] leading-normal text-soft"><strong class="text-ink">Statistics</strong> show us which pages people use. <strong class="text-ink">Ads</strong> let Google show you ads for Food &amp; Family elsewhere, and tell us the age groups and interests of our visitors. Both use Google Analytics. <a href="/privacy#cookies" class="font-semibold text-ink underline underline-offset-3">Read more</a></p>
+  <p class="mt-1.5 text-[0.95rem] leading-normal text-soft"><strong class="text-ink">Statistics</strong> show us which pages people use. <strong class="text-ink">Ads</strong> let Google show you ads for Food &amp; Family elsewhere, and tell us the age groups, gender and interests of our visitors. Both use Google Analytics. <a href="/privacy#cookies" class="font-semibold text-ink underline underline-offset-3">Read more</a></p>
   <p data-now class="mt-2 text-[0.95rem] font-semibold empty:hidden"></p>
   <div class="mt-4 grid grid-cols-3 gap-2">
     <button type="button" class="btn small" data-choice="none">None</button>
@@ -61,6 +61,9 @@ import { ANALYTICS } from '../lib/site'
     document.head.append(script)
   }
 
+  /** Google asks for a record of every yes. Raise the number when the words on the card change. */
+  function note(answer: string) { gtag('event', 'cookie_consent', { cookie_choice: answer, card_version: '1' }) }
+
   function clear() {
     me[`ga-disable-${id}`] = true
     for (const cookie of document.cookie.split('; ')) {
@@ -79,9 +82,14 @@ import { ANALYTICS } from '../lib/site'
     box.hidden = true
     if (answer === before) return
     clear()
-    if (counting) return location.reload() // Google's script is already running with the old answer
+    if (counting) { // Google's script is already running with the old answer
+      if (answer !== 'none') sessionStorage.setItem(KEY, answer)
+      return location.reload()
+    }
     me[`ga-disable-${id}`] = false
-    if (answer !== 'none') count(answer === 'both')
+    if (answer === 'none') return
+    count(answer === 'both')
+    note(answer)
   })
 
   document.querySelector('[data-cookies]')?.addEventListener('click', () => {
@@ -105,5 +113,8 @@ import { ANALYTICS } from '../lib/site'
 
   const now = choice()
   if (!now) box.hidden = false
-  else if (now !== 'none') count(now === 'both')
+  else if (now !== 'none') {
+    count(now === 'both')
+    if (sessionStorage.getItem(KEY)) { note(now); sessionStorage.removeItem(KEY) }
+  }
 </script>
