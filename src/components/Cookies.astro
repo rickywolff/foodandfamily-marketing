@@ -5,7 +5,7 @@ import { ANALYTICS } from '../lib/site'
 <section id="cookie-choice" hidden data-nosnippet data-id={ANALYTICS} tabindex="-1" aria-labelledby="cookies-title"
   class="fixed inset-x-3 bottom-[max(0.75rem,env(safe-area-inset-bottom))] z-50 rounded-[1.75rem] bg-white p-5 shadow-card outline-none sm:right-auto sm:w-[25rem] sm:left-5 sm:bottom-5 sm:p-6">
   <h2 id="cookies-title" class="text-lg">May we use cookies?</h2>
-  <p class="mt-1.5 text-[0.95rem] leading-normal text-soft"><strong class="text-ink">Statistics</strong> show us which pages people use. <strong class="text-ink">Ads</strong> let Google show you ads for Food &amp; Family elsewhere, and tell us the age groups, gender and interests of our visitors. Both use Google Analytics. <a href="/privacy#cookies" class="font-semibold text-ink underline underline-offset-3">Read more</a></p>
+  <p class="mt-1.5 text-[0.95rem] leading-normal text-soft"><strong class="text-ink">Statistics</strong> show us which pages people use. <strong class="text-ink">Ads</strong> let Google use your visit to show you personal ads for Food &amp; Family elsewhere, and tell us the age groups, gender and interests of our visitors. Both use Google Analytics. Read <a href="/privacy#cookies" class="font-semibold text-ink underline underline-offset-3">our policy</a> and <a href="https://business.safety.google/privacy/" class="font-semibold text-ink underline underline-offset-3">how Google uses data</a>.</p>
   <p data-now class="mt-2 text-[0.95rem] font-semibold empty:hidden"></p>
   <div class="mt-4 grid grid-cols-3 gap-2">
     <button type="button" class="btn small" data-choice="none">None</button>
@@ -62,7 +62,7 @@ import { ANALYTICS } from '../lib/site'
   }
 
   /** Google asks for a record of every yes. Raise the number when the words on the card change. */
-  function note(answer: string) { gtag('event', 'cookie_consent', { cookie_choice: answer, card_version: '1' }) }
+  function note(answer: string) { gtag('event', 'cookie_consent', { cookie_choice: answer, card_version: '2' }) }
 
   function clear() {
     me[`ga-disable-${id}`] = true
