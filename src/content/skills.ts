@@ -6,7 +6,7 @@ export const skills: Skill[] = [
   {
     slug: 'plan-our-week', name: 'Plan our week', title: 'Plan your week of dinners with Claude', line: 'A week of dinners from your own recipes, with quick ones on busy days.',
     intro: 'Tell Claude which days are busy and what food has to be used up. You get a week of dinners from your own recipes, and everyone at home sees it in the app.',
-    label: "An example chat about planning a week. After a yes, the dinners are in the household's plan.",
+    label: "A chat about planning a week. After a yes, the dinners are in the household's plan.",
     chat: [
       { me: 'Plan our dinners for next week. Tuesday is busy, and the spinach has to go.' }, { say: "Here's a start, from your own recipes:" },
       { dishes: [{ key: 'palak-paneer', top: 'Mon', note: 'Uses the spinach' }, { key: 'tuna-white-bean-salad', top: 'Tue', note: '15 minutes' }, { key: 'black-bean-chili', top: 'Wed', note: 'Leftovers for Thursday' }] },
@@ -19,7 +19,7 @@ export const skills: Skill[] = [
   {
     slug: 'save-a-recipe', name: 'Save a recipe', title: 'Save a recipe from ChatGPT or Claude', line: 'Keep a recipe from the chat, with its amounts and steps.',
     intro: 'Ask Claude to save a recipe, and it’s in your app with amounts, steps and timers. From ChatGPT you can copy the text and paste it in the app.',
-    label: 'An example chat about saving a recipe. The lemon salmon traybake is saved for the household.',
+    label: 'A chat about saving a recipe. The lemon salmon traybake is saved for the household.',
     chat: [
       { me: 'That salmon with lemon and green beans sounds great. Save it for us.' }, { say: 'I wrote it out for four, with steps you can cook from:' },
       { dishes: [{ key: 'lemon-salmon-traybake', top: '45 minutes · 4 portions', note: '588 kcal · 32 g protein' }] }, { me: 'Yes, save it.' }, { done: "Saved in your household's recipes" },
@@ -31,7 +31,7 @@ export const skills: Skill[] = [
   {
     slug: 'meal-prep', name: 'Meal prep', title: 'Plan your meal prep with Claude', line: 'Several lunches from one evening of cooking.',
     intro: 'Tell Claude how many meals you need and when you cook. It picks dishes that keep well, works out the portions and plans the leftovers.',
-    label: 'An example chat about meal prep. A beef burrito bowl is cooked on Sunday and planned as leftovers for lunch.',
+    label: 'A chat about meal prep. A beef burrito bowl is cooked on Sunday and planned as leftovers for lunch.',
     chat: [
       { me: 'I cook on Sunday. Give me three lunches with at least 35 grams of protein.' }, { say: 'One pan covers it. Cook four portions:' },
       { dishes: [{ key: 'beef-burrito-bowl', top: 'Sunday · you cook', note: '39 g protein a portion' }, { key: 'beef-burrito-bowl', top: 'Mon, Tue, Wed · lunch', note: 'Leftovers, only warm up' }] }, { me: 'Perfect. And the groceries?' }, { done: 'Planned, and the groceries are on your list' },
@@ -43,7 +43,7 @@ export const skills: Skill[] = [
   {
     slug: 'cook-with-what-we-have', name: 'Cook with what we have', title: 'Ask Claude what to cook with what you have', line: 'Dinners that use the food in your fridge.',
     intro: 'Tell Claude what’s in your fridge, or send a photo. It finds dinners in your own recipes that use it, and tells you what you still need.',
-    label: 'An example chat about using up food. Egg fried rice is planned for tonight.',
+    label: 'A chat about using up food. Egg fried rice is planned for tonight.',
     chat: [
       { me: 'We have eggs, some peas and rice from yesterday. What can we make?' }, { say: 'Two of your recipes fit:' },
       { dishes: [{ key: 'egg-fried-rice', top: '25 minutes', note: 'You have almost everything' }, { key: 'keema-matar', top: '30 minutes', note: 'You still need ground beef' }] }, { me: 'Fried rice tonight!' }, { done: "Planned for tonight" },
@@ -55,7 +55,7 @@ export const skills: Skill[] = [
   {
     slug: 'shopping-list', name: 'Shopping list', title: 'Fill your shopping list with Claude', line: 'The groceries for your planned dinners, on one shared list.',
     intro: 'Ask Claude for the groceries for this week. It adds them to the list you share at home, and leaves out basics such as oil and salt.',
-    label: 'An example chat about groceries. The missing items are added to the shared shopping list.',
+    label: 'A chat about groceries. The missing items are added to the shared shopping list.',
     chat: [
       { me: 'Put the groceries for Monday to Wednesday on the list.' }, { say: 'This is what you need. I left out the oil, salt and cumin.' },
       { list: ['Spinach · 600 g', 'Paneer · 400 g', 'Canned tuna · 320 g', 'Black beans · 800 g'] }, { me: 'We have beans. Add the rest.' }, { done: 'Three things added to your shared list' },

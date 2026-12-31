@@ -1,0 +1,8 @@
+---
+// The drawn face of someone in our example household.
+import nina from '../assets/faces/nina.svg'
+import tom from '../assets/faces/tom.svg'
+interface Props { name: 'Nina' | 'Tom'; class?: string }
+const { name, class: size } = Astro.props
+---
+<img src={{ Nina: nina, Tom: tom }[name].src} alt="" width="96" height="96" class:list={['shrink-0 rounded-full object-cover', size]} />
