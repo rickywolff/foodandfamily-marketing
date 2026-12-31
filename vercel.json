@@ -11,6 +11,7 @@
     { "source": "/with/:handle", "destination": "https://app.foodandfamily.app/with/:handle", "permanent": false }
   ],
   "headers": [
-    { "source": "/(clips|_astro)/(.*)", "headers": [{ "key": "Cache-Control", "value": "public, max-age=31536000, immutable" }] }
+    { "source": "/(clips|_astro)/(.*)", "headers": [{ "key": "Cache-Control", "value": "public, max-age=31536000, immutable" }] },
+    { "source": "/recipes/(.*).json", "headers": [{ "key": "X-Robots-Tag", "value": "noindex" }] }
   ]
 }

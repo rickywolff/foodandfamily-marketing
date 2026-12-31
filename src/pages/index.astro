@@ -7,6 +7,7 @@ import Icon from '../components/Icon.astro'
 import Chat from '../components/Chat.astro'
 import { skills } from '../content/skills'
 import PlanCard from '../components/PlanCard.astro'
+import Face from '../components/Face.astro'
 import FoodPhoto from '../components/FoodPhoto.astro'
 import { foodPath, foods as guide } from '../content/kitchen'
 import { Image } from 'astro:assets'
@@ -21,7 +22,7 @@ const week = [
   { day: 'Fri', dish: 'pizza-margherita', name: 'Pizza margherita', cook: 'Tom' },
   { day: 'Sat', dish: 'bibimbap', name: 'Bibimbap', cook: 'Nina' },
   { day: 'Sun', dish: 'lasagne', name: 'Lasagne', cook: 'Tom' },
-]
+] as const
 const foods = import.meta.glob<{ default: ImageMetadata }>('../assets/ingredients/*.webp', { eager: true })
 const food = (name: string) => foods[`../assets/ingredients/${name}.webp`]!.default
 const free = ['All your recipes and photos', 'The meal plan and who cooks', 'The shared shopping list', 'Cooking mode', 'Planning with Claude', 'Everyone in your household']
@@ -52,7 +53,7 @@ const description = 'Keep your recipes, plan the week and share one shopping lis
                 <span class="block text-sm font-semibold opacity-85">{meal.day}</span>
                 <span class="block font-bold leading-tight">{meal.name}</span>
               </figcaption>
-              <span class:list={['pop absolute right-3 top-3 rounded-full px-3 py-1.5 text-xs font-bold shadow-sm', meal.cook === 'Nina' ? 'bg-green text-white' : 'bg-clay text-clay-ink']} style={`--i:${index % week.length}`}>{meal.cook} cooks</span>
+              <span class="pop absolute right-3 top-3 flex items-center gap-1.5 rounded-full bg-white p-1 pr-3 text-xs font-bold text-ink shadow-sm" style={`--i:${index % week.length}`}><Face name={meal.cook} class="size-7" />{meal.cook} cooks</span>
             </div>
           </figure>
         ))}
@@ -74,7 +75,7 @@ const description = 'Keep your recipes, plan the week and share one shopping lis
             <li class="beat flex items-center gap-4 rounded-3xl bg-white p-2.5 pr-4 shadow-[0_1px_2px_rgb(28_25_23/6%),0_6px_18px_rgb(28_25_23/5%)]" style={`--t:${index * 110}`}>
               <Photo name={meal.dish} alt="" sizes="72px" widths={[144, 216]} class="size-16 rounded-2xl object-cover md:size-[4.5rem]" />
               <span class="min-w-0 flex-1"><span class="block text-sm font-semibold text-soft">{meal.day}</span><span class="block truncate text-[1.05rem] font-bold">{meal.name}</span></span>
-              <span class:list={['beat grid size-11 shrink-0 place-items-center rounded-full font-bold', meal.cook === 'Nina' ? 'bg-green text-white' : 'bg-clay text-clay-ink']} style={`--t:${700 + index * 160}`} title={`${meal.cook} cooks`}>{meal.cook[0]}<span class="sr-only">, {meal.cook} cooks</span></span>
+              <span class="beat flex shrink-0 flex-col items-center" style={`--t:${700 + index * 160}`}><Face name={meal.cook} class="size-10" /><span class="mt-0.5 text-xs font-bold text-soft">{meal.cook}<span class="sr-only"> cooks</span></span></span>
             </li>
           ))}
         </ul>
@@ -113,7 +114,7 @@ const description = 'Keep your recipes, plan the week and share one shopping lis
           </ul>
           <a href="/chatgpt-and-claude" class="btn light mt-9">See how it works</a>
         </div>
-        <Chat chat={skills[0]!.chat} label={skills[0]!.label} dark />
+        <Chat chat={skills[0]!.chat} label={skills[0]!.label} />
       </div>
     </div>
   </section>

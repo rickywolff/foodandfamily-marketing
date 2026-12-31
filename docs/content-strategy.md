@@ -34,6 +34,8 @@ There are many recipe apps and they all say the same. We don't win on claims. We
 
 Recipes link to their foods and plans. Foods link to recipes and plans. An article always links to a food, a plan and a recipe.
 
+A new recipe goes in `src/content/recipes.json`, with its photo in `src/assets/food` and in our app's public storage under `recipes/starters`. Then its page can offer it for the app by itself. Name in `hides` what a ready-made ingredient often holds, such as wheat in smoked sausage, because the app uses it for its diet tags.
+
 A food gets a page once three of our dinners use it. A plan gets a page when it answers a different need. No pages that only swap a word.
 
 ## The blog

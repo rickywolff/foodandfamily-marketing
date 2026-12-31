@@ -3,8 +3,8 @@ import Icon from './Icon.astro'
 import Photo from './Photo.astro'
 import { recipe } from '../lib/site'
 import type { Line } from '../content/skills'
-interface Props { chat: Line[]; label: string; dark?: boolean }
-const { chat, label, dark } = Astro.props
+interface Props { chat: Line[]; label: string }
+const { chat, label } = Astro.props
 let at = 0
 const lines = chat.map((line) => { const start = at; at += 'dishes' in line ? 250 + line.dishes.length * 180 : 'me' in line ? 450 : 350; return { line, start } })
 ---
@@ -20,5 +20,4 @@ const lines = chat.map((line) => { const start = at; at += 'dishes' in line ? 25
             <div class="min-w-0"><p class="text-sm font-semibold text-soft">{dish.top}</p><p class="truncate font-bold">{recipe(dish.key).title}</p><p class="text-sm font-semibold text-green">{dish.note}</p></div>
           </div>))}</div>)}
   </div>
-  <p class:list={['mt-4 text-center text-sm', dark ? 'text-white/65' : 'text-soft']}>An example conversation</p>
 </div>
