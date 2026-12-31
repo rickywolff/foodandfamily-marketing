@@ -241,8 +241,8 @@ export const SUPPORT: TextPageCopy = {
         'Once connected, you can ask Claude or ChatGPT to save a recipe, plan your week or add to your shopping list. You need a Food & Family account.',
         [
           `Open ${APP}, go to your profile and find Claude and ChatGPT. Copy the server address: https://app.foodandfamily.app/api/mcp`,
-          'In Claude: go to Settings, Connectors, Add custom connector, and paste the address.',
-          'In ChatGPT, on the web: turn on Developer mode in Settings, then create an app with the address.',
+          'In Claude: go to Customize, then Connectors, tap Add custom connector and paste the address. On a Team or Enterprise plan, an owner adds it first.',
+          'In ChatGPT, on the web: go to Plugins, tap the plus button and Add custom MCP server, and paste the address. ChatGPT only offers this on some paid plans. On Pro it can read your recipes and plans but not save, and on Business, Enterprise and Edu an admin may have to add it.',
           'Sign in to Food & Family and tap Allow.',
         ],
         'Then try: "Save this recipe to Food & Family", "What are we eating this week?" or "Add milk and eggs to our shopping list".',
