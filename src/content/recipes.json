@@ -421,6 +421,12 @@
    "Heat the sunflower oil in a heavy pan until very hot. Press 4 balls flat with a spatula and sprinkle with half of the salt. Fry for 2 minutes, turn, and fry for 2 more minutes, until no pink is left.",
    "Lay a slice of cheddar on each burger for the last minute. Fry the other 4 the same way, without cheese.",
    "Spread the ketchup on the buns. Stack two burgers on each bun with lettuce, tomato, onion and pickles."
+  ],
+  "hides": [
+   "egg",
+   "milk",
+   "sesame",
+   "soy"
   ]
  },
  {
@@ -492,6 +498,10 @@
    "Meanwhile, warm the smoked sausage in hot water that is not boiling for 15 minutes.",
    "Drain the vegetables and keep a cup of the cooking water. Mash with the milk, butter and mustard, and add cooking water until it is as smooth as you like.",
    "Slice the smoked sausage and serve it on top."
+  ],
+  "hides": [
+   "wheat",
+   "soy"
   ]
  },
  {
@@ -652,6 +662,9 @@
    "Melt the butter in a saucepan, stir in the flour and cook for 1 minute. Whisk in the milk bit by bit and let it thicken for 4 minutes.",
    "Layer the beef sauce, lasagne sheets and white sauce in an oven dish, ending with white sauce. Tear the mozzarella over it and add the Parmesan.",
    "Bake for 30 minutes, until golden and bubbling. Let it rest for 10 minutes before you cut it."
+  ],
+  "hides": [
+   "egg"
   ]
  },
  {
@@ -876,6 +889,9 @@
    "Add the tomato passata and salt and let it bubble for 5 minutes. Stir in the spinach until it wilts.",
    "Add the fresh gnocchi straight from the pack and stir until they are covered in sauce.",
    "Tear the mozzarella over the pan and bake for 12 minutes, until bubbling and golden. Finish with the basil."
+  ],
+  "hides": [
+   "egg"
   ]
  },
  {
@@ -1111,6 +1127,9 @@
    "Heat the sunflower oil in a pan and fry the tofu for 10 minutes, turning it until all sides are golden.",
    "Grate the garlic. Whisk it with the tahini, soy sauce, rice vinegar, brown sugar and 4 tbsp of the cooking water.",
    "Cut the cucumber into thin strips and slice the spring onions. Toss the noodles in the sauce and top with the tofu, cucumber, spring onions and sesame seeds."
+  ],
+  "hides": [
+   "egg"
   ]
  },
  {
@@ -1940,6 +1959,10 @@
    "Mix the zucchini, cherry tomatoes, black olives and garlic with the olive oil and half of the salt in an oven dish. Bake for 10 minutes.",
    "Lay the cod fillet on the vegetables, sprinkle with the rest of the salt and bake for 10 minutes, until it flakes easily.",
    "Squeeze the lemon over the dish. Chop the parsley and scatter it on top."
+  ],
+  "diets": [
+   "keto",
+   "paleo"
   ]
  },
  {
@@ -1974,6 +1997,10 @@
    "Slice the zucchini and onion thinly. Fry them in the olive oil in a pan with a lid for 6 minutes. Add the spinach for 1 minute.",
    "Beat the eggs with the salt. Tear in the basil.",
    "Pour the eggs over the vegetables. Cover and cook over low heat for 8 minutes, until the top is just set. Cut into wedges."
+  ],
+  "diets": [
+   "keto",
+   "paleo"
   ]
  },
  {
@@ -2285,6 +2312,10 @@
    "Add the rest of the oil and the potatoes. Cook for 10 minutes, turning them now and then, until golden at the edges.",
    "Add the onion and cabbage and cook for 5 minutes. Pour in the stock, add the salt, put a lid on and cook for 8 minutes, until the potatoes are soft.",
    "Take off the lid. Stir in the mustard and the sausage and cook for 2 minutes, until the sausage is hot right through and the liquid is gone."
+  ],
+  "hides": [
+   "wheat",
+   "soy"
   ]
  },
  {
