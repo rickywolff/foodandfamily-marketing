@@ -15,7 +15,7 @@ import { SITE } from '../../lib/site'
     <section class="wrap pb-20 md:pb-28">
       <h2 class="text-3xl md:text-4xl"><a href={`/meal-plans/${collection.slug}`}>{collection.title}</a></h2>
       <p class="lead mt-3 max-w-2xl">{collection.intro}</p>
-      <div class="mt-8 grid gap-12 md:grid-cols-3 md:gap-6">{plans.filter((plan) => plan.collection === collection.slug).map((plan) => <PlanCard plan={plan} />)}</div>
+      <div class="mt-8 grid gap-12 md:grid-cols-3 md:gap-6">{plans.filter((plan) => plan.collection === collection.slug).map((plan) => <PlanCard plan={plan} label={false} />)}</div>
     </section>
   ))}
   <Join photo="pizza-margherita" from="meal-plans-end" title="Make it your own week." text="Swap a dinner, say who cooks, and share the shopping list with everyone at home." />

@@ -1,16 +1,25 @@
 ---
+// The last word on a page: a full-width band where dishes slowly slide by, always sharp and uncovered.
 import Photo from './Photo.astro'
-import { start } from '../lib/site'
+import { recipe, start } from '../lib/site'
 interface Props { photo: string; title: string; text: string; button?: string; from: string }
 const { photo, title, text, button = 'Start free', from } = Astro.props
+const favourites = ['chicken-tacos', 'spaghetti-pomodoro', 'teriyaki-chicken-bowl', 'pizza-margherita', 'bibimbap', 'lemon-salmon-traybake', 'smash-burgers', 'red-lentil-dal', 'fish-tacos', 'lasagne', 'greek-chickpea-salad', 'butter-chicken', 'shrimp-pad-thai', 'apple-pannenkoeken']
+// The dish of this page comes first. Fourteen of them fill screens up to 4,500 pixels wide.
+const dishes = [...new Set([photo, ...favourites])].slice(0, favourites.length).map(recipe)
 ---
-<section class="px-2 md:px-4">
-  <div class="relative isolate overflow-hidden rounded-[2.5rem] text-white md:rounded-[3.5rem]">
-    <Photo name={photo} alt="" sizes="100vw" class="zoom absolute inset-0 -z-10 size-full object-cover" />
-    <div class="bg-gradient-to-t from-black/85 to-black/35 px-6 py-24 text-center md:py-36">
-      <h2 class="title mx-auto max-w-[18ch]">{title}</h2>
-      <p class="mx-auto mt-5 max-w-md text-lg text-white/85">{text}</p>
-      <a href={start(from)} class="btn light mt-8">{button}</a>
+<section class="overflow-clip bg-green pt-16 text-white md:pt-24">
+  <div class="wrap text-center">
+    <h2 class="title mx-auto max-w-[18ch]">{title}</h2>
+    <p class="mx-auto mt-4 max-w-md text-lg leading-relaxed text-white/85">{text}</p>
+    <a href={start(from)} class="btn light mt-7">{button}</a>
+  </div>
+  <div class="mt-12 w-max pb-16 md:mt-16 md:pb-24">
+    <div class="drift slow flex">
+      {[0, 1].map((copy) => <div class="flex" aria-hidden={copy ? 'true' : undefined}>{dishes.map((dish, index) => (
+        <a href={`/recipes/${dish.key}`} tabindex={copy ? -1 : undefined} class:list={['group mr-4 block w-40 overflow-hidden rounded-[1.75rem] md:mr-6 md:w-[19rem] md:rounded-[2.25rem]', index % 2 && 'translate-y-5 md:translate-y-9']}>
+          <Photo name={dish.key} alt={dish.title} sizes="(min-width: 48rem) 24rem, 13rem" class="aspect-[4/5] w-full object-cover transition-transform duration-700 ease-out-soft group-hover:scale-105" />
+        </a>))}</div>)}
     </div>
   </div>
 </section>
