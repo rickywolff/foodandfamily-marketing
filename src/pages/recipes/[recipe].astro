@@ -8,7 +8,7 @@ import Reads from '../../components/Reads.astro'
 import Join from '../../components/Join.astro'
 import { foodIn, foodPath } from '../../content/kitchen'
 import { planPath, plans } from '../../content/plans'
-import { minutes, photo, recipes, SITE, type Recipe } from '../../lib/site'
+import { addRecipe, minutes, photo, recipes, SITE, type Recipe } from '../../lib/site'
 
 export const getStaticPaths = () => recipes.map((dish) => ({ params: { recipe: dish.key }, props: { dish } }))
 const { dish } = Astro.props as { dish: Recipe }
@@ -36,6 +36,7 @@ const facts = [[`${minutes(dish)} min`, 'total'], [`${calories}`, 'kcal'], [`${p
         <h1 class="title enter !text-[clamp(2.4rem,5.4vw,4.6rem)]">{dish.title}</h1>
         <p class="lead enter mt-5 max-w-md" style="--i:1">{dish.description}</p>
         <dl class="enter mt-8 flex flex-wrap gap-x-9 gap-y-4" style="--i:2">{facts.map(([value, name]) => <div class="flex flex-col-reverse"><dt class="text-soft">{name}</dt><dd class="text-2xl font-extrabold tracking-tight md:text-3xl">{value}</dd></div>)}</dl>
+        <div class="enter mt-8 flex flex-wrap items-center gap-x-5 gap-y-3" style="--i:3"><a href={addRecipe(dish)} class="btn">Add to my recipes</a><span class="text-soft">Free, to plan, shop and cook with</span></div>
       </div>
     </header>
     <div class="wrap grid gap-5 py-12 md:grid-cols-[1fr_1.4fr] md:py-20">
@@ -53,5 +54,5 @@ const facts = [[`${minutes(dish)} min`, 'total'], [`${calories}`, 'kcal'], [`${p
   {inPlans.length > 0 && <section class="wrap grid gap-4 pb-16">{inPlans.map((plan) => <a href={planPath(plan)} class="flex items-center justify-between gap-6 rounded-[2rem] bg-mint p-7 md:p-9"><span><span class="block font-bold text-green">This dinner is in our meal plan</span><span class="mt-1 block text-2xl font-extrabold tracking-tight">{plan.title}</span></span><Icon name="arrow" class="size-7 shrink-0 text-green" /></a>)}</section>}
   {more.length > 0 && <section class="wrap pb-20 md:pb-28"><h2 class="text-3xl md:text-4xl">More recipes you may like</h2><div class="mt-7 grid grid-cols-2 gap-x-4 gap-y-9 lg:grid-cols-4 lg:gap-x-6">{more.map((other) => <RecipeCard dish={other} />)}</div></section>}
   <Reads match={(article) => article.data.dishes.includes(dish.key)} />
-  <Join photo={dish.key} from={`${dish.key}-end`} title="Plan this dinner for your week." text="Save recipes in Food & Family, pick a day and share the groceries with everyone at home." />
+  <Join photo={dish.key} from={`${dish.key}-end`} title="Plan this dinner for your week." text="Add it to Food & Family, pick a day and share the groceries with everyone at home." href={addRecipe(dish)} button="Add to my recipes" />
 </Page>
