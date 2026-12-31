@@ -107,11 +107,12 @@ import { ANALYTICS } from '../lib/site'
     if (link) {
       const url = new URL(link.href)
       const place = link.closest('header') ? 'top bar' : link.closest('main > :last-child') ? 'closing section' : 'page'
-      gtag('event', url.pathname.startsWith('/shared/') ? 'add_week' : 'start_signup', { button_page: url.searchParams.get('from') ?? '', button_place: place, transport_type: 'beacon' })
+      gtag('event', url.pathname.startsWith('/shared/') ? 'add_week' : 'start_signup', { button_page: url.searchParams.get('from') ?? location.pathname, button_place: place, transport_type: 'beacon' })
     } else if (copy) gtag('event', copy.matches('[data-copy]') ? 'copy_server_address' : 'copy_prompt')
   })
 
   const now = choice()
+  if (!now || now === 'none') clear() // Also when an older yes has run out.
   if (!now) box.hidden = false
   else if (now !== 'none') {
     count(now === 'both')

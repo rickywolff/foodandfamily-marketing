@@ -2,8 +2,8 @@
 // The last word on a page: a full-width band where dishes slowly slide by, always sharp and uncovered.
 import Photo from './Photo.astro'
 import { recipe, start } from '../lib/site'
-interface Props { photo: string; title: string; text: string; button?: string; from: string }
-const { photo, title, text, button = 'Start free', from } = Astro.props
+interface Props { photo: string; title: string; text: string; button?: string; href?: string; from: string }
+const { photo, title, text, button = 'Start free', from, href = start(from) } = Astro.props
 const favourites = ['chicken-tacos', 'spaghetti-pomodoro', 'teriyaki-chicken-bowl', 'pizza-margherita', 'bibimbap', 'lemon-salmon-traybake', 'smash-burgers', 'red-lentil-dal', 'fish-tacos', 'lasagne', 'greek-chickpea-salad', 'butter-chicken', 'shrimp-pad-thai', 'apple-pannenkoeken']
 // The dish of this page comes first. Fourteen of them fill screens up to 4,500 pixels wide.
 const dishes = [...new Set([photo, ...favourites])].slice(0, favourites.length).map(recipe)
@@ -12,7 +12,7 @@ const dishes = [...new Set([photo, ...favourites])].slice(0, favourites.length).
   <div class="wrap text-center">
     <h2 class="title mx-auto max-w-[18ch]">{title}</h2>
     <p class="mx-auto mt-4 max-w-md text-lg leading-relaxed text-white/85">{text}</p>
-    <a href={start(from)} class="btn light mt-7">{button}</a>
+    <a href={href} class="btn light mt-7">{button}</a>
   </div>
   <div class="mt-12 w-max pb-16 md:mt-16 md:pb-24">
     <div class="drift slow flex">
