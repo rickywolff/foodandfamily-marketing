@@ -1,0 +1,224 @@
+[
+ {
+  "name": "list_spaces",
+  "title": "List spaces",
+  "reads": true,
+  "group": "Household"
+ },
+ {
+  "name": "search_recipes",
+  "title": "Search recipes",
+  "reads": true,
+  "group": "Recipes"
+ },
+ {
+  "name": "get_recipe",
+  "title": "Read a recipe",
+  "reads": true,
+  "group": "Recipes"
+ },
+ {
+  "name": "create_recipe",
+  "title": "Save a new recipe",
+  "reads": false,
+  "group": "Recipes"
+ },
+ {
+  "name": "update_recipe",
+  "title": "Edit a recipe",
+  "reads": false,
+  "group": "Recipes"
+ },
+ {
+  "name": "delete_recipe",
+  "title": "Delete a recipe",
+  "reads": false,
+  "group": "Recipes"
+ },
+ {
+  "name": "set_favorite",
+  "title": "Change favorites",
+  "reads": false,
+  "group": "Recipes"
+ },
+ {
+  "name": "rate_recipe",
+  "title": "Rate a recipe",
+  "reads": false,
+  "group": "Recipes"
+ },
+ {
+  "name": "log_cooked_recipe",
+  "title": "Mark as cooked",
+  "reads": false,
+  "group": "Recipes"
+ },
+ {
+  "name": "move_recipe",
+  "title": "Move a recipe to or from the household",
+  "reads": false,
+  "group": "Recipes"
+ },
+ {
+  "name": "set_recipe_link",
+  "title": "Share a recipe by link",
+  "reads": false,
+  "group": "Recipes"
+ },
+ {
+  "name": "add_shared_recipe",
+  "title": "Add a shared recipe",
+  "reads": false,
+  "group": "Recipes"
+ },
+ {
+  "name": "get_plan",
+  "title": "Show the meal plan",
+  "reads": true,
+  "group": "Meal plan"
+ },
+ {
+  "name": "suggest_week",
+  "title": "Suggest a week",
+  "reads": true,
+  "group": "Meal plan"
+ },
+ {
+  "name": "preview_plan",
+  "title": "Preview plan changes",
+  "reads": true,
+  "group": "Meal plan"
+ },
+ {
+  "name": "apply_plan",
+  "title": "Save plan changes",
+  "reads": false,
+  "group": "Meal plan"
+ },
+ {
+  "name": "add_planned_meal",
+  "title": "Plan one meal",
+  "reads": false,
+  "group": "Meal plan"
+ },
+ {
+  "name": "update_planned_meal",
+  "title": "Change a planned meal",
+  "reads": false,
+  "group": "Meal plan"
+ },
+ {
+  "name": "postpone_planned_meal",
+  "title": "Move a meal to the next day",
+  "reads": false,
+  "group": "Meal plan"
+ },
+ {
+  "name": "remove_planned_meal",
+  "title": "Remove a planned meal",
+  "reads": false,
+  "group": "Meal plan"
+ },
+ {
+  "name": "set_cooking_day",
+  "title": "Set who cooks on a day",
+  "reads": false,
+  "group": "Meal plan"
+ },
+ {
+  "name": "list_templates",
+  "title": "List week templates",
+  "reads": true,
+  "group": "Weeks to use again"
+ },
+ {
+  "name": "get_template",
+  "title": "Read a week template",
+  "reads": true,
+  "group": "Weeks to use again"
+ },
+ {
+  "name": "create_template",
+  "title": "Save a week template",
+  "reads": false,
+  "group": "Weeks to use again"
+ },
+ {
+  "name": "update_template",
+  "title": "Edit a week template",
+  "reads": false,
+  "group": "Weeks to use again"
+ },
+ {
+  "name": "duplicate_template",
+  "title": "Copy a week template",
+  "reads": false,
+  "group": "Weeks to use again"
+ },
+ {
+  "name": "delete_template",
+  "title": "Delete a week template",
+  "reads": false,
+  "group": "Weeks to use again"
+ },
+ {
+  "name": "set_template_link",
+  "title": "Share a week template by link",
+  "reads": false,
+  "group": "Weeks to use again"
+ },
+ {
+  "name": "add_shared_template",
+  "title": "Add a shared week template",
+  "reads": false,
+  "group": "Weeks to use again"
+ },
+ {
+  "name": "get_shopping_list",
+  "title": "Show the shopping list",
+  "reads": true,
+  "group": "Shopping list"
+ },
+ {
+  "name": "preview_shopping_changes",
+  "title": "Preview groceries for meals",
+  "reads": true,
+  "group": "Shopping list"
+ },
+ {
+  "name": "apply_shopping_changes",
+  "title": "Add groceries for meals",
+  "reads": false,
+  "group": "Shopping list"
+ },
+ {
+  "name": "add_shopping_item",
+  "title": "Add shopping items",
+  "reads": false,
+  "group": "Shopping list"
+ },
+ {
+  "name": "update_shopping_item",
+  "title": "Change a shopping item",
+  "reads": false,
+  "group": "Shopping list"
+ },
+ {
+  "name": "set_shopping_item_checked",
+  "title": "Tick or untick an item",
+  "reads": false,
+  "group": "Shopping list"
+ },
+ {
+  "name": "delete_shopping_item",
+  "title": "Remove a shopping item",
+  "reads": false,
+  "group": "Shopping list"
+ },
+ {
+  "name": "clear_checked_items",
+  "title": "Clear ticked items",
+  "reads": false,
+  "group": "Shopping list"
+ }
+]

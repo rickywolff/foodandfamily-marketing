@@ -1,0 +1,45 @@
+---
+import Page from '../../../layouts/Page.astro'
+import RecipeCard from '../../../components/RecipeCard.astro'
+import Icon from '../../../components/Icon.astro'
+import Join from '../../../components/Join.astro'
+import { collections, DAYS, planPath, plans, type Plan } from '../../../content/plans'
+import { groceries } from '../../../lib/groceries'
+import { minutes, recipe, SITE, start } from '../../../lib/site'
+
+export const getStaticPaths = () => plans.map((plan) => ({ params: { collection: plan.collection, plan: plan.slug }, props: { plan } }))
+const { plan } = Astro.props as { plan: Plan }
+const collection = collections.find((item) => item.slug === plan.collection)!
+const dishes = plan.days.map(recipe)
+const list = groceries(dishes)
+const average = (pick: (dish: (typeof dishes)[number]) => number) => Math.round(dishes.reduce((sum, dish) => sum + pick(dish), 0) / dishes.length)
+const servings = [...new Set(dishes.map((dish) => dish.servings))].sort((a, b) => a - b)
+const facts = [[`${dishes.length}`, 'dinners'], [`${Math.max(...dishes.map(minutes))} min`, 'at most'], [`${average((dish) => dish.nutrition.protein)} g`, 'protein, average'], [`${average((dish) => dish.nutrition.calories)}`, 'kcal, average']]
+const path = planPath(plan)
+---
+<Page title={`${plan.title}: meal plan with grocery list | Food & Family`} description={`${plan.line} ${dishes.length} dinners with recipes, ${average((dish) => dish.nutrition.protein)} g protein on average, and one grocery list.`} from={plan.slug}
+  crumbs={[{ name: 'Meal plans', path: '/meal-plans' }, { name: collection.name, path: `/meal-plans/${collection.slug}` }, { name: plan.title, path }]}
+  data={[{ '@type': 'ItemList', name: plan.title, description: plan.line, itemListElement: dishes.map((dish, index) => ({ '@type': 'ListItem', position: index + 1, name: dish.title, url: `${SITE}/recipes/${dish.key}` })) }]}>
+  <section class="wrap pb-12 pt-16 md:pt-24">
+    <a href={`/meal-plans/${collection.slug}`} class="enter font-bold text-green">{collection.name}</a>
+    <h1 class="display enter mt-3 max-w-[13ch]">{plan.title}</h1>
+    <p class="lead enter mt-6 max-w-xl" style="--i:1">{plan.line}</p>
+    <dl class="enter mt-8 flex flex-wrap gap-x-10 gap-y-4" style="--i:2">{facts.map(([value, name]) => <div class="flex flex-col-reverse"><dt class="text-soft">{name}</dt><dd class="text-3xl font-extrabold tracking-tight">{value}</dd></div>)}</dl>
+  </section>
+  <section class="wrap grid grid-cols-2 gap-x-4 gap-y-9 pb-16 md:grid-cols-3 lg:grid-cols-5" aria-label="The week">
+    {dishes.map((dish, index) => <div class="enter" style={`--i:${index + 2}`}><RecipeCard dish={dish} label={DAYS[index]} sizes="(min-width: 64rem) 14rem, 46vw" eager={index < 2} /></div>)}
+  </section>
+  <section class="wrap grid gap-5 pb-20 md:grid-cols-[1fr_1.3fr] md:pb-28">
+    <div class="self-start rounded-[2.25rem] bg-deep p-8 text-white md:sticky md:top-28 md:p-12">
+      <h2 class="text-3xl md:text-4xl">Why this week works</h2>
+      <ul class="mt-7 grid gap-5 text-lg leading-relaxed">{plan.why.map((line) => <li class="flex gap-3.5"><Icon name="check" class="mt-1 size-5 shrink-0 text-leaf" />{line}</li>)}</ul>
+      <a href={start(plan.slug)} class="btn light mt-10">Plan your week, free</a>
+    </div>
+    <div class="rounded-[2.25rem] bg-white p-8 shadow-card md:p-12">
+      <h2 class="text-3xl md:text-4xl">Groceries for the week</h2>
+      <p class="mt-2 text-soft">{list.length} items, added up. Recipes serve {servings.join(' or ')}.</p>
+      <ul class="mt-6 grid gap-x-10 sm:grid-cols-2">{list.map((item) => <li><label class="flex min-h-12 cursor-pointer items-center gap-3 border-b border-line py-2 has-checked:text-soft has-checked:line-through"><input type="checkbox" class="size-5 shrink-0 accent-green" /><span class="flex-1 first-letter:uppercase">{item.name}</span><span class="text-soft">{item.amount}</span></label></li>)}</ul>
+    </div>
+  </section>
+  <Join photo={dishes[0]!.key} from={`${plan.slug}-end`} title="Want this list on both your phones?" text="In Food & Family the plan fills one shared shopping list. Tick something off, and it's gone for everyone." />
+</Page>

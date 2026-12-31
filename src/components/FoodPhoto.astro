@@ -1,0 +1,8 @@
+---
+import { Picture } from 'astro:assets'
+import { foodPhoto, type Food } from '../content/kitchen'
+interface Props { food: Food; sizes: string; alt?: string; eager?: boolean; class?: string; [key: string]: unknown }
+const { food, sizes, alt = '', eager, class: classes, ...rest } = Astro.props
+---
+<Picture src={foodPhoto(food)} alt={alt} widths={[160, 320, 560, 800]} sizes={sizes} formats={['avif']} fallbackFormat="webp" quality={60} pictureAttributes={{ style: 'display:contents' }}
+  class:list={['mix-blend-multiply', classes]} loading={eager ? 'eager' : 'lazy'} fetchpriority={eager ? 'high' : undefined} decoding="async" {...rest} />

@@ -1,0 +1,105 @@
+---
+import '../styles/global.css'
+import font from '../assets/fonts/plus-jakarta-sans-latin.woff2?url'
+import Logo from '../components/Logo.astro'
+import Icon from '../components/Icon.astro'
+import { SITE, start } from '../lib/site'
+interface Props { title: string; description: string; image?: string; data?: object[]; crumbs?: { name: string; path: string }[]; from?: string }
+const { title, description, image = '/share.jpg', data = [], crumbs = [], from = 'website' } = Astro.props
+const path = Astro.url.pathname.replace(/\.html$/, '').replace(/\/index$/, '/').replace(/(.)\/$/, '$1')
+const url = SITE + (path === '/' ? '/' : path)
+const graph = [
+  { '@type': 'Organization', '@id': `${SITE}/#maker`, name: 'Food & Family', legalName: 'Wolff Software', url: `${SITE}/`, logo: `${SITE}/icon.svg` },
+  { '@type': 'WebSite', '@id': `${SITE}/#site`, name: 'Food & Family', url: `${SITE}/`, inLanguage: 'en', publisher: { '@id': `${SITE}/#maker` } },
+  ...(crumbs.length ? [{ '@type': 'BreadcrumbList', itemListElement: [{ name: 'Home', path: '/' }, ...crumbs].map((item, index) => ({ '@type': 'ListItem', position: index + 1, name: item.name, item: SITE + item.path })) }] : []),
+  ...data,
+]
+const menu = [['Meal plans', '/meal-plans'], ['Recipes', '/recipes'], ['Kitchen guide', '/kitchen'], ['ChatGPT & Claude', '/chatgpt-and-claude'], ['Pricing', '/pricing']]
+---
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>{title}</title>
+    <meta name="description" content={description} />
+    <link rel="canonical" href={url} />
+    <link rel="icon" href="/icon.svg" type="image/svg+xml" />
+    <link rel="sitemap" href="/sitemap-index.xml" />
+    <link rel="preload" href={font} as="font" type="font/woff2" crossorigin />
+    <meta name="theme-color" content="#F8F6F3" />
+    <meta property="og:type" content="website" />
+    <meta property="og:site_name" content="Food & Family" />
+    <meta property="og:title" content={title} />
+    <meta property="og:description" content={description} />
+    <meta property="og:url" content={url} />
+    <meta property="og:image" content={new URL(image, SITE).href} />
+    <meta name="twitter:card" content="summary_large_image" />
+    <script is:inline>document.documentElement.classList.add('js')</script>
+    <script is:inline type="application/ld+json" set:html={JSON.stringify({ '@context': 'https://schema.org', '@graph': graph }).replaceAll('<', '\\u003c')} />
+  </head>
+  <body>
+    <a href="#main" class="sr-only focus:not-sr-only focus:fixed focus:left-4 focus:top-4 focus:z-50 focus:rounded-full focus:bg-white focus:px-5 focus:py-3">Skip to the page</a>
+    <header class="sticky top-3 z-40 px-3 md:top-5">
+      <div class="mx-auto flex max-w-[62rem] items-center justify-between rounded-full bg-sand/85 py-2 pl-4 pr-2 shadow-[0_2px_6px_rgb(28_25_23/8%),0_12px_32px_rgb(28_25_23/8%)] backdrop-blur-xl">
+        <Logo />
+        <nav class="hidden items-center gap-1 text-[0.95rem] font-semibold md:flex" aria-label="Main">
+          {menu.map(([name, href]) => <a href={href} class="rounded-full px-3.5 py-2 transition-colors hover:bg-white">{name}</a>)}
+        </nav>
+        <div class="flex items-center gap-1">
+          <a href={start(from)} class="btn small">Start free</a>
+          <details class="menu group md:hidden">
+            <summary class="grid size-11 cursor-pointer list-none place-items-center rounded-full active:bg-white [&::-webkit-details-marker]:hidden" aria-label="Menu"><Icon name="menu" class="size-6" /></summary>
+            <nav class="absolute inset-x-3 top-[4.4rem] grid gap-1 rounded-[1.75rem] bg-white p-3 text-lg font-bold shadow-card" aria-label="Menu">
+              {menu.map(([name, href]) => <a href={href} class="rounded-2xl px-4 py-3.5 active:bg-mint">{name}</a>)}
+            </nav>
+          </details>
+        </div>
+      </div>
+    </header>
+    <main id="main"><slot /></main>
+    <footer class="wrap grid gap-10 py-16 text-[0.95rem] grid-cols-2 md:grid-cols-[1fr_auto_auto_auto] md:gap-16 [&>div]:col-span-2 md:[&>div]:col-span-1">
+      <div><Logo /><p class="mt-3 max-w-xs text-soft">Your household's shared kitchen. Made in the Netherlands by Wolff Software.</p></div>
+      <nav class="grid content-start gap-2.5 font-semibold" aria-label="Food">
+        <a href="/meal-plans">Meal plans</a><a href="/recipes">Recipes</a><a href="/kitchen">Kitchen guide</a><a href="/chatgpt-and-claude">ChatGPT &amp; Claude</a>
+      </nav>
+      <nav class="grid content-start gap-2.5 font-semibold" aria-label="The app">
+        <a href="/families">For families</a><a href="/meal-prep">For meal prep</a><a href="/mealime-alternative">Coming from Mealime</a><a href="/pricing">Pricing</a><a href="/whats-new">What's new</a>
+      </nav>
+      <nav class="grid content-start gap-2.5 font-semibold" aria-label="About">
+        <a href="/mcp">For developers</a><a href="/support">Support</a><a href="/privacy">Privacy</a><a href="/terms">Terms</a>
+      </nav>
+    </footer>
+    <script>
+      // Clips load and play only while they are on screen, and never for people who asked for less motion or data.
+      const calm = matchMedia('(prefers-reduced-motion: reduce)').matches || (navigator as Navigator & { connection?: { saveData?: boolean } }).connection?.saveData
+      const seen = new IntersectionObserver((entries) => {
+        for (const { target, isIntersecting } of entries) {
+          if (target instanceof HTMLVideoElement) {
+            if (calm) continue
+            if (isIntersecting) {
+              if (!target.src) { target.src = target.dataset.src!; target.addEventListener('playing', () => target.classList.remove('opacity-0'), { once: true }) }
+              target.play().catch(() => {})
+            } else target.pause()
+          } else if (isIntersecting) { target.classList.add('on'); seen.unobserve(target) }
+        }
+      }, { threshold: 0.15 })
+      document.querySelectorAll('.play').forEach((item) => seen.observe(item))
+      // Clips wait until the page itself is there, so they never slow down the first picture.
+      const clips = () => document.querySelectorAll('video[data-src]').forEach((item) => seen.observe(item))
+      if (document.readyState === 'complete') clips()
+      else addEventListener('load', clips, { once: true })
+      // Visitors from an ad or newsletter keep that label when they start in the app. Nothing is stored here.
+      const labels = [...new URLSearchParams(location.search)].filter(([name]) => name.startsWith('utm_'))
+      if (labels.length) document.querySelectorAll<HTMLAnchorElement>('a[href^="https://app.foodandfamily.app/signup"]').forEach((link) => {
+        const url = new URL(link.href)
+        for (const [name, value] of labels) url.searchParams.set(name, value.slice(0, 80))
+        link.href = url.href
+      })
+      const menu = document.querySelector<HTMLDetailsElement>('details.menu')
+      document.addEventListener('click', (event) => { if (menu?.open && (!menu.contains(event.target as Node) || (event.target as Element).closest('a'))) menu.open = false })
+    </script>
+    <script is:inline defer src="/_vercel/insights/script.js"></script>
+    <script is:inline defer src="/_vercel/speed-insights/script.js"></script>
+  </body>
+</html>

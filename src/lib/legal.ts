@@ -120,7 +120,7 @@ export const PRIVACY: TextPageCopy = {
     {
       title: '10. Cookies',
       body: [
-        'The app uses cookies to sign you in and keep you signed in, and keeps some data on your device so that it is fast and works without a connection. This website uses one cookie to remember your answer to the cookie question.',
+        'The app uses cookies to sign you in and keep you signed in, and keeps some data on your device so that it is fast and works without a connection. This website sets no cookies.',
         'We count visits and measure speed with Vercel, without cookies and without following you to other websites. We use no advertising cookies.',
       ],
     },

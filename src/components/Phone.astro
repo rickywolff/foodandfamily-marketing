@@ -1,0 +1,17 @@
+---
+import { Picture } from 'astro:assets'
+import plan from '../assets/app/plan.png'
+import shop from '../assets/app/shop.png'
+import recipes from '../assets/app/recipes.png'
+import cook from '../assets/app/cook.png'
+import recipe from '../assets/app/recipe.png'
+const screens = { plan, shop, recipes, cook, recipe }
+interface Props { screen: keyof typeof screens; alt: string; clip?: boolean; class?: string; eager?: boolean; sizes?: string }
+const { screen, alt, clip, class: classes, eager, sizes = '(min-width: 48rem) 300px, 62vw' } = Astro.props
+---
+<div class:list={['phone', classes]}>
+  <div>
+    <Picture src={screens[screen]} alt={alt} widths={[300, 420, 600]} sizes={sizes} formats={['avif']} fallbackFormat="webp" quality={70} loading={eager ? 'eager' : 'lazy'} fetchpriority={eager ? 'high' : undefined} pictureAttributes={{ style: 'display:contents' }} />
+    {clip && <video data-src={`/clips/${screen}.mp4`} muted loop playsinline preload="none" aria-hidden="true" class="opacity-0 transition-opacity duration-300"></video>}
+  </div>
+</div>

@@ -1,0 +1,40 @@
+---
+// The page for one kind of household: a promise, three moments in the app, weeks that fit and a way in.
+import Page from '../layouts/Page.astro'
+import Icon from './Icon.astro'
+import Join from './Join.astro'
+import Phone from './Phone.astro'
+import Photo from './Photo.astro'
+import PlanCard from './PlanCard.astro'
+import { plans } from '../content/plans'
+import { recipe, start } from '../lib/site'
+interface Moment { title: string; text: string; screen: 'plan' | 'shop' | 'recipes' | 'cook'; alt: string }
+interface Props { path: string; name: string; title: string; description: string; heading: string; intro: string; hero: string; collection: string; weeks: string; weeksText: string; moments: Moment[]; extras: [string, string][]; end: [string, string, string] }
+const { path, name, title, description, heading, intro, hero, collection, weeks, weeksText, moments, extras, end } = Astro.props
+const from = path.slice(1)
+---
+<Page title={title} description={description} from={from} crumbs={[{ name, path }]}>
+  <section class="px-2 pt-3 md:px-4">
+    <div class="relative isolate grid min-h-[82svh] items-end overflow-hidden rounded-[2.5rem] text-white md:rounded-[3.5rem]">
+      <Photo name={hero} alt={recipe(hero).title} eager sizes="100vw" class="absolute inset-0 -z-10 size-full object-cover" />
+      <div class="bg-gradient-to-t from-black/85 via-black/45 to-transparent px-6 pb-12 pt-64 md:px-16 md:pb-20">
+        <h1 class="display enter max-w-[13ch] !text-[clamp(2.8rem,7.4vw,6.4rem)]">{heading}</h1>
+        <p class="enter mt-5 max-w-xl text-lg leading-relaxed text-white/85 md:text-xl" style="--i:1">{intro}</p>
+        <div class="enter mt-8 flex flex-wrap gap-3" style="--i:2"><a href={start(from)} class="btn light">Start free</a><a href="#weeks" class="btn !bg-white/15 backdrop-blur-md">See a week</a></div>
+      </div>
+    </div>
+  </section>
+  {moments.map((moment, index) => (
+    <section class="wrap grid items-center gap-9 pt-20 md:grid-cols-2 md:gap-20 md:pt-32">
+      <div class:list={['rounded-[2.5rem] bg-mint pt-10 md:pt-14', index % 2 && 'md:order-2 !bg-clay/45']}><div class="h-[26rem] overflow-hidden md:h-[31rem]"><Phone screen={moment.screen} clip alt={moment.alt} class="mx-auto w-[62vw] max-w-[18.5rem]" /></div></div>
+      <div class="rise"><h2 class="title">{moment.title}</h2><p class="lead mt-5 max-w-md">{moment.text}</p></div>
+    </section>
+  ))}
+  <section id="weeks" class="wrap pt-24 md:pt-36">
+    <h2 class="title rise">{weeks}</h2><p class="lead mt-4 max-w-xl">{weeksText}</p>
+    <div class="mt-10 grid gap-12 md:grid-cols-3 md:gap-6">{plans.filter((plan) => plan.collection === collection).map((plan) => <PlanCard plan={plan} />)}</div>
+    <a href={`/meal-plans/${collection}`} class="btn quiet mt-10">More like this <Icon name="arrow" /></a>
+  </section>
+  <section class="wrap py-24 md:py-36"><dl class="grid gap-10 md:grid-cols-3 md:gap-12">{extras.map(([term, text]) => <div><dt class="text-2xl font-extrabold tracking-tight">{term}</dt><dd class="mt-2 text-lg leading-relaxed text-soft">{text}</dd></div>)}</dl></section>
+  <Join photo={end[0]} from={`${from}-end`} title={end[1]} text={end[2]} />
+</Page>

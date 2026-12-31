@@ -1,0 +1,55 @@
+---
+import { getImage } from 'astro:assets'
+import Page from '../../layouts/Page.astro'
+import Photo from '../../components/Photo.astro'
+import RecipeCard from '../../components/RecipeCard.astro'
+import Icon from '../../components/Icon.astro'
+import Join from '../../components/Join.astro'
+import { foodIn, foodPath } from '../../content/kitchen'
+import { planPath, plans } from '../../content/plans'
+import { minutes, photo, recipes, SITE, type Recipe } from '../../lib/site'
+
+export const getStaticPaths = () => recipes.map((dish) => ({ params: { recipe: dish.key }, props: { dish } }))
+const { dish } = Astro.props as { dish: Recipe }
+const path = `/recipes/${dish.key}`
+const inPlans = plans.filter((plan) => plan.days.includes(dish.key))
+const more = recipes.filter((other) => other.key !== dish.key && other.cuisine === dish.cuisine).slice(0, 4)
+const src = photo(dish.key)
+const pictures = await Promise.all([[1, 1], [4, 3], [16, 9]].map(async ([w, h]) => { const width = Math.min(1200, src.width, Math.floor(src.height * (w! / h!))); return SITE + (await getImage({ src, width, height: Math.round((width * h!) / w!), fit: 'cover', format: 'jpeg' })).src }))
+const time = (value: number) => `PT${value}M`
+const { calories, protein, carbs, fat, fiber, sugar } = dish.nutrition
+const facts = [[`${minutes(dish)} min`, 'total'], [`${calories}`, 'kcal'], [`${protein} g`, 'protein'], [`${dish.servings}`, 'portions']]
+---
+<Page title={`${dish.title}: ${minutes(dish)} minutes, ${protein} g protein | Food & Family`} description={`${dish.description} Ready in ${minutes(dish)} minutes, with ${calories} kcal and ${protein} g protein a portion.`} image={pictures[1]!.replace(SITE, '')} from={dish.key}
+  crumbs={[{ name: 'Recipes', path: '/recipes' }, { name: dish.title, path }]}
+  data={[{
+    '@type': 'Recipe', name: dish.title, description: dish.description, image: pictures, author: { '@type': 'Organization', name: 'Food & Family', url: `${SITE}/` }, datePublished: '2026-12-31', url: SITE + path, inLanguage: 'en',
+    prepTime: time(dish.prep), cookTime: time(dish.cook), totalTime: time(minutes(dish)), recipeYield: `${dish.servings} servings`, recipeCategory: dish.meal, ...(['american', 'brazilian', 'dutch', 'indian', 'italian', 'mediterranean', 'mexican', 'asian'].includes(dish.cuisine) && { recipeCuisine: dish.cuisine }),
+    recipeIngredient: dish.ingredients, recipeInstructions: dish.steps.map((text, index) => ({ '@type': 'HowToStep', position: index + 1, text })),
+    nutrition: { '@type': 'NutritionInformation', calories: `${calories} calories`, proteinContent: `${protein} g`, carbohydrateContent: `${carbs} g`, fatContent: `${fat} g`, fiberContent: `${fiber} g`, sugarContent: `${sugar} g` },
+  }]}>
+  <article>
+    <header class="wrap grid items-center gap-8 pt-8 md:grid-cols-2 md:gap-14 md:pt-14">
+      <div class="aspect-[4/3] overflow-hidden rounded-[2.25rem] bg-sand md:order-2 md:aspect-square"><Photo name={dish.key} alt={dish.title} sizes="(min-width: 48rem) 36rem, 95vw" eager style={`view-transition-name:photo-${dish.key}`} class="size-full object-cover" /></div>
+      <div>
+        <h1 class="title enter !text-[clamp(2.4rem,5.4vw,4.6rem)]">{dish.title}</h1>
+        <p class="lead enter mt-5 max-w-md" style="--i:1">{dish.description}</p>
+        <dl class="enter mt-8 flex flex-wrap gap-x-9 gap-y-4" style="--i:2">{facts.map(([value, name]) => <div class="flex flex-col-reverse"><dt class="text-soft">{name}</dt><dd class="text-2xl font-extrabold tracking-tight md:text-3xl">{value}</dd></div>)}</dl>
+      </div>
+    </header>
+    <div class="wrap grid gap-5 py-12 md:grid-cols-[1fr_1.4fr] md:py-20">
+      <section class="self-start rounded-[2.25rem] bg-white p-7 shadow-card md:sticky md:top-28 md:p-10">
+        <h2 class="text-3xl">Ingredients</h2><p class="mt-1 text-soft">For {dish.servings}</p>
+        <ul class="mt-4">{dish.ingredients.map((line) => { const food = foodIn(line); return <li class="border-b border-line py-3 last:border-0">{food ? <a href={foodPath(food)} class="underline decoration-line underline-offset-4 hover:decoration-green">{line}</a> : line}</li> })}</ul>
+      </section>
+      <section class="px-1 md:px-10 md:pt-8">
+        <h2 class="text-3xl">Method</h2>
+        <ol class="mt-6 grid gap-8">{dish.steps.map((step, index) => <li class="flex gap-5"><span class="grid size-10 shrink-0 place-items-center rounded-full bg-mint font-extrabold text-green">{index + 1}</span><p class="pt-1 text-xl leading-relaxed">{step}</p></li>)}</ol>
+        <p class="mt-10 text-sm text-soft">We made this recipe and its photo with the help of AI. Calories and protein are estimates per portion.</p>
+      </section>
+    </div>
+  </article>
+  {inPlans.length > 0 && <section class="wrap pb-16">{inPlans.map((plan) => <a href={planPath(plan)} class="flex items-center justify-between gap-6 rounded-[2rem] bg-mint p-7 md:p-9"><span><span class="block font-bold text-green">Part of a week of dinners</span><span class="mt-1 block text-2xl font-extrabold tracking-tight">{plan.title}</span></span><Icon name="arrow" class="size-7 shrink-0 text-green" /></a>)}</section>}
+  {more.length > 0 && <section class="wrap pb-20 md:pb-28"><h2 class="text-3xl md:text-4xl">More like this</h2><div class="mt-7 grid grid-cols-2 gap-x-4 gap-y-9 lg:grid-cols-4 lg:gap-x-6">{more.map((other) => <RecipeCard dish={other} />)}</div></section>}
+  <Join photo={dish.key} from={`${dish.key}-end`} title="Cooking this for more people?" text="Save it in Food & Family, plan it for a day and share the groceries with everyone at home." />
+</Page>

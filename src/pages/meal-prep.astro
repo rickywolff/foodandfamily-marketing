@@ -1,0 +1,13 @@
+---
+import Audience from '../components/Audience.astro'
+---
+<Audience path="/meal-prep" name="For meal prep" title="Meal prep planner with calories and protein | Food & Family" description="Cook once and plan the leftovers for the days after. Calories and protein for every portion, high-protein weeks and one grocery list. Free to use."
+  heading="Cook once. Eat well all week." intro="Hit your protein without standing in the kitchen every evening. Plan what you cook, and give the leftovers a day." hero="teriyaki-chicken-bowl" collection="high-protein"
+  moments={[
+    { title: 'Leftovers are part of the plan.', text: 'Cook six portions on Sunday and put the rest on Monday and Tuesday. The groceries are for six, not for three times two.', screen: 'plan', alt: 'The meal plan with leftovers on their own day' },
+    { title: 'Protein on every plate.', text: 'Each recipe shows calories, protein, carbs and fat for one portion. Change the portions and the ingredients follow.', screen: 'recipes', alt: 'Recipes with calories and protein' },
+    { title: 'Shop once.', text: 'The whole prep on one list, added up and sorted by part of the shop.', screen: 'shop', alt: 'The shopping list, sorted by part of the shop' },
+  ]}
+  weeks="At least 35 grams a portion." weeksText="Normal food from a normal shop. Look inside without an account."
+  extras={[['Your household can eat along', 'Same dish, different portions. Nobody needs a separate dinner.'], ['Honest numbers', 'Calories and protein are estimates per portion. Good enough to plan with, not a medical diet.'], ['Ask your assistant', 'Tell Claude you want four lunches from one evening of cooking, and see them in your plan.']]}
+  end={['beef-burrito-bowl', 'Next week’s lunches start on Sunday.', 'Pick one dish, cook double and plan the rest.']} />

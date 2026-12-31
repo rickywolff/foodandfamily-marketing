@@ -1,0 +1,2212 @@
+[
+ {
+  "key": "spaghetti-pomodoro",
+  "title": "Spaghetti al pomodoro",
+  "description": "Silky tomato sauce with garlic and plenty of basil, ready while the pasta boils.",
+  "cuisine": "italian",
+  "meal": "dinner",
+  "kids": true,
+  "meatless": true,
+  "prep": 5,
+  "cook": 20,
+  "servings": 4,
+  "nutrition": {
+   "calories": 530,
+   "protein": 15,
+   "carbs": 80,
+   "fat": 16,
+   "fiber": 6,
+   "sugar": 9
+  },
+  "ingredients": [
+   "400 g spaghetti",
+   "4 tbsp olive oil",
+   "3 cloves garlic",
+   "800 g canned tomatoes",
+   "1 bunch basil",
+   "1 tsp salt"
+  ],
+  "steps": [
+   "Slice the garlic. Warm the olive oil in a wide pan over low heat and cook the garlic for 2 minutes, until it smells sweet but stays pale.",
+   "Add the canned tomatoes and the salt. Crush the tomatoes with a spoon and simmer for 15 minutes.",
+   "Meanwhile, boil the spaghetti in plenty of salted water until just firm. Keep a cup of the cooking water.",
+   "Toss the spaghetti through the sauce with a splash of cooking water for 1 minute. Tear the basil over it and serve."
+  ]
+ },
+ {
+  "key": "mushroom-risotto",
+  "title": "Creamy mushroom risotto",
+  "description": "Golden mushrooms and slow-stirred rice, finished with butter and Parmesan.",
+  "cuisine": "italian",
+  "meal": "dinner",
+  "kids": false,
+  "meatless": true,
+  "prep": 10,
+  "cook": 30,
+  "servings": 4,
+  "nutrition": {
+   "calories": 512,
+   "protein": 16,
+   "carbs": 68,
+   "fat": 20,
+   "fiber": 3,
+   "sugar": 5
+  },
+  "ingredients": [
+   "500 g mushrooms",
+   "1 onion",
+   "2 cloves garlic",
+   "2 tbsp olive oil",
+   "300 g risotto rice",
+   "1.2 l vegetable stock",
+   "40 g butter",
+   "60 g Parmesan",
+   "1 tbsp lemon juice"
+  ],
+  "steps": [
+   "Slice the mushrooms and finely chop the onion and garlic. Keep the vegetable stock hot in a small pan.",
+   "Heat half of the olive oil in a wide pan. Fry the mushrooms over high heat for 6 minutes, until golden, and set them aside.",
+   "Fry the onion and garlic in the rest of the olive oil for 4 minutes. Add the risotto rice and stir for 1 minute.",
+   "Add the stock one ladle at a time and keep stirring. Wait with the next ladle until the last one is absorbed. This takes about 18 minutes.",
+   "Take the pan off the heat. Stir in the butter, Parmesan, lemon juice and mushrooms, and let it rest for 2 minutes."
+  ]
+ },
+ {
+  "key": "teriyaki-chicken-bowl",
+  "title": "Teriyaki chicken rice bowl",
+  "description": "Sticky, glossy chicken over warm rice, with crisp cucumber and carrot.",
+  "cuisine": "asian",
+  "meal": "dinner",
+  "kids": true,
+  "meatless": false,
+  "prep": 15,
+  "cook": 20,
+  "servings": 4,
+  "nutrition": {
+   "calories": 578,
+   "protein": 43,
+   "carbs": 82,
+   "fat": 9,
+   "fiber": 3,
+   "sugar": 13
+  },
+  "ingredients": [
+   "600 g chicken breast",
+   "300 g rice",
+   "1 tbsp sunflower oil",
+   "80 ml soy sauce",
+   "3 tbsp brown sugar",
+   "2 cloves garlic",
+   "1 tbsp ginger",
+   "1 tbsp cornstarch",
+   "1 cucumber",
+   "2 carrots",
+   "1 tbsp sesame seeds"
+  ],
+  "steps": [
+   "Cook the rice. Grate the garlic and ginger. Slice the cucumber and cut the carrots into thin strips.",
+   "Mix the soy sauce, brown sugar, garlic, ginger and cornstarch with 100 ml water.",
+   "Cut the chicken breast into cubes. Heat the sunflower oil in a pan and fry the chicken for 8 minutes, until golden and cooked through.",
+   "Pour in the sauce and let it bubble for 2 minutes, until thick and shiny.",
+   "Divide the rice over four bowls. Top with the chicken, cucumber and carrots, and sprinkle with the sesame seeds."
+  ]
+ },
+ {
+  "key": "egg-fried-rice",
+  "title": "Vegetable fried rice with egg",
+  "description": "The best thing that can happen to leftover rice, on the table in 25 minutes.",
+  "cuisine": "asian",
+  "meal": "dinner",
+  "kids": true,
+  "meatless": true,
+  "prep": 10,
+  "cook": 15,
+  "servings": 4,
+  "nutrition": {
+   "calories": 510,
+   "protein": 17,
+   "carbs": 73,
+   "fat": 17,
+   "fiber": 5,
+   "sugar": 5
+  },
+  "ingredients": [
+   "300 g rice",
+   "4 eggs",
+   "2 carrots",
+   "200 g peas",
+   "4 spring onions",
+   "2 cloves garlic",
+   "1 tbsp ginger",
+   "3 tbsp sunflower oil",
+   "3 tbsp soy sauce"
+  ],
+  "steps": [
+   "Cook the rice and spread it on a plate to cool, or use rice from yesterday.",
+   "Dice the carrots, slice the spring onions and grate the garlic and ginger. Beat the eggs.",
+   "Heat 1 tbsp sunflower oil in a wok. Scramble the eggs for 1 minute and take them out.",
+   "Heat the rest of the sunflower oil over high heat. Fry the carrots for 3 minutes, then add the peas, garlic and ginger for 1 minute.",
+   "Add the rice and fry for 4 minutes, until it is hot and slightly crisp. Stir in the soy sauce, eggs and spring onions."
+  ]
+ },
+ {
+  "key": "chicken-tacos",
+  "title": "Chicken tacos with corn and avocado",
+  "description": "Smoky chicken, sweet corn and creamy avocado. Everyone builds their own.",
+  "cuisine": "mexican",
+  "meal": "dinner",
+  "kids": true,
+  "meatless": false,
+  "prep": 15,
+  "cook": 15,
+  "servings": 4,
+  "nutrition": {
+   "calories": 654,
+   "protein": 37,
+   "carbs": 59,
+   "fat": 33,
+   "fiber": 13,
+   "sugar": 6
+  },
+  "ingredients": [
+   "600 g chicken thighs",
+   "12 corn tortillas",
+   "2 tbsp olive oil",
+   "2 tsp smoked paprika",
+   "1 tsp cumin",
+   "1 tsp salt",
+   "285 g canned corn",
+   "2 avocados",
+   "1 red onion",
+   "2 limes",
+   "1 bunch cilantro"
+  ],
+  "steps": [
+   "Cut the chicken thighs into strips. Mix with half of the olive oil, the smoked paprika, cumin and salt.",
+   "Slice the red onion very thinly and squeeze 1 lime over it. Slice the avocados and drain the canned corn.",
+   "Heat the rest of the olive oil in a pan and fry the chicken for 10 minutes, until browned and cooked through. Add the corn for the last 2 minutes.",
+   "Warm the corn tortillas in a dry pan for 30 seconds on each side.",
+   "Fill the tortillas with chicken, corn, avocado, red onion and cilantro. Serve with the other lime in wedges."
+  ]
+ },
+ {
+  "key": "black-bean-chili",
+  "title": "Black bean chili",
+  "description": "A warm, smoky pot of beans that tastes even better the next day.",
+  "cuisine": "mexican",
+  "meal": "dinner",
+  "kids": false,
+  "meatless": true,
+  "prep": 10,
+  "cook": 35,
+  "servings": 4,
+  "nutrition": {
+   "calories": 459,
+   "protein": 19,
+   "carbs": 67,
+   "fat": 15,
+   "fiber": 23,
+   "sugar": 15
+  },
+  "ingredients": [
+   "800 g canned black beans",
+   "1 onion",
+   "2 red bell peppers",
+   "3 cloves garlic",
+   "2 tbsp olive oil",
+   "2 tsp cumin",
+   "2 tsp smoked paprika",
+   "800 g canned tomatoes",
+   "285 g canned corn",
+   "1 tsp salt",
+   "1 lime",
+   "1 avocado"
+  ],
+  "steps": [
+   "Chop the onion, bell peppers and garlic. Drain the black beans and the corn.",
+   "Heat the olive oil in a large pan. Fry the onion and bell peppers for 6 minutes, then add the garlic, cumin and smoked paprika for 1 minute.",
+   "Add the canned tomatoes, black beans and salt. Simmer gently for 25 minutes.",
+   "Stir in the corn and the juice of the lime and warm through for 3 minutes. Serve with slices of avocado."
+  ]
+ },
+ {
+  "key": "red-lentil-dal",
+  "title": "Red lentil dal with spinach",
+  "description": "Creamy lentils with coconut and warm spices. Cheap, filling and gentle enough for children.",
+  "cuisine": "indian",
+  "meal": "dinner",
+  "kids": false,
+  "meatless": true,
+  "prep": 10,
+  "cook": 30,
+  "servings": 4,
+  "nutrition": {
+   "calories": 835,
+   "protein": 29,
+   "carbs": 119,
+   "fat": 28,
+   "fiber": 13,
+   "sugar": 8
+  },
+  "ingredients": [
+   "300 g red lentils",
+   "1 onion",
+   "3 cloves garlic",
+   "1 tbsp ginger",
+   "2 tbsp sunflower oil",
+   "2 tsp cumin",
+   "1 tsp turmeric",
+   "400 g canned tomatoes",
+   "400 ml coconut milk",
+   "200 g spinach",
+   "1 tsp salt",
+   "300 g rice"
+  ],
+  "steps": [
+   "Finely chop the onion and grate the garlic and ginger. Rinse the red lentils.",
+   "Heat the sunflower oil in a large pan. Fry the onion for 5 minutes, then add the garlic, ginger, cumin and turmeric for 1 minute.",
+   "Add the red lentils, canned tomatoes, coconut milk, salt and 400 ml water. Simmer for 20 minutes and stir now and then.",
+   "Meanwhile, cook the rice.",
+   "Stir the spinach into the dal until it wilts, about 2 minutes. Serve with the rice."
+  ]
+ },
+ {
+  "key": "butter-chicken",
+  "title": "Mild butter chicken",
+  "description": "Tender chicken in a velvety tomato sauce that the whole table likes.",
+  "cuisine": "indian",
+  "meal": "dinner",
+  "kids": true,
+  "meatless": false,
+  "prep": 15,
+  "cook": 30,
+  "servings": 4,
+  "nutrition": {
+   "calories": 788,
+   "protein": 44,
+   "carbs": 76,
+   "fat": 34,
+   "fiber": 5,
+   "sugar": 9
+  },
+  "ingredients": [
+   "700 g chicken thighs",
+   "150 g yogurt",
+   "2 tbsp garam masala",
+   "1 tsp turmeric",
+   "1 onion",
+   "3 cloves garlic",
+   "1 tbsp ginger",
+   "50 g butter",
+   "400 g tomato passata",
+   "150 ml cream",
+   "1 tsp salt",
+   "300 g rice"
+  ],
+  "steps": [
+   "Cut the chicken thighs into pieces and mix with the yogurt, turmeric and half of the garam masala.",
+   "Finely chop the onion and grate the garlic and ginger. Cook the rice.",
+   "Melt the butter in a wide pan. Fry the onion for 6 minutes, then add the garlic, ginger and the rest of the garam masala for 1 minute.",
+   "Add the chicken and fry for 6 minutes. Pour in the tomato passata, add the salt and simmer for 15 minutes, until the chicken is cooked through.",
+   "Stir in the cream, warm through for 2 minutes and serve with the rice."
+  ]
+ },
+ {
+  "key": "lemon-salmon-traybake",
+  "title": "Lemon salmon traybake",
+  "description": "Salmon, crisp potatoes and green beans from one tray. Hardly any washing up.",
+  "cuisine": "mediterranean",
+  "meal": "dinner",
+  "kids": false,
+  "meatless": false,
+  "prep": 10,
+  "cook": 35,
+  "servings": 4,
+  "nutrition": {
+   "calories": 588,
+   "protein": 32,
+   "carbs": 44,
+   "fat": 32,
+   "fiber": 7,
+   "sugar": 6
+  },
+  "ingredients": [
+   "4 salmon fillets",
+   "800 g baby potatoes",
+   "400 g green beans",
+   "4 tbsp olive oil",
+   "2 lemons",
+   "3 cloves garlic",
+   "1 tsp salt",
+   "1 bunch dill"
+  ],
+  "steps": [
+   "Heat the oven to 200°C. Halve the baby potatoes and mix them on a tray with half of the olive oil and the salt. Roast for 20 minutes.",
+   "Grate the garlic. Mix it with the rest of the olive oil and the juice of 1 lemon. Slice the other lemon.",
+   "Take the tray out of the oven. Add the green beans and lay the salmon fillets on top. Spoon the lemon oil over everything and add the lemon slices.",
+   "Roast for another 13 minutes, until the salmon flakes easily. Chop the dill and scatter it over the tray."
+  ]
+ },
+ {
+  "key": "greek-chickpea-salad",
+  "title": "Greek chickpea salad",
+  "description": "Crunchy, fresh and filling. Good for lunch, and for the lunch box tomorrow.",
+  "cuisine": "mediterranean",
+  "meal": "lunch",
+  "kids": false,
+  "meatless": true,
+  "prep": 15,
+  "cook": 0,
+  "servings": 4,
+  "nutrition": {
+   "calories": 565,
+   "protein": 21,
+   "carbs": 48,
+   "fat": 33,
+   "fiber": 14,
+   "sugar": 8
+  },
+  "ingredients": [
+   "800 g canned chickpeas",
+   "1 cucumber",
+   "400 g tomatoes",
+   "1 red onion",
+   "100 g olives",
+   "200 g feta",
+   "4 tbsp olive oil",
+   "1 lemon",
+   "1 tsp dried oregano"
+  ],
+  "steps": [
+   "Drain and rinse the chickpeas. Cut the cucumber and tomatoes into chunks and slice the red onion thinly.",
+   "Mix the olive oil, the juice of the lemon and the oregano in a large bowl.",
+   "Add the chickpeas, cucumber, tomatoes, red onion and olives and toss well.",
+   "Crumble the feta over the salad and serve."
+  ]
+ },
+ {
+  "key": "smash-burgers",
+  "title": "Smash burgers",
+  "description": "Thin, crisp-edged burgers with melted cheese. Better than takeaway, and faster.",
+  "cuisine": "american",
+  "meal": "dinner",
+  "kids": true,
+  "meatless": false,
+  "prep": 15,
+  "cook": 10,
+  "servings": 4,
+  "nutrition": {
+   "calories": 674,
+   "protein": 41,
+   "carbs": 45,
+   "fat": 36,
+   "fiber": 4,
+   "sugar": 11
+  },
+  "ingredients": [
+   "600 g ground beef",
+   "4 burger buns",
+   "4 slices cheddar",
+   "1 onion",
+   "2 tomatoes",
+   "1 lettuce",
+   "4 pickles",
+   "4 tbsp ketchup",
+   "1 tsp salt",
+   "1 tbsp sunflower oil"
+  ],
+  "steps": [
+   "Divide the ground beef into 8 loose balls. Slice the onion, tomatoes and pickles thinly.",
+   "Halve the burger buns and toast them in a dry pan for 1 minute. Set them aside.",
+   "Heat the sunflower oil in a heavy pan until very hot. Press 4 balls flat with a spatula and sprinkle with half of the salt. Fry for 2 minutes, turn, and fry for 2 more minutes, until no pink is left.",
+   "Lay a slice of cheddar on each burger for the last minute. Fry the other 4 the same way, without cheese.",
+   "Spread the ketchup on the buns. Stack two burgers on each bun with lettuce, tomato, onion and pickles."
+  ]
+ },
+ {
+  "key": "banana-oat-pancakes",
+  "title": "Banana oat pancakes",
+  "description": "Fluffy little pancakes from the blender, sweet from the banana alone.",
+  "cuisine": "american",
+  "meal": "breakfast",
+  "kids": true,
+  "meatless": true,
+  "prep": 5,
+  "cook": 15,
+  "servings": 2,
+  "nutrition": {
+   "calories": 476,
+   "protein": 16,
+   "carbs": 69,
+   "fat": 16,
+   "fiber": 11,
+   "sugar": 21
+  },
+  "ingredients": [
+   "2 bananas",
+   "2 eggs",
+   "100 g oats",
+   "1 tsp cinnamon",
+   "1 tsp baking powder",
+   "1 tbsp sunflower oil",
+   "125 g blueberries"
+  ],
+  "steps": [
+   "Blend the bananas, eggs, oats, cinnamon and baking powder into a smooth batter. Let it rest for 5 minutes.",
+   "Heat a little of the sunflower oil in a pan over medium heat. Fry small pancakes for 2 minutes, until bubbles appear, then turn them and fry for 1 more minute.",
+   "Fry the rest of the batter the same way. Serve with the blueberries."
+  ]
+ },
+ {
+  "key": "kale-stamppot",
+  "title": "Dutch kale stamppot with smoked sausage",
+  "description": "Mashed potatoes with kale and a smoky sausage. Dutch comfort food for a cold evening.",
+  "cuisine": "dutch",
+  "meal": "dinner",
+  "kids": true,
+  "meatless": false,
+  "prep": 15,
+  "cook": 25,
+  "servings": 4,
+  "nutrition": {
+   "calories": 598,
+   "protein": 20,
+   "carbs": 63,
+   "fat": 31,
+   "fiber": 12,
+   "sugar": 7
+  },
+  "ingredients": [
+   "1.2 kg floury potatoes",
+   "500 g kale",
+   "1 onion",
+   "1 smoked sausage",
+   "100 ml milk",
+   "50 g butter",
+   "1 tbsp mustard",
+   "1 tsp salt"
+  ],
+  "steps": [
+   "Peel the potatoes and cut them into chunks. Chop the onion and the kale.",
+   "Put the potatoes and onion in a large pan with the salt and just enough water to cover them. Lay the kale on top, bring to the boil and cook for 20 minutes with the lid on.",
+   "Meanwhile, warm the smoked sausage in hot water that is not boiling for 15 minutes.",
+   "Drain the vegetables and keep a cup of the cooking water. Mash with the milk, butter and mustard, and add cooking water until it is as smooth as you like.",
+   "Slice the smoked sausage and serve it on top."
+  ]
+ },
+ {
+  "key": "apple-pannenkoeken",
+  "title": "Dutch apple pancakes",
+  "description": "Big, thin pancakes with apple baked into them. In the Netherlands this counts as dinner.",
+  "cuisine": "dutch",
+  "meal": "dinner",
+  "kids": true,
+  "meatless": true,
+  "prep": 10,
+  "cook": 25,
+  "servings": 4,
+  "nutrition": {
+   "calories": 581,
+   "protein": 19,
+   "carbs": 92,
+   "fat": 16,
+   "fiber": 6,
+   "sugar": 29
+  },
+  "ingredients": [
+   "300 g flour",
+   "3 eggs",
+   "600 ml milk",
+   "1 pinch salt",
+   "3 apples",
+   "40 g butter",
+   "2 tsp cinnamon",
+   "4 tbsp syrup"
+  ],
+  "steps": [
+   "Whisk the flour, eggs, salt and half of the milk until smooth, then whisk in the rest of the milk.",
+   "Core the apples and cut them into thin slices.",
+   "Melt a little of the butter in a large pan over medium heat. Lay a few apple slices in the pan with a pinch of the cinnamon, and pour a ladle of batter over them.",
+   "Bake for 2 to 3 minutes, until the top is dry. Turn the pancake and bake for 1 more minute.",
+   "Make about 8 pancakes this way and keep them warm under a plate. Serve with the syrup."
+  ]
+ },
+ {
+  "key": "moqueca",
+  "title": "Brazilian fish stew (moqueca)",
+  "description": "White fish in coconut milk with bell pepper, lime and cilantro. Bright, and light on the stomach.",
+  "cuisine": "brazilian",
+  "meal": "dinner",
+  "kids": false,
+  "meatless": false,
+  "prep": 15,
+  "cook": 25,
+  "servings": 4,
+  "nutrition": {
+   "calories": 446,
+   "protein": 36,
+   "carbs": 17,
+   "fat": 27,
+   "fiber": 3,
+   "sugar": 9
+  },
+  "ingredients": [
+   "700 g cod fillet",
+   "2 limes",
+   "3 cloves garlic",
+   "1 onion",
+   "1 red bell pepper",
+   "1 yellow bell pepper",
+   "3 tomatoes",
+   "2 tbsp olive oil",
+   "1 tsp sweet paprika",
+   "400 ml coconut milk",
+   "1 tsp salt",
+   "1 bunch cilantro"
+  ],
+  "steps": [
+   "Cut the cod fillet into large pieces. Grate the garlic and mix it with the fish, the juice of the limes and half of the salt.",
+   "Slice the onion, bell peppers and tomatoes into rings.",
+   "Heat the olive oil in a wide pan. Fry the onion and bell peppers for 6 minutes. Add the sweet paprika, tomatoes and the rest of the salt for 2 minutes.",
+   "Pour in the coconut milk and let it simmer for 5 minutes.",
+   "Lay the fish in the sauce, cover the pan and cook gently for 8 minutes, until the fish flakes easily. Chop the cilantro and scatter it over the stew."
+  ]
+ },
+ {
+  "key": "chicken-stroganoff",
+  "title": "Brazilian chicken stroganoff",
+  "description": "The Brazilian family favorite: creamy, a little sweet, and always gone first.",
+  "cuisine": "brazilian",
+  "meal": "dinner",
+  "kids": true,
+  "meatless": false,
+  "prep": 10,
+  "cook": 20,
+  "servings": 4,
+  "nutrition": {
+   "calories": 679,
+   "protein": 50,
+   "carbs": 72,
+   "fat": 21,
+   "fiber": 3,
+   "sugar": 9
+  },
+  "ingredients": [
+   "700 g chicken breast",
+   "1 onion",
+   "2 cloves garlic",
+   "250 g mushrooms",
+   "2 tbsp olive oil",
+   "3 tbsp ketchup",
+   "1 tbsp mustard",
+   "200 g tomato passata",
+   "200 ml cream",
+   "1 tsp salt",
+   "300 g rice"
+  ],
+  "steps": [
+   "Cook the rice. Cut the chicken breast into cubes, chop the onion and garlic and slice the mushrooms.",
+   "Heat the olive oil in a wide pan and brown the chicken for 6 minutes. Add the onion, garlic and mushrooms and fry for 5 minutes.",
+   "Stir in the ketchup, mustard, tomato passata and salt. Simmer for 6 minutes, until the chicken is cooked through.",
+   "Add the cream and warm it through without boiling. Serve with the rice."
+  ]
+ },
+ {
+  "key": "lasagne",
+  "title": "Classic lasagne",
+  "description": "Layers of beef sauce, creamy white sauce and a golden cheese top. Freezes well.",
+  "cuisine": "italian",
+  "meal": "dinner",
+  "kids": true,
+  "meatless": false,
+  "prep": 25,
+  "cook": 50,
+  "servings": 6,
+  "nutrition": {
+   "calories": 654,
+   "protein": 34,
+   "carbs": 52,
+   "fat": 34,
+   "fiber": 4,
+   "sugar": 12
+  },
+  "ingredients": [
+   "500 g ground beef",
+   "1 onion",
+   "2 carrots",
+   "2 cloves garlic",
+   "2 tbsp olive oil",
+   "800 g canned tomatoes",
+   "1 tsp dried oregano",
+   "1 tsp salt",
+   "50 g butter",
+   "50 g flour",
+   "600 ml milk",
+   "250 g lasagne sheets",
+   "150 g mozzarella",
+   "50 g Parmesan"
+  ],
+  "steps": [
+   "Finely chop the onion, carrots and garlic. Heat the olive oil in a large pan and fry them for 6 minutes. Add the ground beef and brown it for 6 minutes.",
+   "Add the canned tomatoes, oregano and salt and simmer for 20 minutes. Heat the oven to 180°C.",
+   "Melt the butter in a saucepan, stir in the flour and cook for 1 minute. Whisk in the milk bit by bit and let it thicken for 4 minutes.",
+   "Layer the beef sauce, lasagne sheets and white sauce in an oven dish, ending with white sauce. Tear the mozzarella over it and add the Parmesan.",
+   "Bake for 30 minutes, until golden and bubbling. Let it rest for 10 minutes before you cut it."
+  ]
+ },
+ {
+  "key": "spaghetti-bolognese",
+  "title": "Spaghetti bolognese",
+  "description": "The family classic, with carrots and celery hidden in the sauce.",
+  "cuisine": "italian",
+  "meal": "dinner",
+  "kids": true,
+  "meatless": false,
+  "prep": 10,
+  "cook": 35,
+  "servings": 4,
+  "nutrition": {
+   "calories": 773,
+   "protein": 40,
+   "carbs": 89,
+   "fat": 28,
+   "fiber": 8,
+   "sugar": 13
+  },
+  "ingredients": [
+   "400 g spaghetti",
+   "500 g ground beef",
+   "1 onion",
+   "2 carrots",
+   "2 celery stalks",
+   "2 cloves garlic",
+   "2 tbsp olive oil",
+   "2 tbsp tomato paste",
+   "800 g canned tomatoes",
+   "1 tsp dried oregano",
+   "1 tsp salt"
+  ],
+  "steps": [
+   "Chop the onion, carrots, celery and garlic very finely.",
+   "Heat the olive oil in a large pan and fry the vegetables for 6 minutes. Add the ground beef and fry for 6 minutes, until browned.",
+   "Stir in the tomato paste for 1 minute. Add the canned tomatoes, oregano and salt and simmer for 20 minutes.",
+   "Meanwhile, boil the spaghetti in plenty of salted water until just firm. Drain and serve with the sauce."
+  ]
+ },
+ {
+  "key": "pesto-penne-broccoli",
+  "title": "Pesto penne with broccoli",
+  "description": "Green, creamy and done in one pan. Handy for busy evenings.",
+  "cuisine": "italian",
+  "meal": "dinner",
+  "kids": true,
+  "meatless": true,
+  "prep": 5,
+  "cook": 15,
+  "servings": 4,
+  "nutrition": {
+   "calories": 666,
+   "protein": 24,
+   "carbs": 85,
+   "fat": 26,
+   "fiber": 8,
+   "sugar": 8
+  },
+  "ingredients": [
+   "400 g penne",
+   "500 g broccoli",
+   "190 g green pesto",
+   "250 g cherry tomatoes",
+   "50 g Parmesan"
+  ],
+  "steps": [
+   "Cut the broccoli into small florets and halve the cherry tomatoes.",
+   "Boil the penne in plenty of salted water. Add the broccoli for the last 4 minutes. Keep a cup of the cooking water and drain.",
+   "Put the penne and broccoli back in the pan. Stir in the green pesto with a splash of cooking water, then add the cherry tomatoes.",
+   "Grate the Parmesan over it and serve."
+  ]
+ },
+ {
+  "key": "pizza-margherita",
+  "title": "Homemade pizza margherita",
+  "description": "A soft dough that needs no machine, with tomato, mozzarella and basil.",
+  "cuisine": "italian",
+  "meal": "dinner",
+  "kids": true,
+  "meatless": true,
+  "prep": 90,
+  "cook": 15,
+  "servings": 4,
+  "nutrition": {
+   "calories": 698,
+   "protein": 26,
+   "carbs": 100,
+   "fat": 21,
+   "fiber": 5,
+   "sugar": 4
+  },
+  "ingredients": [
+   "500 g flour",
+   "7 g instant yeast",
+   "2 tsp salt",
+   "2 tbsp olive oil",
+   "400 g canned tomatoes",
+   "1 clove garlic",
+   "250 g mozzarella",
+   "1 bunch basil"
+  ],
+  "steps": [
+   "Mix the flour, instant yeast and half of the salt with 320 ml lukewarm water and half of the olive oil. Knead for 8 minutes, cover and let the dough rise for 1 hour.",
+   "Heat the oven to 250°C with a baking tray in it. Grate the garlic and mix it with the canned tomatoes and the rest of the salt. Crush to a sauce.",
+   "Divide the dough into 4 balls and press each one into a thin round on baking paper.",
+   "Spread the sauce over the dough, tear the mozzarella over it and drizzle with the rest of the olive oil.",
+   "Bake the pizzas two at a time for 7 minutes, until the edges are brown and puffy. Top with the basil."
+  ]
+ },
+ {
+  "key": "minestrone",
+  "title": "Minestrone with white beans",
+  "description": "A big pot of vegetables and beans. Good for the freezer, too.",
+  "cuisine": "italian",
+  "meal": "dinner",
+  "kids": false,
+  "meatless": true,
+  "prep": 15,
+  "cook": 30,
+  "servings": 4,
+  "nutrition": {
+   "calories": 331,
+   "protein": 12,
+   "carbs": 46,
+   "fat": 12,
+   "fiber": 12,
+   "sugar": 10
+  },
+  "ingredients": [
+   "1 onion",
+   "2 carrots",
+   "2 celery stalks",
+   "2 cloves garlic",
+   "1 zucchini",
+   "3 tbsp olive oil",
+   "400 g canned tomatoes",
+   "1.2 l vegetable stock",
+   "400 g canned white beans",
+   "300 g potatoes",
+   "100 g spinach",
+   "1 tsp dried oregano"
+  ],
+  "steps": [
+   "Dice the onion, carrots, celery, zucchini and potatoes and chop the garlic. Drain the white beans.",
+   "Heat the olive oil in a large pan. Fry the onion, carrots and celery for 7 minutes, then add the garlic and oregano for 1 minute.",
+   "Add the potatoes, canned tomatoes and vegetable stock and simmer for 12 minutes.",
+   "Add the zucchini and white beans and simmer for 6 more minutes. Stir in the spinach until it wilts and serve."
+  ]
+ },
+ {
+  "key": "chicken-cacciatore",
+  "title": "Chicken cacciatore",
+  "description": "Chicken braised slowly with bell pepper, tomato and olives.",
+  "cuisine": "italian",
+  "meal": "dinner",
+  "kids": false,
+  "meatless": false,
+  "prep": 15,
+  "cook": 45,
+  "servings": 4,
+  "nutrition": {
+   "calories": 649,
+   "protein": 46,
+   "carbs": 52,
+   "fat": 29,
+   "fiber": 10,
+   "sugar": 12
+  },
+  "ingredients": [
+   "800 g chicken thighs",
+   "1 onion",
+   "2 red bell peppers",
+   "3 cloves garlic",
+   "3 tbsp olive oil",
+   "800 g canned tomatoes",
+   "80 g black olives",
+   "1 tsp dried oregano",
+   "1 tsp salt",
+   "800 g potatoes"
+  ],
+  "steps": [
+   "Slice the onion and bell peppers and chop the garlic. Rub the chicken thighs with half of the salt.",
+   "Heat the olive oil in a wide pan and brown the chicken for 4 minutes on each side. Take it out.",
+   "Fry the onion and bell peppers in the same pan for 6 minutes. Add the garlic, oregano, canned tomatoes and the rest of the salt.",
+   "Lay the chicken in the sauce with the black olives, cover and simmer for 30 minutes, until the chicken is cooked through.",
+   "Meanwhile, peel and boil the potatoes for 20 minutes. Serve them with the chicken and plenty of sauce."
+  ]
+ },
+ {
+  "key": "gnocchi-tomato-mozzarella",
+  "title": "Baked gnocchi with tomato and mozzarella",
+  "description": "Soft gnocchi under melted cheese, straight from the oven dish.",
+  "cuisine": "italian",
+  "meal": "dinner",
+  "kids": true,
+  "meatless": true,
+  "prep": 5,
+  "cook": 20,
+  "servings": 4,
+  "nutrition": {
+   "calories": 567,
+   "protein": 20,
+   "carbs": 80,
+   "fat": 18,
+   "fiber": 7,
+   "sugar": 8
+  },
+  "ingredients": [
+   "800 g fresh gnocchi",
+   "2 tbsp olive oil",
+   "2 cloves garlic",
+   "500 g tomato passata",
+   "100 g spinach",
+   "200 g mozzarella",
+   "1 bunch basil",
+   "1 tsp salt"
+  ],
+  "steps": [
+   "Heat the oven to 220°C. Slice the garlic and warm it in the olive oil in an ovenproof pan for 2 minutes.",
+   "Add the tomato passata and salt and let it bubble for 5 minutes. Stir in the spinach until it wilts.",
+   "Add the fresh gnocchi straight from the pack and stir until they are covered in sauce.",
+   "Tear the mozzarella over the pan and bake for 12 minutes, until bubbling and golden. Finish with the basil."
+  ]
+ },
+ {
+  "key": "tuna-white-bean-salad",
+  "title": "Tuscan tuna and white bean salad",
+  "description": "No cooking, lots of protein, and even better after an hour in the fridge.",
+  "cuisine": "italian",
+  "meal": "lunch",
+  "kids": false,
+  "meatless": false,
+  "prep": 15,
+  "cook": 0,
+  "servings": 4,
+  "nutrition": {
+   "calories": 436,
+   "protein": 35,
+   "carbs": 41,
+   "fat": 16,
+   "fiber": 14,
+   "sugar": 4
+  },
+  "ingredients": [
+   "800 g canned white beans",
+   "320 g canned tuna",
+   "1 red onion",
+   "250 g cherry tomatoes",
+   "100 g arugula",
+   "4 tbsp olive oil",
+   "1 lemon",
+   "1 bunch parsley",
+   "1 tsp salt"
+  ],
+  "steps": [
+   "Drain and rinse the white beans and drain the canned tuna. Slice the red onion very thinly and halve the cherry tomatoes.",
+   "Mix the olive oil, the juice of the lemon and the salt in a large bowl. Add the red onion and leave for 5 minutes.",
+   "Stir in the white beans and cherry tomatoes. Flake the tuna over them.",
+   "Chop the parsley and fold it through the salad with the arugula."
+  ]
+ },
+ {
+  "key": "shrimp-pad-thai",
+  "title": "Pad thai with shrimp",
+  "description": "Sweet, sour and salty noodles with crunchy peanuts, ready in minutes.",
+  "cuisine": "asian",
+  "meal": "dinner",
+  "kids": false,
+  "meatless": false,
+  "prep": 15,
+  "cook": 10,
+  "servings": 4,
+  "nutrition": {
+   "calories": 664,
+   "protein": 36,
+   "carbs": 81,
+   "fat": 23,
+   "fiber": 4,
+   "sugar": 14
+  },
+  "ingredients": [
+   "300 g rice noodles",
+   "400 g shrimp",
+   "3 eggs",
+   "200 g bean sprouts",
+   "4 spring onions",
+   "2 cloves garlic",
+   "3 tbsp sunflower oil",
+   "4 tbsp fish sauce",
+   "3 tbsp brown sugar",
+   "2 limes",
+   "60 g peanuts"
+  ],
+  "steps": [
+   "Soak the rice noodles in hot water following the pack, until just soft, and drain. Slice the spring onions, grate the garlic and chop the peanuts.",
+   "Mix the fish sauce, brown sugar and the juice of 1 lime.",
+   "Heat the sunflower oil in a wok over high heat. Fry the shrimp and garlic for 3 minutes, until the shrimp are pink.",
+   "Push everything to one side and scramble the eggs next to it for 1 minute.",
+   "Add the noodles and sauce and toss for 2 minutes. Fold in the bean sprouts and spring onions for 1 minute. Serve with the peanuts and the other lime in wedges."
+  ]
+ },
+ {
+  "key": "miso-noodle-soup",
+  "title": "Miso noodle soup with egg",
+  "description": "A comforting bowl with mushrooms, bok choy and a soft egg.",
+  "cuisine": "asian",
+  "meal": "dinner",
+  "kids": false,
+  "meatless": true,
+  "prep": 10,
+  "cook": 15,
+  "servings": 4,
+  "nutrition": {
+   "calories": 406,
+   "protein": 21,
+   "carbs": 56,
+   "fat": 11,
+   "fiber": 4,
+   "sugar": 6
+  },
+  "ingredients": [
+   "250 g ramen noodles",
+   "4 eggs",
+   "1.5 l vegetable stock",
+   "4 tbsp miso paste",
+   "1 tbsp ginger",
+   "2 cloves garlic",
+   "250 g mushrooms",
+   "300 g bok choy",
+   "1 tbsp sunflower oil",
+   "1 tbsp soy sauce",
+   "3 spring onions"
+  ],
+  "steps": [
+   "Boil the eggs for 7 minutes, cool them in cold water, peel and halve them. Cook the ramen noodles following the pack.",
+   "Slice the mushrooms and spring onions, separate the leaves of the bok choy and grate the ginger and garlic.",
+   "Heat the sunflower oil in a large pan. Fry the mushrooms for 5 minutes and add the ginger and garlic for 1 minute.",
+   "Pour in the vegetable stock and soy sauce and bring to a simmer. Cook the bok choy in it for 2 minutes.",
+   "Take the pan off the heat and stir in the miso paste. Divide the noodles over four bowls, ladle the soup over them and top with the eggs and spring onions."
+  ]
+ },
+ {
+  "key": "beef-broccoli",
+  "title": "Beef and broccoli stir-fry",
+  "description": "Tender strips of beef in a garlicky sauce that soaks into the rice.",
+  "cuisine": "asian",
+  "meal": "dinner",
+  "kids": false,
+  "meatless": false,
+  "prep": 10,
+  "cook": 15,
+  "servings": 4,
+  "nutrition": {
+   "calories": 634,
+   "protein": 38,
+   "carbs": 80,
+   "fat": 19,
+   "fiber": 5,
+   "sugar": 9
+  },
+  "ingredients": [
+   "500 g sirloin steak",
+   "500 g broccoli",
+   "300 g rice",
+   "3 cloves garlic",
+   "1 tbsp ginger",
+   "80 ml soy sauce",
+   "2 tbsp brown sugar",
+   "1 tbsp cornstarch",
+   "3 tbsp sunflower oil"
+  ],
+  "steps": [
+   "Cook the rice. Cut the steak into thin strips and the broccoli into small florets. Grate the garlic and ginger.",
+   "Mix the soy sauce, brown sugar and cornstarch with 100 ml water.",
+   "Heat half of the sunflower oil in a wok over high heat. Stir-fry the beef for 2 minutes and take it out.",
+   "Heat the rest of the sunflower oil and stir-fry the broccoli for 4 minutes. Add the garlic and ginger for 1 minute.",
+   "Return the beef, pour in the sauce and let it thicken for 2 minutes. Serve with the rice."
+  ]
+ },
+ {
+  "key": "sweet-sour-chicken",
+  "title": "Sweet and sour chicken",
+  "description": "Pineapple, bell pepper and juicy chicken in a sticky sauce children love.",
+  "cuisine": "asian",
+  "meal": "dinner",
+  "kids": true,
+  "meatless": false,
+  "prep": 15,
+  "cook": 15,
+  "servings": 4,
+  "nutrition": {
+   "calories": 645,
+   "protein": 42,
+   "carbs": 95,
+   "fat": 11,
+   "fiber": 4,
+   "sugar": 28
+  },
+  "ingredients": [
+   "600 g chicken breast",
+   "300 g rice",
+   "1 red bell pepper",
+   "1 green bell pepper",
+   "1 onion",
+   "400 g canned pineapple",
+   "4 tbsp ketchup",
+   "3 tbsp rice vinegar",
+   "2 tbsp brown sugar",
+   "2 tbsp soy sauce",
+   "1 tbsp cornstarch",
+   "2 tbsp sunflower oil"
+  ],
+  "steps": [
+   "Cook the rice. Cut the chicken breast, bell peppers and onion into chunks. Drain the canned pineapple and keep 150 ml of the juice.",
+   "Mix the pineapple juice with the ketchup, rice vinegar, brown sugar, soy sauce and cornstarch.",
+   "Heat the sunflower oil in a wok and fry the chicken for 7 minutes, until golden. Add the bell peppers and onion for 4 minutes.",
+   "Pour in the sauce, add the pineapple and simmer for 3 minutes, until the sauce is thick and the chicken is cooked through. Serve with the rice."
+  ]
+ },
+ {
+  "key": "sesame-tofu-noodles",
+  "title": "Sesame noodles with crispy tofu",
+  "description": "Golden tofu, silky noodles and cucumber. Plant-based and filling.",
+  "cuisine": "asian",
+  "meal": "dinner",
+  "kids": false,
+  "meatless": true,
+  "prep": 10,
+  "cook": 15,
+  "servings": 4,
+  "nutrition": {
+   "calories": 654,
+   "protein": 28,
+   "carbs": 73,
+   "fat": 29,
+   "fiber": 6,
+   "sugar": 7
+  },
+  "ingredients": [
+   "300 g wheat noodles",
+   "400 g firm tofu",
+   "2 tbsp cornstarch",
+   "3 tbsp sunflower oil",
+   "4 tbsp tahini",
+   "4 tbsp soy sauce",
+   "2 tbsp rice vinegar",
+   "1 tbsp brown sugar",
+   "1 clove garlic",
+   "1 cucumber",
+   "3 spring onions",
+   "1 tbsp sesame seeds"
+  ],
+  "steps": [
+   "Pat the tofu dry, cut it into cubes and toss it in the cornstarch. Cook the wheat noodles following the pack and keep a cup of the cooking water.",
+   "Heat the sunflower oil in a pan and fry the tofu for 10 minutes, turning it until all sides are golden.",
+   "Grate the garlic. Whisk it with the tahini, soy sauce, rice vinegar, brown sugar and 4 tbsp of the cooking water.",
+   "Cut the cucumber into thin strips and slice the spring onions. Toss the noodles in the sauce and top with the tofu, cucumber, spring onions and sesame seeds."
+  ]
+ },
+ {
+  "key": "bibimbap",
+  "title": "Beef bibimbap",
+  "description": "A Korean rice bowl with savory beef, bright vegetables and a fried egg.",
+  "cuisine": "asian",
+  "meal": "dinner",
+  "kids": false,
+  "meatless": false,
+  "prep": 20,
+  "cook": 20,
+  "servings": 4,
+  "nutrition": {
+   "calories": 764,
+   "protein": 35,
+   "carbs": 73,
+   "fat": 37,
+   "fiber": 4,
+   "sugar": 7
+  },
+  "ingredients": [
+   "300 g rice",
+   "400 g ground beef",
+   "4 eggs",
+   "200 g spinach",
+   "2 carrots",
+   "1 cucumber",
+   "3 tbsp soy sauce",
+   "1 tbsp brown sugar",
+   "2 cloves garlic",
+   "2 tbsp sesame oil",
+   "2 tbsp sunflower oil",
+   "1 tbsp sesame seeds"
+  ],
+  "steps": [
+   "Cook the rice. Cut the carrots and cucumber into thin strips and grate the garlic.",
+   "Heat half of the sunflower oil in a pan and brown the ground beef for 6 minutes. Add the garlic, soy sauce and brown sugar and cook for 2 minutes, until sticky. Set aside.",
+   "Fry the carrots in half of the sesame oil for 3 minutes and take them out. Wilt the spinach in the same pan for 2 minutes.",
+   "Fry the eggs in the rest of the sunflower oil for 3 minutes, until the whites are set.",
+   "Divide the rice over four bowls. Arrange the beef, spinach, carrots and cucumber on top, add an egg to each and finish with the rest of the sesame oil and the sesame seeds."
+  ]
+ },
+ {
+  "key": "coconut-vegetable-curry",
+  "title": "Coconut curry with chickpeas and vegetables",
+  "description": "Mild, creamy and made from things that keep in the cupboard.",
+  "cuisine": "asian",
+  "meal": "dinner",
+  "kids": false,
+  "meatless": true,
+  "prep": 10,
+  "cook": 20,
+  "servings": 4,
+  "nutrition": {
+   "calories": 709,
+   "protein": 16,
+   "carbs": 97,
+   "fat": 29,
+   "fiber": 14,
+   "sugar": 9
+  },
+  "ingredients": [
+   "300 g rice",
+   "400 g canned chickpeas",
+   "400 ml coconut milk",
+   "2 tbsp curry powder",
+   "1 onion",
+   "2 cloves garlic",
+   "1 tbsp ginger",
+   "1 red bell pepper",
+   "200 g green beans",
+   "2 carrots",
+   "2 tbsp sunflower oil",
+   "1 tsp salt",
+   "1 lime"
+  ],
+  "steps": [
+   "Cook the rice. Slice the onion, bell pepper and carrots, halve the green beans and grate the garlic and ginger. Drain the chickpeas.",
+   "Heat the sunflower oil in a wide pan and fry the onion for 4 minutes. Add the garlic, ginger and curry powder for 1 minute.",
+   "Add the carrots, green beans, coconut milk, salt and 100 ml water. Simmer for 8 minutes.",
+   "Add the bell pepper and chickpeas and simmer for 5 more minutes. Stir in the juice of the lime and serve with the rice."
+  ]
+ },
+ {
+  "key": "vietnamese-noodle-salad",
+  "title": "Vietnamese noodle salad with beef",
+  "description": "Cool noodles, crisp vegetables and herbs with hot, savory beef.",
+  "cuisine": "asian",
+  "meal": "lunch",
+  "kids": false,
+  "meatless": false,
+  "prep": 20,
+  "cook": 5,
+  "servings": 4,
+  "nutrition": {
+   "calories": 529,
+   "protein": 31,
+   "carbs": 71,
+   "fat": 15,
+   "fiber": 5,
+   "sugar": 11
+  },
+  "ingredients": [
+   "250 g rice vermicelli",
+   "400 g sirloin steak",
+   "1 cucumber",
+   "2 carrots",
+   "1 lettuce",
+   "1 bunch mint",
+   "3 tbsp fish sauce",
+   "2 tbsp brown sugar",
+   "2 limes",
+   "2 cloves garlic",
+   "1 tbsp sunflower oil",
+   "40 g peanuts"
+  ],
+  "steps": [
+   "Soak the rice vermicelli in hot water following the pack, rinse with cold water and drain. Grate the garlic.",
+   "Mix the fish sauce, brown sugar, garlic, the juice of the limes and 4 tbsp water into a dressing.",
+   "Cut the cucumber and carrots into thin strips and slice the lettuce. Chop the mint and peanuts.",
+   "Slice the steak very thinly. Heat the sunflower oil in a pan over high heat and fry the beef for 2 minutes with 1 tbsp of the dressing.",
+   "Divide the noodles and vegetables over four bowls. Top with the beef, mint and peanuts and pour the dressing over."
+  ]
+ },
+ {
+  "key": "chana-masala",
+  "title": "Chana masala",
+  "description": "Chickpeas in a spiced tomato sauce. Vegan, cheap and on the table in half an hour.",
+  "cuisine": "indian",
+  "meal": "dinner",
+  "kids": false,
+  "meatless": true,
+  "prep": 10,
+  "cook": 20,
+  "servings": 4,
+  "nutrition": {
+   "calories": 660,
+   "protein": 20,
+   "carbs": 106,
+   "fat": 17,
+   "fiber": 16,
+   "sugar": 6
+  },
+  "ingredients": [
+   "800 g canned chickpeas",
+   "1 onion",
+   "3 cloves garlic",
+   "1 tbsp ginger",
+   "3 tbsp sunflower oil",
+   "2 tbsp garam masala",
+   "1 tsp turmeric",
+   "400 g canned tomatoes",
+   "1 tsp salt",
+   "1 bunch cilantro",
+   "300 g rice"
+  ],
+  "steps": [
+   "Cook the rice. Finely chop the onion, grate the garlic and ginger and drain the chickpeas.",
+   "Heat the sunflower oil in a wide pan and fry the onion for 6 minutes. Add the garlic, ginger, garam masala and turmeric for 1 minute.",
+   "Add the canned tomatoes, chickpeas, salt and 150 ml water. Simmer for 12 minutes and crush a few chickpeas to thicken the sauce.",
+   "Chop the cilantro, stir it in and serve with the rice."
+  ]
+ },
+ {
+  "key": "palak-paneer",
+  "title": "Palak paneer",
+  "description": "Golden cubes of paneer in a silky spinach sauce.",
+  "cuisine": "indian",
+  "meal": "dinner",
+  "kids": false,
+  "meatless": true,
+  "prep": 10,
+  "cook": 20,
+  "servings": 4,
+  "nutrition": {
+   "calories": 800,
+   "protein": 31,
+   "carbs": 75,
+   "fat": 43,
+   "fiber": 6,
+   "sugar": 6
+  },
+  "ingredients": [
+   "400 g paneer",
+   "600 g spinach",
+   "1 onion",
+   "3 cloves garlic",
+   "1 tbsp ginger",
+   "3 tbsp sunflower oil",
+   "1 tbsp garam masala",
+   "1 tsp cumin",
+   "100 ml cream",
+   "1 tsp salt",
+   "300 g rice"
+  ],
+  "steps": [
+   "Cook the rice. Cut the paneer into cubes, chop the onion and grate the garlic and ginger.",
+   "Heat 1 tbsp of the sunflower oil in a wide pan and fry the paneer for 5 minutes, until golden. Take it out.",
+   "Fry the onion in the rest of the sunflower oil for 5 minutes. Add the garlic, ginger, cumin and garam masala for 1 minute.",
+   "Add the spinach and salt and let it wilt for 3 minutes. Blend to a smooth sauce with a splash of water.",
+   "Stir in the cream and paneer, warm through for 2 minutes and serve with the rice."
+  ]
+ },
+ {
+  "key": "tandoori-chicken",
+  "title": "Oven tandoori chicken",
+  "description": "Yogurt and spices make the chicken tender, and the hot oven does the rest.",
+  "cuisine": "indian",
+  "meal": "dinner",
+  "kids": false,
+  "meatless": false,
+  "prep": 15,
+  "cook": 35,
+  "servings": 4,
+  "nutrition": {
+   "calories": 660,
+   "protein": 48,
+   "carbs": 75,
+   "fat": 19,
+   "fiber": 5,
+   "sugar": 6
+  },
+  "ingredients": [
+   "800 g chicken thighs",
+   "200 g yogurt",
+   "2 tbsp garam masala",
+   "1 tbsp sweet paprika",
+   "1 tsp turmeric",
+   "3 cloves garlic",
+   "1 tbsp ginger",
+   "1 lemon",
+   "1 tsp salt",
+   "1 cucumber",
+   "1 red onion",
+   "300 g rice"
+  ],
+  "steps": [
+   "Grate the garlic and ginger. Mix them with half of the yogurt, the garam masala, sweet paprika, turmeric, salt and the juice of half the lemon.",
+   "Rub the chicken thighs with the spiced yogurt. If you have time, leave them in the fridge for a few hours.",
+   "Heat the oven to 220°C. Roast the chicken on a tray for 35 minutes, until cooked through and dark at the edges.",
+   "Meanwhile, cook the rice. Grate the cucumber, squeeze out the water and mix it with the rest of the yogurt.",
+   "Slice the red onion thinly. Serve the chicken with the rice, cucumber yogurt, red onion and the other half of the lemon in wedges."
+  ]
+ },
+ {
+  "key": "aloo-gobi",
+  "title": "Aloo gobi",
+  "description": "Potatoes and cauliflower fried with cumin and turmeric until golden.",
+  "cuisine": "indian",
+  "meal": "dinner",
+  "kids": false,
+  "meatless": true,
+  "prep": 15,
+  "cook": 30,
+  "servings": 4,
+  "nutrition": {
+   "calories": 344,
+   "protein": 9,
+   "carbs": 45,
+   "fat": 16,
+   "fiber": 10,
+   "sugar": 8
+  },
+  "ingredients": [
+   "600 g potatoes",
+   "1 cauliflower",
+   "1 onion",
+   "3 cloves garlic",
+   "1 tbsp ginger",
+   "4 tbsp sunflower oil",
+   "2 tsp cumin",
+   "1 tsp turmeric",
+   "1 tbsp garam masala",
+   "3 tomatoes",
+   "1 tsp salt",
+   "1 bunch cilantro"
+  ],
+  "steps": [
+   "Peel the potatoes and cut them into small cubes. Cut the cauliflower into florets. Chop the onion and tomatoes and grate the garlic and ginger.",
+   "Heat the sunflower oil in a wide pan. Fry the potatoes and cauliflower for 10 minutes, until golden in places, and take them out.",
+   "Fry the onion in the same pan for 5 minutes. Add the garlic, ginger, cumin and turmeric for 1 minute, then the tomatoes and salt for 3 minutes.",
+   "Return the potatoes and cauliflower with 100 ml water. Cover and cook gently for 12 minutes, until tender.",
+   "Stir in the garam masala. Chop the cilantro and scatter it over the dish."
+  ]
+ },
+ {
+  "key": "vegetable-biryani",
+  "title": "One-pan vegetable biryani",
+  "description": "Fragrant rice with vegetables and raisins, all from one pan.",
+  "cuisine": "indian",
+  "meal": "dinner",
+  "kids": false,
+  "meatless": true,
+  "prep": 15,
+  "cook": 30,
+  "servings": 4,
+  "nutrition": {
+   "calories": 543,
+   "protein": 13,
+   "carbs": 92,
+   "fat": 15,
+   "fiber": 9,
+   "sugar": 17
+  },
+  "ingredients": [
+   "300 g basmati rice",
+   "1 onion",
+   "2 carrots",
+   "200 g green beans",
+   "150 g peas",
+   "3 cloves garlic",
+   "1 tbsp ginger",
+   "3 tbsp sunflower oil",
+   "2 tbsp garam masala",
+   "1 tsp turmeric",
+   "50 g raisins",
+   "600 ml vegetable stock",
+   "200 g yogurt"
+  ],
+  "steps": [
+   "Rinse the basmati rice. Slice the onion, dice the carrots, cut the green beans into pieces and grate the garlic and ginger.",
+   "Heat the sunflower oil in a wide pan with a lid. Fry the onion for 8 minutes, until brown. Set half aside for the end.",
+   "Add the garlic, ginger, garam masala and turmeric for 1 minute. Stir in the carrots, green beans and rice.",
+   "Pour in the vegetable stock, add the raisins and bring to the boil. Cover and cook over very low heat for 12 minutes.",
+   "Scatter the peas over the rice, cover again and leave off the heat for 5 minutes. Top with the browned onion and serve with the yogurt."
+  ]
+ },
+ {
+  "key": "keema-matar",
+  "title": "Keema matar",
+  "description": "Spiced ground beef with peas. Quick, full of protein and easy to like.",
+  "cuisine": "indian",
+  "meal": "dinner",
+  "kids": true,
+  "meatless": false,
+  "prep": 10,
+  "cook": 20,
+  "servings": 4,
+  "nutrition": {
+   "calories": 771,
+   "protein": 39,
+   "carbs": 80,
+   "fat": 32,
+   "fiber": 8,
+   "sugar": 8
+  },
+  "ingredients": [
+   "600 g ground beef",
+   "250 g peas",
+   "1 onion",
+   "3 cloves garlic",
+   "1 tbsp ginger",
+   "2 tbsp sunflower oil",
+   "2 tbsp garam masala",
+   "1 tsp turmeric",
+   "400 g canned tomatoes",
+   "1 tsp salt",
+   "300 g rice"
+  ],
+  "steps": [
+   "Cook the rice. Finely chop the onion and grate the garlic and ginger.",
+   "Heat the sunflower oil in a wide pan and fry the onion for 5 minutes. Add the garlic, ginger, garam masala and turmeric for 1 minute.",
+   "Add the ground beef and brown it for 5 minutes. Stir in the canned tomatoes and salt and simmer for 7 minutes.",
+   "Add the peas, warm them through for 2 minutes and serve with the rice."
+  ]
+ },
+ {
+  "key": "coconut-shrimp-curry",
+  "title": "Coconut shrimp curry",
+  "description": "Juicy shrimp in a light coconut sauce, faster than ordering in.",
+  "cuisine": "indian",
+  "meal": "dinner",
+  "kids": false,
+  "meatless": false,
+  "prep": 10,
+  "cook": 15,
+  "servings": 4,
+  "nutrition": {
+   "calories": 675,
+   "protein": 35,
+   "carbs": 74,
+   "fat": 27,
+   "fiber": 5,
+   "sugar": 6
+  },
+  "ingredients": [
+   "500 g shrimp",
+   "400 ml coconut milk",
+   "1 onion",
+   "3 cloves garlic",
+   "1 tbsp ginger",
+   "2 tbsp sunflower oil",
+   "1 tbsp garam masala",
+   "1 tsp turmeric",
+   "250 g cherry tomatoes",
+   "200 g spinach",
+   "1 tsp salt",
+   "1 lime",
+   "300 g rice"
+  ],
+  "steps": [
+   "Cook the rice. Slice the onion, grate the garlic and ginger and halve the cherry tomatoes.",
+   "Heat the sunflower oil in a wide pan and fry the onion for 5 minutes. Add the garlic, ginger, garam masala and turmeric for 1 minute.",
+   "Pour in the coconut milk, add the cherry tomatoes and salt and simmer for 4 minutes.",
+   "Add the shrimp and spinach and cook for 4 minutes, until the shrimp are pink all the way through. Stir in the juice of the lime and serve with the rice."
+  ]
+ },
+ {
+  "key": "masala-omelette",
+  "title": "Masala omelette",
+  "description": "A spiced omelette with tomato and cilantro, for a morning with some flavor.",
+  "cuisine": "indian",
+  "meal": "breakfast",
+  "kids": false,
+  "meatless": true,
+  "prep": 5,
+  "cook": 5,
+  "servings": 2,
+  "nutrition": {
+   "calories": 292,
+   "protein": 19,
+   "carbs": 8,
+   "fat": 21,
+   "fiber": 2,
+   "sugar": 4
+  },
+  "ingredients": [
+   "5 eggs",
+   "1 tomato",
+   "1 small red onion",
+   "0.5 bunch cilantro",
+   "0.5 tsp turmeric",
+   "0.5 tsp cumin",
+   "0.5 tsp salt",
+   "1 tbsp sunflower oil"
+  ],
+  "steps": [
+   "Finely chop the tomato, red onion and cilantro.",
+   "Beat the eggs with the turmeric, cumin and salt. Stir in the tomato, red onion and cilantro.",
+   "Heat the sunflower oil in a pan over medium heat. Pour in the eggs and cook for 3 minutes, until almost set.",
+   "Fold the omelette in half, cook for 1 more minute and cut it in two."
+  ]
+ },
+ {
+  "key": "beef-burrito-bowl",
+  "title": "Beef burrito bowl",
+  "description": "Everything from a burrito, in a bowl. Works well for meal prep.",
+  "cuisine": "mexican",
+  "meal": "dinner",
+  "kids": false,
+  "meatless": false,
+  "prep": 15,
+  "cook": 20,
+  "servings": 4,
+  "nutrition": {
+   "calories": 841,
+   "protein": 39,
+   "carbs": 97,
+   "fat": 34,
+   "fiber": 14,
+   "sugar": 6
+  },
+  "ingredients": [
+   "500 g ground beef",
+   "300 g rice",
+   "400 g canned black beans",
+   "285 g canned corn",
+   "250 g cherry tomatoes",
+   "1 avocado",
+   "1 lime",
+   "2 tbsp olive oil",
+   "2 tsp cumin",
+   "2 tsp smoked paprika",
+   "1 tsp salt",
+   "1 lettuce"
+  ],
+  "steps": [
+   "Cook the rice. Drain the black beans and corn, halve the cherry tomatoes and slice the lettuce.",
+   "Heat the olive oil in a pan and brown the ground beef for 6 minutes. Add the cumin, smoked paprika and salt for 1 minute.",
+   "Stir in the black beans and corn with a splash of water and warm through for 4 minutes.",
+   "Slice the avocado. Divide the rice and lettuce over four bowls, top with the beef, cherry tomatoes and avocado, and squeeze the lime over them."
+  ]
+ },
+ {
+  "key": "chicken-fajitas",
+  "title": "Chicken fajitas",
+  "description": "Sizzling chicken and peppers to wrap up at the table.",
+  "cuisine": "mexican",
+  "meal": "dinner",
+  "kids": true,
+  "meatless": false,
+  "prep": 15,
+  "cook": 15,
+  "servings": 4,
+  "nutrition": {
+   "calories": 664,
+   "protein": 45,
+   "carbs": 59,
+   "fat": 28,
+   "fiber": 7,
+   "sugar": 11
+  },
+  "ingredients": [
+   "600 g chicken breast",
+   "3 bell peppers",
+   "1 onion",
+   "8 flour tortillas",
+   "3 tbsp olive oil",
+   "2 tsp smoked paprika",
+   "2 tsp cumin",
+   "1 tsp salt",
+   "1 lime",
+   "150 g sour cream"
+  ],
+  "steps": [
+   "Slice the chicken breast, bell peppers and onion into strips. Mix the chicken with the smoked paprika, cumin, salt and 1 tbsp of the olive oil.",
+   "Heat the rest of the olive oil in a large pan over high heat. Fry the bell peppers and onion for 5 minutes and take them out.",
+   "Fry the chicken for 7 minutes, until browned and cooked through. Return the vegetables and squeeze the lime over them.",
+   "Warm the flour tortillas in a dry pan. Serve everything at the table with the sour cream."
+  ]
+ },
+ {
+  "key": "bean-quesadillas",
+  "title": "Cheesy bean quesadillas",
+  "description": "Crisp outside, melted inside. A lunch nobody argues about.",
+  "cuisine": "mexican",
+  "meal": "lunch",
+  "kids": true,
+  "meatless": true,
+  "prep": 10,
+  "cook": 15,
+  "servings": 4,
+  "nutrition": {
+   "calories": 682,
+   "protein": 29,
+   "carbs": 79,
+   "fat": 29,
+   "fiber": 12,
+   "sugar": 11
+  },
+  "ingredients": [
+   "8 flour tortillas",
+   "400 g canned kidney beans",
+   "200 g cheddar",
+   "285 g canned corn",
+   "1 red bell pepper",
+   "1 tsp cumin",
+   "1 tbsp sunflower oil",
+   "150 g salsa"
+  ],
+  "steps": [
+   "Drain the kidney beans and corn. Mash the beans roughly with the cumin. Dice the bell pepper and grate the cheddar.",
+   "Spread the beans over 4 of the flour tortillas. Top with the corn, bell pepper and cheddar and cover with the other tortillas.",
+   "Heat a little of the sunflower oil in a pan over medium heat. Bake each quesadilla for 2 minutes per side, until crisp and melted.",
+   "Cut into wedges and serve with the salsa."
+  ]
+ },
+ {
+  "key": "huevos-rancheros",
+  "title": "Huevos rancheros",
+  "description": "Eggs in warm tomato sauce on crisp corn tortillas.",
+  "cuisine": "mexican",
+  "meal": "breakfast",
+  "kids": false,
+  "meatless": true,
+  "prep": 5,
+  "cook": 15,
+  "servings": 2,
+  "nutrition": {
+   "calories": 654,
+   "protein": 22,
+   "carbs": 46,
+   "fat": 45,
+   "fiber": 12,
+   "sugar": 10
+  },
+  "ingredients": [
+   "4 eggs",
+   "4 corn tortillas",
+   "400 g canned tomatoes",
+   "1 onion",
+   "1 clove garlic",
+   "1 tsp cumin",
+   "0.5 tsp salt",
+   "3 tbsp olive oil",
+   "1 avocado",
+   "0.5 bunch cilantro"
+  ],
+  "steps": [
+   "Chop the onion and garlic. Heat 1 tbsp of the olive oil in a pan and fry the onion for 4 minutes. Add the garlic and cumin for 1 minute.",
+   "Add the canned tomatoes and salt and simmer for 8 minutes.",
+   "Meanwhile, crisp the corn tortillas in 1 tbsp of the olive oil for 1 minute per side. Fry the eggs in the rest of the olive oil for 3 minutes, until the whites are set.",
+   "Lay the tortillas on two plates and top with the sauce and eggs. Slice the avocado, chop the cilantro and add them on top."
+  ]
+ },
+ {
+  "key": "fish-tacos",
+  "title": "Fish tacos with lime slaw",
+  "description": "Crisp white fish, crunchy cabbage and a squeeze of lime.",
+  "cuisine": "mexican",
+  "meal": "dinner",
+  "kids": false,
+  "meatless": false,
+  "prep": 15,
+  "cook": 10,
+  "servings": 4,
+  "nutrition": {
+   "calories": 501,
+   "protein": 35,
+   "carbs": 50,
+   "fat": 21,
+   "fiber": 11,
+   "sugar": 6
+  },
+  "ingredients": [
+   "600 g cod fillet",
+   "12 corn tortillas",
+   "0.5 red cabbage",
+   "2 limes",
+   "4 tbsp yogurt",
+   "3 tbsp olive oil",
+   "2 tsp smoked paprika",
+   "1 tsp cumin",
+   "1 tsp salt",
+   "1 avocado",
+   "1 bunch cilantro"
+  ],
+  "steps": [
+   "Shred the red cabbage very finely. Mix it with the yogurt, the juice of 1 lime and half of the salt.",
+   "Cut the cod fillet into thick strips and coat them in the smoked paprika, cumin and the rest of the salt.",
+   "Heat the olive oil in a pan and fry the cod for 2 to 3 minutes per side, until it flakes easily.",
+   "Warm the corn tortillas in a dry pan. Slice the avocado and chop the cilantro.",
+   "Fill the tortillas with slaw, cod, avocado and cilantro. Serve with the other lime in wedges."
+  ]
+ },
+ {
+  "key": "chicken-tortilla-soup",
+  "title": "Chicken tortilla soup",
+  "description": "A light, lively soup with crisp strips of tortilla on top.",
+  "cuisine": "mexican",
+  "meal": "dinner",
+  "kids": false,
+  "meatless": false,
+  "prep": 10,
+  "cook": 25,
+  "servings": 4,
+  "nutrition": {
+   "calories": 483,
+   "protein": 42,
+   "carbs": 53,
+   "fat": 13,
+   "fiber": 13,
+   "sugar": 11
+  },
+  "ingredients": [
+   "500 g chicken breast",
+   "1 onion",
+   "2 cloves garlic",
+   "1 red bell pepper",
+   "2 tbsp olive oil",
+   "2 tsp cumin",
+   "2 tsp smoked paprika",
+   "400 g canned tomatoes",
+   "1 l chicken stock",
+   "400 g canned black beans",
+   "285 g canned corn",
+   "4 corn tortillas",
+   "1 lime"
+  ],
+  "steps": [
+   "Chop the onion, garlic and bell pepper. Drain the black beans and corn.",
+   "Heat half of the olive oil in a large pan and fry the onion and bell pepper for 5 minutes. Add the garlic, cumin and smoked paprika for 1 minute.",
+   "Add the canned tomatoes, chicken stock and the whole chicken breasts. Simmer for 15 minutes, until the chicken is cooked through.",
+   "Meanwhile, cut the corn tortillas into strips and fry them in the rest of the olive oil for 3 minutes, until crisp.",
+   "Take out the chicken, pull it apart with two forks and put it back with the black beans and corn for 3 minutes. Add the juice of the lime and top with the tortilla strips."
+  ]
+ },
+ {
+  "key": "chicken-enchiladas",
+  "title": "Chicken enchiladas",
+  "description": "Rolled tortillas baked in tomato sauce under melted cheese.",
+  "cuisine": "mexican",
+  "meal": "dinner",
+  "kids": true,
+  "meatless": false,
+  "prep": 20,
+  "cook": 25,
+  "servings": 4,
+  "nutrition": {
+   "calories": 549,
+   "protein": 45,
+   "carbs": 39,
+   "fat": 24,
+   "fiber": 7,
+   "sugar": 10
+  },
+  "ingredients": [
+   "500 g chicken breast",
+   "8 corn tortillas",
+   "1 onion",
+   "2 cloves garlic",
+   "2 tbsp olive oil",
+   "2 tsp cumin",
+   "2 tsp smoked paprika",
+   "700 g tomato passata",
+   "150 g cheddar",
+   "1 tsp salt",
+   "1 bunch cilantro"
+  ],
+  "steps": [
+   "Heat the oven to 200°C. Cut the chicken breast into small cubes, chop the onion and garlic and grate the cheddar.",
+   "Heat the olive oil in a pan and fry the onion for 4 minutes. Add the garlic, cumin and smoked paprika for 1 minute, then the tomato passata and salt. Simmer for 5 minutes and take out half of the sauce.",
+   "Add the chicken to the sauce in the pan and simmer for 7 minutes, until cooked through.",
+   "Warm the corn tortillas for a few seconds so they don't break. Fill them with the chicken, roll them up and lay them in an oven dish.",
+   "Pour the rest of the sauce over them, add the cheddar and bake for 12 minutes. Chop the cilantro and scatter it on top."
+  ]
+ },
+ {
+  "key": "sweet-potato-black-bean-tacos",
+  "title": "Sweet potato and black bean tacos",
+  "description": "Roasted sweet potato with smoky beans. Vegan, and nobody will miss the meat.",
+  "cuisine": "mexican",
+  "meal": "dinner",
+  "kids": false,
+  "meatless": true,
+  "prep": 10,
+  "cook": 25,
+  "servings": 4,
+  "nutrition": {
+   "calories": 617,
+   "protein": 16,
+   "carbs": 101,
+   "fat": 20,
+   "fiber": 22,
+   "sugar": 12
+  },
+  "ingredients": [
+   "800 g sweet potatoes",
+   "400 g canned black beans",
+   "12 corn tortillas",
+   "3 tbsp olive oil",
+   "2 tsp smoked paprika",
+   "2 tsp cumin",
+   "1 tsp salt",
+   "1 avocado",
+   "2 limes",
+   "1 red onion",
+   "1 bunch cilantro"
+  ],
+  "steps": [
+   "Heat the oven to 220°C. Peel the sweet potatoes and cut them into small cubes. Mix with the olive oil, smoked paprika, cumin and salt and roast on a tray for 22 minutes.",
+   "Slice the red onion very thinly and squeeze 1 lime over it. Drain the black beans.",
+   "Stir the black beans through the sweet potato for the last 5 minutes in the oven.",
+   "Mash the avocado with the juice of the other lime. Chop the cilantro and warm the corn tortillas in a dry pan.",
+   "Fill the tortillas with avocado, sweet potato and beans, and top with red onion and cilantro."
+  ]
+ },
+ {
+  "key": "polenta-mushrooms",
+  "title": "Creamy polenta with garlic mushrooms",
+  "description": "Soft polenta under golden mushrooms. Plant-based, and naturally without gluten.",
+  "cuisine": "italian",
+  "meal": "dinner",
+  "kids": false,
+  "meatless": true,
+  "prep": 10,
+  "cook": 20,
+  "servings": 4,
+  "nutrition": {
+   "calories": 444,
+   "protein": 12,
+   "carbs": 57,
+   "fat": 20,
+   "fiber": 5,
+   "sugar": 5
+  },
+  "ingredients": [
+   "250 g polenta",
+   "1.2 l vegetable stock",
+   "600 g mushrooms",
+   "3 cloves garlic",
+   "5 tbsp olive oil",
+   "200 g spinach",
+   "1 bunch parsley",
+   "1 tsp salt"
+  ],
+  "steps": [
+   "Bring the vegetable stock to the boil. Rain in the polenta while you whisk, then cook over low heat for 10 minutes, stirring often, until thick and soft.",
+   "Slice the mushrooms and garlic. Fry the mushrooms in 3 tbsp of the olive oil over high heat for 7 minutes, until golden.",
+   "Add the garlic, spinach and salt to the mushrooms and cook for 2 minutes, until the spinach wilts.",
+   "Stir the rest of the olive oil through the polenta. Chop the parsley. Spoon the mushrooms over the polenta and finish with the parsley."
+  ]
+ },
+ {
+  "key": "baked-cod-tomato-olives",
+  "title": "Baked cod with tomatoes and olives",
+  "description": "One oven dish, five minutes of work and a light sauce that makes itself.",
+  "cuisine": "italian",
+  "meal": "dinner",
+  "kids": false,
+  "meatless": false,
+  "prep": 10,
+  "cook": 20,
+  "servings": 4,
+  "nutrition": {
+   "calories": 349,
+   "protein": 30,
+   "carbs": 11,
+   "fat": 22,
+   "fiber": 3,
+   "sugar": 6
+  },
+  "ingredients": [
+   "600 g cod fillet",
+   "400 g cherry tomatoes",
+   "80 g black olives",
+   "2 zucchini",
+   "3 cloves garlic",
+   "5 tbsp olive oil",
+   "1 lemon",
+   "1 bunch parsley",
+   "1 tsp salt"
+  ],
+  "steps": [
+   "Heat the oven to 220°C. Slice the zucchini thinly and the garlic finely.",
+   "Mix the zucchini, cherry tomatoes, black olives and garlic with the olive oil and half of the salt in an oven dish. Bake for 10 minutes.",
+   "Lay the cod fillet on the vegetables, sprinkle with the rest of the salt and bake for 10 minutes, until it flakes easily.",
+   "Squeeze the lemon over the dish. Chop the parsley and scatter it on top."
+  ]
+ },
+ {
+  "key": "zucchini-frittata",
+  "title": "Zucchini and basil frittata",
+  "description": "A thick, soft omelette from the pan. As good cold as it is warm.",
+  "cuisine": "italian",
+  "meal": "lunch",
+  "kids": false,
+  "meatless": true,
+  "prep": 10,
+  "cook": 15,
+  "servings": 2,
+  "nutrition": {
+   "calories": 481,
+   "protein": 25,
+   "carbs": 13,
+   "fat": 37,
+   "fiber": 4,
+   "sugar": 7
+  },
+  "ingredients": [
+   "6 eggs",
+   "1 zucchini",
+   "100 g spinach",
+   "1 onion",
+   "3 tbsp olive oil",
+   "1 bunch basil",
+   "0.5 tsp salt"
+  ],
+  "steps": [
+   "Slice the zucchini and onion thinly. Fry them in the olive oil in a pan with a lid for 6 minutes. Add the spinach for 1 minute.",
+   "Beat the eggs with the salt. Tear in the basil.",
+   "Pour the eggs over the vegetables. Cover and cook over low heat for 8 minutes, until the top is just set. Cut into wedges."
+  ]
+ },
+ {
+  "key": "lemon-rosemary-chicken",
+  "title": "Lemon rosemary chicken with potatoes",
+  "description": "Crisp potatoes and juicy chicken from one tray. The oven does the work.",
+  "cuisine": "italian",
+  "meal": "dinner",
+  "kids": true,
+  "meatless": false,
+  "prep": 10,
+  "cook": 45,
+  "servings": 4,
+  "nutrition": {
+   "calories": 618,
+   "protein": 44,
+   "carbs": 45,
+   "fat": 29,
+   "fiber": 7,
+   "sugar": 6
+  },
+  "ingredients": [
+   "800 g chicken thighs",
+   "800 g potatoes",
+   "2 red onions",
+   "4 cloves garlic",
+   "3 sprigs rosemary",
+   "4 tbsp olive oil",
+   "1 lemon",
+   "1 tsp salt",
+   "200 g green beans"
+  ],
+  "steps": [
+   "Heat the oven to 200°C. Cut the potatoes into small chunks and the red onions into wedges. Crush the garlic.",
+   "Mix the potatoes, red onions, garlic and rosemary on a baking tray with the olive oil and salt. Lay the chicken thighs on top and squeeze the lemon over them.",
+   "Roast for 45 minutes, until the chicken is cooked through and the potatoes are crisp.",
+   "Boil the green beans for 5 minutes near the end and serve them with the chicken."
+  ]
+ },
+ {
+  "key": "white-bean-kale-stew",
+  "title": "Tuscan white bean and kale stew",
+  "description": "Thick, garlicky and full of fiber. It tastes even better tomorrow.",
+  "cuisine": "italian",
+  "meal": "dinner",
+  "kids": false,
+  "meatless": true,
+  "prep": 10,
+  "cook": 25,
+  "servings": 4,
+  "nutrition": {
+   "calories": 397,
+   "protein": 17,
+   "carbs": 49,
+   "fat": 16,
+   "fiber": 18,
+   "sugar": 8
+  },
+  "ingredients": [
+   "800 g canned white beans",
+   "250 g kale",
+   "1 onion",
+   "2 carrots",
+   "4 cloves garlic",
+   "4 tbsp olive oil",
+   "400 g canned tomatoes",
+   "600 ml vegetable stock",
+   "2 sprigs rosemary",
+   "1 tsp salt"
+  ],
+  "steps": [
+   "Dice the onion and carrots and slice the garlic. Fry the onion and carrots in the olive oil for 7 minutes. Add the garlic and rosemary for 1 minute.",
+   "Add the canned tomatoes, vegetable stock and salt. Drain the white beans, mash a third of them with a fork and add them all.",
+   "Simmer for 10 minutes. Stir in the kale and cook for 6 more minutes, until tender. Take out the rosemary and serve."
+  ]
+ },
+ {
+  "key": "tom-kha-chicken",
+  "title": "Thai coconut chicken soup",
+  "description": "Creamy, sour and gently warming, with rice to make it a meal.",
+  "cuisine": "asian",
+  "meal": "dinner",
+  "kids": false,
+  "meatless": false,
+  "prep": 10,
+  "cook": 15,
+  "servings": 4,
+  "nutrition": {
+   "calories": 766,
+   "protein": 40,
+   "carbs": 64,
+   "fat": 39,
+   "fiber": 2,
+   "sugar": 7
+  },
+  "ingredients": [
+   "500 g chicken breast",
+   "800 ml coconut milk",
+   "500 ml chicken stock",
+   "250 g mushrooms",
+   "3 tbsp ginger",
+   "2 stalks lemongrass",
+   "3 tbsp fish sauce",
+   "2 limes",
+   "1 bunch cilantro",
+   "250 g rice"
+  ],
+  "steps": [
+   "Cook the rice. Slice the chicken breast and mushrooms thinly. Crush the lemongrass with the flat of a knife and slice the ginger.",
+   "Bring the coconut milk, chicken stock, lemongrass and ginger to a gentle simmer for 5 minutes.",
+   "Add the chicken and mushrooms and simmer for 7 minutes, until the chicken is cooked through.",
+   "Take the pan off the heat and remove the lemongrass. Stir in the fish sauce and the juice of the limes. Chop the cilantro and serve the soup with it and the rice."
+  ]
+ },
+ {
+  "key": "vietnamese-caramel-chicken",
+  "title": "Vietnamese caramel chicken",
+  "description": "Sticky, sweet and salty chicken over rice, with cool cucumber.",
+  "cuisine": "asian",
+  "meal": "dinner",
+  "kids": true,
+  "meatless": false,
+  "prep": 10,
+  "cook": 20,
+  "servings": 4,
+  "nutrition": {
+   "calories": 680,
+   "protein": 41,
+   "carbs": 83,
+   "fat": 21,
+   "fiber": 3,
+   "sugar": 18
+  },
+  "ingredients": [
+   "700 g chicken thighs",
+   "300 g rice",
+   "4 tbsp brown sugar",
+   "4 tbsp fish sauce",
+   "3 cloves garlic",
+   "1 tbsp ginger",
+   "2 tbsp sunflower oil",
+   "1 cucumber",
+   "2 carrots",
+   "3 spring onions",
+   "1 lime"
+  ],
+  "steps": [
+   "Cook the rice. Cut the chicken thighs into bite-size pieces. Grate the garlic and ginger. Cut the cucumber and carrots into thin strips and slice the spring onions.",
+   "Heat the sunflower oil in a wide pan over high heat and brown the chicken for 7 minutes.",
+   "Add the garlic and ginger for 1 minute, then the brown sugar, fish sauce and 4 tbsp water. Let it bubble for 6 minutes, until sticky and the chicken is cooked through.",
+   "Squeeze the lime over the vegetables. Serve the chicken on the rice with the vegetables and spring onions."
+  ]
+ },
+ {
+  "key": "peanut-sweet-potato-curry",
+  "title": "Peanut and sweet potato curry",
+  "description": "Creamy, a little sweet and entirely plant-based.",
+  "cuisine": "asian",
+  "meal": "dinner",
+  "kids": false,
+  "meatless": true,
+  "prep": 10,
+  "cook": 25,
+  "servings": 4,
+  "nutrition": {
+   "calories": 851,
+   "protein": 18,
+   "carbs": 111,
+   "fat": 39,
+   "fiber": 13,
+   "sugar": 18
+  },
+  "ingredients": [
+   "800 g sweet potatoes",
+   "400 ml coconut milk",
+   "100 g peanut butter",
+   "400 g canned tomatoes",
+   "200 g spinach",
+   "1 onion",
+   "3 cloves garlic",
+   "1 tbsp ginger",
+   "1 tbsp curry powder",
+   "2 tbsp sunflower oil",
+   "1 tsp salt",
+   "1 lime",
+   "250 g rice"
+  ],
+  "steps": [
+   "Cook the rice. Peel the sweet potatoes and cut them into small cubes. Chop the onion and grate the garlic and ginger.",
+   "Fry the onion in the sunflower oil for 5 minutes. Add the garlic, ginger and curry powder for 1 minute.",
+   "Add the sweet potatoes, coconut milk, canned tomatoes and salt. Cover and simmer for 15 minutes, until the sweet potatoes are soft.",
+   "Stir in the peanut butter and spinach and cook for 2 minutes. Add the juice of the lime and serve with the rice."
+  ]
+ },
+ {
+  "key": "golden-noodle-soup",
+  "title": "Golden coconut noodle soup",
+  "description": "Turmeric, ginger and coconut with silky rice noodles and crisp vegetables.",
+  "cuisine": "asian",
+  "meal": "dinner",
+  "kids": false,
+  "meatless": true,
+  "prep": 10,
+  "cook": 15,
+  "servings": 4,
+  "nutrition": {
+   "calories": 550,
+   "protein": 9,
+   "carbs": 71,
+   "fat": 26,
+   "fiber": 5,
+   "sugar": 8
+  },
+  "ingredients": [
+   "250 g rice noodles",
+   "400 ml coconut milk",
+   "1 l vegetable stock",
+   "2 tsp turmeric",
+   "2 tbsp ginger",
+   "3 cloves garlic",
+   "1 onion",
+   "2 tbsp sunflower oil",
+   "300 g broccoli",
+   "2 carrots",
+   "1 tsp salt",
+   "1 lime",
+   "1 bunch cilantro"
+  ],
+  "steps": [
+   "Slice the onion and carrots thinly, cut the broccoli into small florets and grate the ginger and garlic.",
+   "Fry the onion in the sunflower oil for 4 minutes. Add the ginger, garlic and turmeric for 1 minute.",
+   "Pour in the vegetable stock and coconut milk, add the salt and bring to a simmer. Cook the carrots and broccoli in it for 5 minutes.",
+   "Add the rice noodles and cook following the pack, until just soft. Stir in the juice of the lime. Chop the cilantro and scatter it on top."
+  ]
+ }
+]
