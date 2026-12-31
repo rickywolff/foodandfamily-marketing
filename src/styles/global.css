@@ -34,6 +34,7 @@
   body { @apply bg-cream font-sans text-ink antialiased; overflow-x: clip; }
   h1, h2, h3 { text-wrap: balance; letter-spacing: -0.035em; font-weight: 800; }
   p { text-wrap: pretty; }
+  picture > source { display: none; } /* our pictures are display: contents, so a source would count as a flex item */
   :focus-visible { outline: 3px solid var(--color-leaf); outline-offset: 3px; }
   ::selection { background: var(--color-leaf); color: var(--color-deep); }
 }
