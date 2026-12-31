@@ -1,5 +1,7 @@
 // The text of the privacy, terms and support pages. [words](address) becomes a link.
 export const COMPANY = 'Wolff Software'
+// From vergio.ai and Ricky.
+const BUSINESS = `${COMPANY} is a trade name of Ricky Wolff, Duinmeer 92, 3994 HB Houten, the Netherlands, registered with the Dutch Chamber of Commerce (KvK) under number 42111844.`
 export const CONTACT_EMAIL = 'ricky.wolff@vergio.ai'
 
 const EMAIL = `[${CONTACT_EMAIL}](mailto:${CONTACT_EMAIL})`
@@ -106,7 +108,7 @@ export const PRIVACY: TextPageCopy = {
           'Delete your account in the app, under Profile.',
           'Ask us for a copy of your data, to correct or delete it, to limit how we use it, or object to how we use it.',
         ],
-        `Email ${EMAIL} and we will answer within one month. If you are not happy with our answer, you can complain to the privacy authority in your country.`,
+        `Email ${EMAIL} and we will answer within one month. If you are not happy with our answer, you can complain to the privacy authority in your country. In the Netherlands, that is the Autoriteit Persoonsgegevens.`,
       ],
     },
     {
@@ -126,7 +128,8 @@ export const PRIVACY: TextPageCopy = {
       title: '11. Changes and contact',
       body: [
         'If we change this policy, we change the date at the top. If a change matters to you, we tell you in the app first.',
-        `Questions? Email ${COMPANY} at ${EMAIL}.`,
+        `Questions? Email us at ${EMAIL}.`,
+        BUSINESS,
       ],
     },
   ],
@@ -219,9 +222,10 @@ export const TERMS: TextPageCopy = {
     {
       title: '11. Other rules',
       body: [
-        `The law of the country where ${COMPANY} is established applies. If you are a consumer, you also keep the protection of the law of the country where you live, and you can go to a court there.`,
+        'Dutch law applies. If you are a consumer, you also keep the protection of the law of the country where you live, and you can go to a court there.',
         'If we change these terms in a way that matters to you, we tell you in the app before the change starts. If you do not agree, you can stop using Food & Family.',
-        `Questions? Email ${COMPANY} at ${EMAIL}.`,
+        `Questions? Email us at ${EMAIL}.`,
+        BUSINESS,
       ],
     },
   ],
@@ -273,7 +277,7 @@ export const SUPPORT: TextPageCopy = {
     },
     {
       title: 'Privacy and terms',
-      body: ['Read our [Privacy Policy](/privacy) and [Terms of Service](/terms).', `Food & Family is made by ${COMPANY}.`],
+      body: ['Read our [Privacy Policy](/privacy) and [Terms of Service](/terms).', `Food & Family is made by ${COMPANY}. ${BUSINESS}`],
     },
   ],
 }
