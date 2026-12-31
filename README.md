@@ -11,3 +11,5 @@ The website on foodandfamily.app: a static [Astro](https://astro.build) site wit
 ## Google Analytics and cookies
 
 Set `ANALYTICS` in `src/lib/site.ts` to the measurement ID (`G-…`) to switch it on. The cookie question, the "Cookies" link in the footer and the lines in the privacy policy appear with it. To try it without an ID: `PUBLIC_ANALYTICS=G-TEST npm run build`. Nothing from Google may load before a yes, and no and yes stay equally easy.
+
+Before switching it on, the privacy policy needs this to be true in the Google Analytics account: the data processing terms are accepted, data sharing with Google is off, and data retention is 2 or 14 months. Set `UPDATED` in `src/lib/legal.ts` to that day.

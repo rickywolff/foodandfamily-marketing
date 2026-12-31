@@ -47,6 +47,7 @@ export const PRIVACY: TextPageCopy = {
           'To handle payments and keep the records the law asks for.',
           'To keep the app safe, fix errors, prevent misuse and make the app better. This is our legitimate interest.',
           'To answer you when you contact us.',
+          ...(ANALYTICS ? ['To see how people use this website, with Google Analytics. We do this only if you say yes, and you can change your mind at any time.'] : []),
         ],
         'We do not sell your data, show ads, or use your recipes and plans to train AI models.',
       ],
@@ -100,6 +101,7 @@ export const PRIVACY: TextPageCopy = {
           'When you delete your account, your profile, private recipes, allergies and settings are removed from the app right away. Copies in backups are removed within 30 days.',
           'What you shared with a household stays with that household: recipes, planned meals and the shopping list. If nobody else is in it, everything is deleted.',
           'Payment records are kept for as long as tax law requires.',
+          ...(ANALYTICS ? ['Google Analytics keeps the details of visits for 14 months at most. After that, only totals are left.'] : []),
         ],
       ],
     },
@@ -109,6 +111,7 @@ export const PRIVACY: TextPageCopy = {
         [
           'Change or remove your details, allergies and diet in the app, under Profile.',
           'Delete your account in the app, under Profile.',
+          ...(ANALYTICS ? ['Change your cookie choice with Cookies at the bottom of every page of this website. That does not change what we did before.'] : []),
           'Ask us for a copy of your data, to correct or delete it, to limit how we use it, or object to how we use it.',
         ],
         `Email ${EMAIL} and we will answer within one month. If you are not happy with our answer, you can complain to the privacy authority in your country. In the Netherlands, that is the Autoriteit Persoonsgegevens.`,
