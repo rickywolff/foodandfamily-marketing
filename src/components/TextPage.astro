@@ -13,7 +13,7 @@ const links = (text: string) => escape(text).replace(/\[([^\]]+)\]\(([^)]+)\)/g,
     {page.updated && <p class="mt-3 text-sm">Last updated: {page.updated}</p>}
     <p class="mt-7" set:html={links(page.intro)} />
     {page.sections.map((section) => (
-      <section class="mt-10"><h2 class="text-2xl !tracking-tight text-ink">{section.title}</h2>
+      <section id={section.title.toLowerCase().replace(/[^a-z]+/g, '-').replace(/^-|-$/g, '')} class="mt-10"><h2 class="text-2xl !tracking-tight text-ink">{section.title}</h2>
         {section.body.map((item) => typeof item === 'string' ? <p class="mt-3" set:html={links(item)} /> : <ul class="mt-3 grid list-disc gap-2 pl-5">{item.map((line) => <li set:html={links(line)} />)}</ul>)}
       </section>
     ))}

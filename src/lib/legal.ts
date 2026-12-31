@@ -1,5 +1,3 @@
-import { ANALYTICS } from './site'
-
 // The text of the privacy, terms and support pages. [words](address) becomes a link.
 export const COMPANY = 'Wolff Software'
 // From vergio.ai and Ricky.
@@ -47,9 +45,10 @@ export const PRIVACY: TextPageCopy = {
           'To handle payments and keep the records the law asks for.',
           'To keep the app safe, fix errors, prevent misuse and make the app better. This is our legitimate interest.',
           'To answer you when you contact us.',
-          ...(ANALYTICS ? ['To see how people use this website, with Google Analytics. We do this only if you say yes, and you can change your mind at any time.'] : []),
+          'To see how people use this website, with Google Analytics. We do this only if you say yes, and you can change your mind at any time.',
+          'To show you ads for Food & Family on other websites and apps, and to learn the age groups and interests of our visitors, with the advertising features of Google Analytics. We do this only if you say yes to ads, which is a separate choice.',
         ],
-        'We do not sell your data, show ads, or use your recipes and plans to train AI models.',
+        'We do not sell your data, show ads in the app, or use your recipes and plans to train AI models.',
       ],
     },
     {
@@ -80,7 +79,7 @@ export const PRIVACY: TextPageCopy = {
           'Your household sees the recipes you share with it, the shared meal plan and shopping list, your name and photo, and your allergies and diet. Private recipes stay private.',
           'Anyone with a link you share can see that one recipe or template, until you stop sharing it.',
           'Companies that work for us handle data only to provide their service: Supabase (database, sign-in and photo storage), Vercel (hosting and visitor statistics), OpenAI and Google (AI features), Resend (the email with your sign-in code) and Stripe (payments).',
-          ...(ANALYTICS ? ['Google also counts visits to this website with Google Analytics, but only if you say yes to its cookies.'] : []),
+          'Google also counts visits to this website with Google Analytics, but only if you say yes to statistics. If you say yes to ads too, Google can also use those visits for its advertising features.',
           'Resend receives your email address only to send you that code. Google handles your sign-in if you choose Google, and the maker of your browser delivers timer alerts.',
           'Stripe may sell Plus to you in its own name. In that case, the checkout says so and Stripe is responsible for the payment data it collects.',
           'We share data with authorities only when the law requires it.',
@@ -101,7 +100,7 @@ export const PRIVACY: TextPageCopy = {
           'When you delete your account, your profile, private recipes, allergies and settings are removed from the app right away. Copies in backups are removed within 30 days.',
           'What you shared with a household stays with that household: recipes, planned meals and the shopping list. If nobody else is in it, everything is deleted.',
           'Payment records are kept for as long as tax law requires.',
-          ...(ANALYTICS ? ['Google Analytics keeps the details of a visit for 14 months at most, and the random number that recognizes your browser for up to 14 months after your last visit. After that, only totals are left.'] : []),
+          'Google Analytics keeps the details of a visit for 14 months at most, and the random number that recognizes your browser for up to 14 months after your last visit. After that, only totals are left.',
         ],
       ],
     },
@@ -111,7 +110,7 @@ export const PRIVACY: TextPageCopy = {
         [
           'Change or remove your details, allergies and diet in the app, under Profile.',
           'Delete your account in the app, under Profile.',
-          ...(ANALYTICS ? ['Change your cookie choice with Cookies at the bottom of every page of this website. That does not change what we did before.'] : []),
+          'Change your cookie choice with Cookies at the bottom of every page of this website. That does not change what we did before.',
           'Ask us for a copy of your data, to correct or delete it, to limit how we use it, or object to how we use it.',
         ],
         `Email ${EMAIL} and we will answer within one month. If you are not happy with our answer, you can complain to the privacy authority in your country. In the Netherlands, that is the Autoriteit Persoonsgegevens.`,
@@ -127,14 +126,12 @@ export const PRIVACY: TextPageCopy = {
       title: '10. Cookies',
       body: [
         'The app uses cookies to sign you in and keep you signed in, and keeps some data on your device so that it is fast and works without a connection. ' +
-          (ANALYTICS ? 'This website only places cookies if you say yes to them.' : 'This website sets no cookies.'),
-        'We count visits and measure speed with Vercel, without cookies and without following you to other websites. We use no advertising cookies.',
-        ...(ANALYTICS
-          ? [
-              'If you say yes on this website, we also use Google Analytics. It places cookies whose names start with _ga, which stay for up to six months. They tell us which pages and buttons people use and how they found us. Google handles this data for us, also in the United States. We have turned off its advertising features. Without your yes, nothing from Google Analytics is loaded.',
-              'We remember your answer on your device for six months. You can change it at any time with Cookies at the bottom of every page. If you change it to no, we remove those cookies.',
-            ]
-          : []),
+          'This website only places cookies if you say yes to them.',
+        'We count visits and measure speed with Vercel, without cookies and without following you to other websites.',
+        'If you say yes to statistics on this website, we also use Google Analytics. It places cookies whose names start with _ga, which stay for up to six months. They tell us which pages and buttons people use and how they found us. Google handles this data for us, also in the United States.',
+        'If you say yes to ads as well, we turn on the advertising features of Google Analytics: Google signals, reports about age groups, gender and interests, and audiences for ads. Google then combines our cookies with its own advertising cookies and, if you allow that in your Google account, with what it knows from that account. This lets Google show you ads for Food & Family on other websites and apps. We only see totals, not who you are. [How Google uses this data](https://policies.google.com/technologies/partner-sites).',
+        'We never send Google the foods you pick in our kitchen guide, and nothing from the app, such as your allergies, diet, recipes or plans.',
+        'Without your yes, nothing from Google Analytics is loaded. We remember your answer on your device for six months. You can change it at any time with Cookies at the bottom of every page. If you choose less, we remove the cookies that no longer fit. You can also turn off personalized ads in [Google\'s ad settings](https://myadcenter.google.com) or block Google Analytics everywhere with [its browser add-on](https://tools.google.com/dlpage/gaoptout).',
       ],
     },
     {
