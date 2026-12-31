@@ -1,11 +1,12 @@
 import type { Metadata } from 'next'
-import PrivacyPageContent from '@/components/privacy/PrivacyPageContent'
+import TextPage from '@/components/text-page/TextPage'
+import { PRIVACY } from '@/lib/legal'
 
 export const metadata: Metadata = {
-  title: 'Privacy Policy',
-  description: 'Privacy Policy for Food & Family.',
+  title: PRIVACY.title,
+  description: 'What Food & Family keeps, why, and what you can do about it.',
 }
 
 export default function Page() {
-  return <PrivacyPageContent />
+  return <TextPage page={PRIVACY} />
 }
