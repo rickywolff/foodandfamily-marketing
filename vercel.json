@@ -6,7 +6,10 @@
   "outputDirectory": "dist",
   "cleanUrls": true,
   "trailingSlash": false,
-  "redirects": [{ "source": "/tools/meal-planner", "destination": "/meal-plans", "permanent": false }],
+  "redirects": [
+    { "source": "/tools/meal-planner", "destination": "/meal-plans", "permanent": false },
+    { "source": "/with/:handle", "destination": "https://app.foodandfamily.app/with/:handle", "permanent": false }
+  ],
   "headers": [
     { "source": "/(clips|_astro)/(.*)", "headers": [{ "key": "Cache-Control", "value": "public, max-age=31536000, immutable" }] }
   ]
