@@ -1,6 +1,7 @@
 ---
 import Page from '../../layouts/Page.astro'
 import PlanCard from '../../components/PlanCard.astro'
+import Reads from '../../components/Reads.astro'
 import Join from '../../components/Join.astro'
 import { collections, planPath, plans } from '../../content/plans'
 import { SITE } from '../../lib/site'
@@ -18,5 +19,6 @@ import { SITE } from '../../lib/site'
       <div class="mt-8 grid gap-12 md:grid-cols-3 md:gap-6">{plans.filter((plan) => plan.collection === collection.slug).map((plan) => <PlanCard plan={plan} label={false} />)}</div>
     </section>
   ))}
+  <Reads match={(article) => article.data.hub === 'meal-plans'} />
   <Join photo="pizza-margherita" from="meal-plans-end" title="Make it your own week." text="Swap a dinner, say who cooks, and share the shopping list with everyone at home." />
 </Page>

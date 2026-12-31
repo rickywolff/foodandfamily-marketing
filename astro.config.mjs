@@ -1,4 +1,5 @@
 import { defineConfig } from 'astro/config'
+import mdx from '@astrojs/mdx'
 import sitemap from '@astrojs/sitemap'
 import tailwindcss from '@tailwindcss/vite'
 
@@ -6,6 +7,6 @@ export default defineConfig({
   site: 'https://www.foodandfamily.app',
   trailingSlash: 'never',
   build: { format: 'file', inlineStylesheets: 'always' },
-  integrations: [sitemap()],
+  integrations: [mdx(), sitemap()],
   vite: { plugins: [tailwindcss()] },
 })

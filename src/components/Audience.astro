@@ -6,6 +6,7 @@ import Join from './Join.astro'
 import Phone from './Phone.astro'
 import Photo from './Photo.astro'
 import PlanCard from './PlanCard.astro'
+import Reads from './Reads.astro'
 import { plans } from '../content/plans'
 import { recipe, start } from '../lib/site'
 interface Moment { title: string; text: string; screen: 'plan' | 'shop' | 'recipes' | 'cook'; alt: string }
@@ -34,5 +35,6 @@ const from = path.slice(1)
     <a href={`/meal-plans/${collection}`} class="btn quiet mt-10">More like this <Icon name="arrow" /></a>
   </section>
   <section class="wrap py-24 md:py-36"><dl class="grid gap-10 md:grid-cols-3 md:gap-12">{extras.map(([term, text]) => <div><dt class="text-2xl font-extrabold tracking-tight">{term}</dt><dd class="mt-2 text-lg leading-relaxed text-soft">{text}</dd></div>)}</dl></section>
+  <Reads match={(article) => article.data.hub === from} />
   <Join photo={end[0]} from={`${from}-end`} title={end[1]} text={end[2]} />
 </Page>

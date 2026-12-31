@@ -2,6 +2,7 @@
 import Page from '../../../layouts/Page.astro'
 import RecipeCard from '../../../components/RecipeCard.astro'
 import Icon from '../../../components/Icon.astro'
+import Reads from '../../../components/Reads.astro'
 import Join from '../../../components/Join.astro'
 import { collections, DAYS, planPath, plans, type Plan } from '../../../content/plans'
 import { groceries } from '../../../lib/groceries'
@@ -41,5 +42,6 @@ const path = planPath(plan)
       <ul class="mt-6 grid gap-x-10 sm:grid-cols-2">{list.map((item) => <li><label class="flex min-h-12 cursor-pointer items-center gap-3 border-b border-line py-2 has-checked:text-soft has-checked:line-through"><input type="checkbox" class="size-5 shrink-0 accent-green" /><span class="flex-1 first-letter:uppercase">{item.name}</span><span class="text-soft">{item.amount}</span></label></li>)}</ul>
     </div>
   </section>
+  <Reads match={(article) => article.data.plans.includes(plan.slug)} />
   <Join photo={dishes[0]!.key} from={`${plan.slug}-end`} title="Want this list on both your phones?" text="In Food & Family the plan fills one shared shopping list. Tick something off, and it's gone for everyone." />
 </Page>

@@ -3,6 +3,7 @@ import Page from '../../layouts/Page.astro'
 import Chat from '../../components/Chat.astro'
 import Connect from '../../components/Connect.astro'
 import Icon from '../../components/Icon.astro'
+import Reads from '../../components/Reads.astro'
 import Join from '../../components/Join.astro'
 import Phone from '../../components/Phone.astro'
 import { skillPath, skills } from '../../content/skills'
@@ -32,5 +33,6 @@ import { SITE, start } from '../../lib/site'
       <ul class="mt-7 grid gap-3.5 text-lg font-bold">{['You say yes before anything is saved', 'Allergies, your account and payment stay out of the chat', 'Disconnect in the app whenever you like'].map((line) => <li class="flex gap-3"><Icon name="check" class="mt-0.5 size-6 shrink-0 text-green" />{line}</li>)}</ul></div>
   </section>
   <section id="connect" class="wrap pb-20 md:pb-32"><Connect from="assistants-connect" /><p class="mt-7 text-center text-soft">For developers: <a href="/mcp" class="font-bold text-green underline underline-offset-4">the MCP server and its tools</a></p></section>
+  <Reads match={(article) => article.data.hub === 'chatgpt-and-claude'} />
   <Join photo="black-bean-chili" from="assistants-end" title="Your next good idea is worth keeping." text="Start your kitchen, connect your assistant and cook it on Thursday." />
 </Page>

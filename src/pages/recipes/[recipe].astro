@@ -4,6 +4,7 @@ import Page from '../../layouts/Page.astro'
 import Photo from '../../components/Photo.astro'
 import RecipeCard from '../../components/RecipeCard.astro'
 import Icon from '../../components/Icon.astro'
+import Reads from '../../components/Reads.astro'
 import Join from '../../components/Join.astro'
 import { foodIn, foodPath } from '../../content/kitchen'
 import { planPath, plans } from '../../content/plans'
@@ -51,5 +52,6 @@ const facts = [[`${minutes(dish)} min`, 'total'], [`${calories}`, 'kcal'], [`${p
   </article>
   {inPlans.length > 0 && <section class="wrap pb-16">{inPlans.map((plan) => <a href={planPath(plan)} class="flex items-center justify-between gap-6 rounded-[2rem] bg-mint p-7 md:p-9"><span><span class="block font-bold text-green">Part of a week of dinners</span><span class="mt-1 block text-2xl font-extrabold tracking-tight">{plan.title}</span></span><Icon name="arrow" class="size-7 shrink-0 text-green" /></a>)}</section>}
   {more.length > 0 && <section class="wrap pb-20 md:pb-28"><h2 class="text-3xl md:text-4xl">More like this</h2><div class="mt-7 grid grid-cols-2 gap-x-4 gap-y-9 lg:grid-cols-4 lg:gap-x-6">{more.map((other) => <RecipeCard dish={other} />)}</div></section>}
+  <Reads match={(article) => article.data.dishes.includes(dish.key)} />
   <Join photo={dish.key} from={`${dish.key}-end`} title="Cooking this for more people?" text="Save it in Food & Family, plan it for a day and share the groceries with everyone at home." />
 </Page>

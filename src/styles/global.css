@@ -57,6 +57,19 @@
 
 .bubble { justify-self: end; max-width: 85%; border-radius: 1.4rem 1.4rem 0.4rem 1.4rem; background: var(--color-mint); padding: 0.8rem 1.1rem; font-weight: 600; line-height: 1.45; }
 
+/* The running text of an article. */
+.prose {
+  @apply text-lg leading-[1.75] text-soft;
+  & > * + * { margin-top: 1.25rem; }
+  & > h2 { @apply text-3xl leading-tight text-ink md:text-4xl; margin-top: 3.25rem; }
+  & > h3 { @apply text-2xl leading-tight text-ink; margin-top: 2.25rem; }
+  & > :is(p, ul, ol) a { @apply font-semibold text-green underline underline-offset-4; }
+  & > :is(p, ul, ol) strong { @apply font-bold text-ink; }
+  & > :is(ul, ol) { @apply grid gap-2.5 pl-6; }
+  & > ul { list-style: disc; }
+  & > ol { list-style: decimal; }
+}
+
 .phone {
   position: relative;
   aspect-ratio: 393 / 790;

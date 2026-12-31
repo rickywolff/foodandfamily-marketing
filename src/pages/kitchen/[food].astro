@@ -3,6 +3,7 @@ import Page from '../../layouts/Page.astro'
 import FoodPhoto from '../../components/FoodPhoto.astro'
 import RecipeCard from '../../components/RecipeCard.astro'
 import Icon from '../../components/Icon.astro'
+import Reads from '../../components/Reads.astro'
 import Join from '../../components/Join.astro'
 import { dishesWith, foodPath, foodPhoto, foods, perPerson, sources, uses, type Food } from '../../content/kitchen'
 import { planPath, plans } from '../../content/plans'
@@ -55,5 +56,6 @@ const title = `What to cook with ${food.name}`
     <h2 class="text-3xl md:text-4xl">What else is in the fridge?</h2>
     <div class="mt-7 grid grid-cols-3 gap-3 md:grid-cols-6 md:gap-4">{near.map(({ other }) => <a href={foodPath(other)} class="group isolate rounded-[1.5rem] bg-white p-3 text-center"><FoodPhoto food={other} sizes="(min-width: 48rem) 11rem, 28vw" class="aspect-square w-full transition-transform duration-500 ease-out-soft group-hover:scale-108" /><span class="block pb-1 text-[0.95rem] font-bold leading-tight first-letter:uppercase">{other.name}</span></a>)}</div>
   </section>
+  <Reads match={(article) => article.data.foods.includes(food.slug)} />
   <Join photo={dishes[0]!.key} from={`kitchen-${food.slug}-end`} title="Waste less, without thinking about it." text="Plan your week in Food & Family. Everyone at home sees what's for dinner and what still has to be bought." />
 </Page>
