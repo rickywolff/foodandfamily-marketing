@@ -101,7 +101,7 @@ export const PRIVACY: TextPageCopy = {
           'When you delete your account, your profile, private recipes, allergies and settings are removed from the app right away. Copies in backups are removed within 30 days.',
           'What you shared with a household stays with that household: recipes, planned meals and the shopping list. If nobody else is in it, everything is deleted.',
           'Payment records are kept for as long as tax law requires.',
-          ...(ANALYTICS ? ['Google Analytics keeps the details of visits for 14 months at most. After that, only totals are left.'] : []),
+          ...(ANALYTICS ? ['Google Analytics keeps the details of a visit for 14 months at most, and the random number that recognizes your browser for up to 14 months after your last visit. After that, only totals are left.'] : []),
         ],
       ],
     },
