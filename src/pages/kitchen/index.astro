@@ -1,0 +1,82 @@
+---
+import Page from '../../layouts/Page.astro'
+import FoodPhoto from '../../components/FoodPhoto.astro'
+import RecipeCard from '../../components/RecipeCard.astro'
+import Join from '../../components/Join.astro'
+import { dishesWith, foodPath, foods, uses } from '../../content/kitchen'
+import { recipes, SITE } from '../../lib/site'
+const groups = ['Vegetables', 'Fruit and herbs', 'Meat and fish', 'Fridge and cupboard'] as const
+// One tile per food in the picker: the ones people most often have left over.
+const dishes = recipes.filter((dish) => dish.meal !== 'breakfast').map((dish) => ({ dish, has: foods.filter((food) => uses(dish, food)).map((food) => food.slug) }))
+---
+<Page title="What can I cook with what I have? | Food & Family" description="Tap what's in your fridge and see dinners that use it up. With how long every food keeps and what to use instead." from="kitchen" crumbs={[{ name: 'Kitchen guide', path: '/kitchen' }]}
+  data={[{ '@type': 'ItemList', name: 'Kitchen guide', itemListElement: foods.map((food, index) => ({ '@type': 'ListItem', position: index + 1, name: `What to cook with ${food.name}`, url: SITE + foodPath(food) })) }]}>
+  <section class="wrap pb-10 pt-16 md:pt-24">
+    <h1 class="display enter max-w-[11ch]">What's in your fridge?</h1>
+    <p class="lead enter mt-6 max-w-xl" style="--i:1">Tap what you have. You see the dinners that use most of it.</p>
+  </section>
+  <section class="wrap" data-picker>
+    {groups.map((group) => (
+      <fieldset class="pb-9">
+        <legend class="pb-4 text-xl font-extrabold tracking-tight">{group}</legend>
+        <div class="grid grid-cols-4 gap-2 sm:grid-cols-5 md:grid-cols-7 md:gap-3">
+          {foods.filter((food) => food.group === group).map((food) => (
+            <label class="food group relative isolate block cursor-pointer rounded-[1.25rem] bg-white p-1.5 text-center shadow-[inset_0_0_0_1px_var(--color-line)] md:rounded-[1.6rem] md:p-3">
+              <input type="checkbox" value={food.slug} class="sr-only" />
+              <FoodPhoto food={food} sizes="(min-width: 48rem) 9rem, 21vw" class="aspect-square w-full" />
+              <span class="block px-0.5 pb-1 text-[0.78rem] font-bold leading-tight first-letter:uppercase md:text-[0.95rem]">{food.name}</span>
+            </label>
+          ))}
+        </div>
+      </fieldset>
+    ))}
+    <div id="dinners" class="scroll-mt-28 pb-20 pt-6 md:pb-28">
+      <div class="flex min-h-12 items-center justify-between gap-4">
+        <h2 class="title" data-title aria-live="polite">Quick ideas</h2>
+        <button type="button" data-clear hidden class="rounded-full bg-white px-5 py-3 font-bold shadow-[inset_0_0_0_1px_var(--color-line)]">Clear</button>
+      </div>
+      <div data-dishes class="mt-8 grid grid-cols-2 gap-x-4 gap-y-9 md:grid-cols-3 lg:grid-cols-4 lg:gap-x-6">
+        {dishes.map(({ dish, has }, index) => <div data-has={has.join(' ')} hidden={index >= 8}><RecipeCard dish={dish} /><p data-uses class="mt-1 text-[0.95rem] font-bold text-green"></p></div>)}
+      </div>
+    </div>
+    <a href="#dinners" data-jump hidden class="btn fixed inset-x-5 bottom-5 z-30 shadow-card md:left-1/2 md:right-auto md:-translate-x-1/2"></a>
+  </section>
+  <section class="wrap pb-20 md:pb-28">
+    <h2 class="title">How long it keeps</h2>
+    <p class="lead mt-4 max-w-2xl">In the fridge, unless it says otherwise. Tap a food for the freezer, the source and what to use instead.</p>
+    <ul class="mt-8 grid gap-x-12 md:grid-cols-2">{foods.map((food) => <li><a href={foodPath(food)} class="flex items-baseline justify-between gap-5 border-b border-line py-3.5 hover:text-green"><span class="font-bold first-letter:uppercase">{food.name}{food.state && <span class="font-normal text-soft"> · {food.state.toLowerCase()}</span>}</span><span class="text-right text-soft">{food.fridge ?? `${food.counter}, on the counter`} · {dishesWith(food).length}&nbsp;dinners</span></a></li>)}</ul>
+  </section>
+  <Join photo="chicken-tortilla-soup" from="kitchen-end" title="Tomorrow's dinner, from today's fridge." text="Save the dinners you like, plan them on a day and share the groceries with everyone at home." />
+</Page>
+<style>
+  .food { transition: transform 0.4s var(--ease-spring), box-shadow 0.25s, background-color 0.25s; }
+  .food:active { transform: scale(0.94); }
+  .food:has(:checked) { background: #fff; box-shadow: inset 0 0 0 3px var(--color-green), 0 10px 24px rgb(47 95 84 / 18%); transform: translateY(-3px); }
+  .food:has(:focus-visible) { outline: 3px solid var(--color-leaf); outline-offset: 3px; }
+</style>
+<script>
+  const picker = document.querySelector<HTMLElement>('[data-picker]')!
+  const get = <T extends HTMLElement>(name: string) => picker.querySelector<T>(`[data-${name}]`)!
+  const boxes = [...picker.querySelectorAll<HTMLInputElement>('input')]
+  const list = get('dishes'), title = get('title'), clear = get<HTMLButtonElement>('clear'), jump = get('jump')
+  const cards = [...list.children] as HTMLElement[]
+  function show() {
+    const have = boxes.filter((box) => box.checked).map((box) => box.value)
+    const found = cards.map((card, index) => ({ card, index, hits: (card.dataset.has ?? '').split(' ').filter((food) => have.includes(food)).length }))
+    const some = found.filter((item) => item.hits > 0).sort((a, b) => b.hits - a.hits || a.index - b.index)
+    for (const { card, index, hits } of found) {
+      card.hidden = have.length ? !some.slice(0, 12).some((item) => item.card === card) : index >= 8
+      card.querySelector<HTMLElement>('[data-uses]')!.textContent = have.length > 1 ? `Uses ${hits} of ${have.length}` : ''
+    }
+    list.append(...(have.length ? some.map((item) => item.card) : cards))
+    title.textContent = have.length ? 'Use it up tonight' : 'Quick ideas'
+    clear.hidden = jump.hidden = !have.length
+    jump.textContent = some.length === 1 ? 'See 1 dinner' : `See ${Math.min(some.length, 12)} dinners`
+    history.replaceState(null, '', have.length ? `?have=${have.join(',')}` : location.pathname)
+  }
+  picker.addEventListener('change', show)
+  clear.addEventListener('click', () => { boxes.forEach((box) => (box.checked = false)); show(); picker.scrollIntoView({ behavior: 'smooth' }) })
+  new IntersectionObserver(([entry]) => { jump.classList.toggle('invisible', !!entry?.isIntersecting || (entry?.boundingClientRect.top ?? 1) < 0) }, { rootMargin: '0px 0px -45% 0px' }).observe(list)
+  const asked = new URLSearchParams(location.search).get('have')?.split(',') ?? []
+  if (asked.length) { boxes.forEach((box) => (box.checked = asked.includes(box.value))); show() }
+</script>

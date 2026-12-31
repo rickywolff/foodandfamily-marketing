@@ -4,6 +4,8 @@ import Photo from '../components/Photo.astro'
 import Phone from '../components/Phone.astro'
 import Icon from '../components/Icon.astro'
 import PlanCard from '../components/PlanCard.astro'
+import FoodPhoto from '../components/FoodPhoto.astro'
+import { foodPath, foods as guide } from '../content/kitchen'
 import { Image } from 'astro:assets'
 import { plans } from '../content/plans'
 import { start, SITE } from '../lib/site'
@@ -29,7 +31,7 @@ const title = 'Food & Family: plan dinners, shop and cook together'
 const description = 'Keep your recipes, plan the week and share one shopping list with your household. Works on its own, or with ChatGPT and Claude. Free to use.'
 ---
 <Page title={title} description={description} from="home" data={[
-  { '@type': 'SoftwareApplication', '@id': `${SITE}/#app`, name: 'Food & Family', applicationCategory: 'LifestyleApplication', operatingSystem: 'Web, Android, iOS', url: `${SITE}/`, description, offers: { '@type': 'Offer', price: '0', priceCurrency: 'USD' }, publisher: { '@id': `${SITE}/#maker` } },
+  { '@type': 'SoftwareApplication', '@id': `${SITE}/#app`, name: 'Food & Family', applicationCategory: 'LifestyleApplication', operatingSystem: 'Web', url: `${SITE}/`, description, offers: { '@type': 'Offer', price: '0', priceCurrency: 'USD' }, publisher: { '@id': `${SITE}/#maker` } },
 ]}>
   <!-- Opening -->
   <section class="relative overflow-clip pb-16 pt-12 text-center md:pb-24 md:pt-16">
@@ -142,6 +144,22 @@ const description = 'Keep your recipes, plan the week and share one shopping lis
     <div class="mt-12 grid gap-12 md:grid-cols-3 md:gap-6">
       {plans.slice(0, 3).map((plan) => <div class="rise"><PlanCard plan={plan} /></div>)}
     </div>
+  </section>
+
+  <!-- Kitchen guide -->
+  <section id="fridge" class="mb-5 overflow-clip bg-white py-20 text-center md:mb-6 md:py-32">
+    <div class="wrap">
+      <h2 class="title rise">What's in your fridge?</h2>
+      <p class="lead mx-auto mt-5 max-w-md">Half a bag of spinach and three carrots are already most of a dinner.</p>
+    </div>
+    {[guide.filter((_, index) => index % 2 === 0), guide.filter((_, index) => index % 2)].map((row, line) => (
+      <div class="mt-8 flex w-max md:mt-10">
+        <div class="drift flex" style={line ? 'animation-direction:reverse' : undefined}>
+          {[0, 1].map((copy) => <div class="flex" aria-hidden={copy ? 'true' : undefined}>{row.map((item) => <a href={foodPath(item)} tabindex={copy ? -1 : undefined} class="group isolate block w-28 px-3 md:w-48 md:px-5"><FoodPhoto food={item} sizes="(min-width: 48rem) 10rem, 6rem" class="aspect-square w-full transition-transform duration-500 ease-out-soft group-hover:scale-112" /><span class="block text-sm font-bold first-letter:uppercase md:text-base">{item.name}</span></a>)}</div>)}
+        </div>
+      </div>
+    ))}
+    <a href="/kitchen" class="btn mt-10 md:mt-14">Tap what you have</a>
   </section>
 
   <!-- Recipes and cooking -->
