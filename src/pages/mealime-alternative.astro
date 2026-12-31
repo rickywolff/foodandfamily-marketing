@@ -7,36 +7,36 @@ import PlanCard from '../components/PlanCard.astro'
 import { plans } from '../content/plans'
 import { start } from '../lib/site'
 const path = '/mealime-alternative'
-const steps = [['Pick a week', 'Open one of our plans below. You see the dinners, the recipes and the grocery list before you make an account.'], ['Bring what you still have', 'Paste a link, take a photo of a printed recipe or paste the text of a screenshot. Each becomes a clean recipe.'], ['Invite the others', 'Send one link. They see the plan and share the shopping list, also for free.']]
+const steps = [['Pick a week', 'Open one of our plans below. You see the dinners, the recipes and the grocery list before you make an account.'], ['Add the recipes you still have', 'Paste a link, take a photo of a printed recipe or paste the text of a screenshot. Food & Family turns it into a recipe with amounts and steps.'], ['Invite your household', 'Send one link. Everyone sees the plan and shares the shopping list, also for free.']]
 const rows = [['Recipes and meal planning', 'Yes', 'Yes'], ["Mealime's own recipes", 'No', 'Yes'], ['Where you find it', 'On any phone or computer', 'Inside the store apps of Albertsons Companies'], ['Price', 'Free', 'Free'], ['Your own recipes', 'From links, photos and text', 'Check their app'], ['Your household', 'One plan and one list, with a cook for each dinner', 'Check their app']]
 ---
 <Page title="Mealime closed. Here's where to plan dinner now | Food & Family" description="Mealime stopped on 21 October 2026. How to start again in ten minutes, with ready-made weeks, one grocery list and room for the whole household." from="mealime" crumbs={[{ name: 'Coming from Mealime', path }]}
   data={[{ '@type': 'Article', headline: 'Mealime closed. Here is where to plan dinner now', datePublished: '2026-12-31', dateModified: '2026-12-31', author: { '@type': 'Organization', name: 'Food & Family' }, mainEntityOfPage: `https://www.foodandfamily.app${path}` }]}>
   <section class="wrap grid items-center gap-12 pb-16 pt-14 md:grid-cols-[1.25fr_1fr] md:gap-16 md:pb-24 md:pt-20">
     <div>
-      <h1 class="display enter !text-[clamp(2.8rem,6.6vw,5.8rem)]">Mealime stopped. Dinner didn't.</h1>
-      <p class="lead enter mt-6 max-w-xl" style="--i:1"><a class="underline underline-offset-4" href="https://www.mealime.com/closing" rel="noopener">Mealime closed on 21 October 2026</a>. If you miss picking a week and getting one grocery list, you can have that again tonight.</p>
+      <h1 class="display enter !text-[clamp(2.8rem,6.6vw,5.8rem)]">Mealime has closed. You can plan dinner here.</h1>
+      <p class="lead enter mt-6 max-w-xl" style="--i:1"><a class="underline underline-offset-4" href="https://www.mealime.com/closing" rel="noopener">Mealime closed on 21 October 2026</a>. In Food &amp; Family you can also pick a week of dinners and get one grocery list. It's free.</p>
       <div class="enter mt-8 flex flex-wrap gap-3" style="--i:2"><a href={start('mealime')} class="btn">Start free</a><a href="#weeks" class="btn quiet">See the weeks</a></div>
     </div>
     <Phone screen="plan" clip eager alt="A week of dinners in Food & Family" class="mx-auto w-[62vw] max-w-[19rem]" />
   </section>
   <section class="wrap pb-20 md:pb-28">
-    <h2 class="title">Start again in ten minutes</h2>
+    <h2 class="title">How to switch to Food &amp; Family</h2>
     <ol class="mt-9 grid gap-8 md:grid-cols-3 md:gap-12">{steps.map(([name, text], index) => <li><span class="grid size-11 place-items-center rounded-full bg-green text-lg font-extrabold text-white">{index + 1}</span><h3 class="mt-4 text-2xl">{name}</h3><p class="mt-1.5 text-lg leading-relaxed text-soft">{text}</p></li>)}</ol>
   </section>
   <section id="weeks" class="wrap pb-20 md:pb-28">
-    <h2 class="title">A week to begin with</h2>
+    <h2 class="title">Ready-made weeks to start with</h2>
     <div class="mt-9 grid gap-12 md:grid-cols-3 md:gap-6">{['quick-family-week', 'quick-high-protein-week', 'quick-vegetarian-week'].map((slug) => <PlanCard plan={plans.find((plan) => plan.slug === slug)!} />)}</div>
   </section>
   <section class="wrap pb-20 md:pb-28">
-    <h2 class="title max-w-[16ch]">Us, or Mealime's own follow-up?</h2>
-    <p class="lead mt-5 max-w-2xl">Mealime moved its recipes and planning tools to Meals Hub, inside the store apps of Albertsons Companies in the US. If you shop there and mostly want their recipes, Meals Hub is the closest thing to what you had. If you want your own recipes and a household that plans along, try us.</p>
+    <h2 class="title max-w-[16ch]">Food &amp; Family or Meals Hub?</h2>
+    <p class="lead mt-5 max-w-2xl">Mealime moved its recipes and planning tools to Meals Hub, inside the store apps of Albertsons Companies in the US. If you shop there and mostly want their recipes, Meals Hub is closest to what you had. If you want to use your own recipes and plan together with your household, try Food &amp; Family.</p>
     <div class="mt-8 overflow-x-auto rounded-[2rem] bg-white p-3 shadow-card md:p-6"><table class="w-full text-left"><thead><tr><th class="p-3 md:p-4"><span class="sr-only">What</span></th><th class="p-3 text-green md:p-4">Food &amp; Family</th><th class="p-3 md:p-4">Meals Hub</th></tr></thead><tbody>{rows.map(([what, us, them]) => <tr class="border-t border-line"><th class="p-3 font-semibold md:p-4" scope="row">{what}</th><td class="p-3 font-bold text-green md:p-4">{us}</td><td class="p-3 text-soft md:p-4">{them}</td></tr>)}</tbody></table></div>
     <p class="mt-4 text-sm text-soft">We make Food &amp; Family, so we're not neutral. What we say about Mealime and Meals Hub comes from <a class="underline underline-offset-4" href="https://www.mealime.com/closing" rel="noopener">Mealime's closing page</a>, checked on 31 December 2026. We have no connection with either.</p>
   </section>
   <section class="wrap grid gap-10 pb-24 md:grid-cols-2 md:gap-16 md:pb-32">
-    <div><h2 class="text-3xl">Can I still get my Mealime recipes?</h2><p class="mt-3 text-lg leading-relaxed text-soft">Mealime said it would delete personal data when the app closed. What you printed, sent to someone or have as a screenshot can still come along. For the rest, look in Meals Hub.</p></div>
+    <div><h2 class="text-3xl">Can I still get my Mealime recipes?</h2><p class="mt-3 text-lg leading-relaxed text-soft">Mealime said it would delete personal data when the app closed. What you printed, sent to someone or have as a screenshot can still be added to Food &amp; Family. For other Mealime recipes, look in Meals Hub.</p></div>
     <div><h2 class="text-3xl">What does Food &amp; Family cost?</h2><p class="mt-3 text-lg leading-relaxed text-soft">Your recipes, plan and shopping list are free, for everyone at home. <a href="/pricing" class="font-bold text-green underline underline-offset-4">See what's free</a>.</p></div>
   </section>
-  <Join photo="chicken-tacos" from="mealime-end" title="Pick a week, and you're back." text="Five dinners, one grocery list, and this time the others can help." />
+  <Join photo="chicken-tacos" from="mealime-end" title="Plan your next week of dinners." text="Pick five dinners, get one grocery list and share both with everyone at home." />
 </Page>

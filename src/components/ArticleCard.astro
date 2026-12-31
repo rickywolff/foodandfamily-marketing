@@ -1,0 +1,11 @@
+---
+import Photo from './Photo.astro'
+import { articlePath, hubs, readingTime, type Article } from '../lib/blog'
+interface Props { article: Article; sizes?: string; eager?: boolean }
+const { article, sizes = '(min-width: 48rem) 24rem, 92vw', eager } = Astro.props
+---
+<a href={articlePath(article)} class="group block">
+  <div class="aspect-[4/3] overflow-hidden rounded-[2rem] bg-sand"><Photo name={article.data.photo} alt="" sizes={sizes} eager={eager} class="size-full object-cover transition-transform duration-700 ease-out-soft group-hover:scale-107" /></div>
+  <p class="mt-4 text-sm font-bold text-green">{hubs[article.data.hub]} · {readingTime(article)} min read</p>
+  <h3 class="mt-1 text-2xl leading-tight">{article.data.title}</h3>
+</a>

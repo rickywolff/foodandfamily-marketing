@@ -3,14 +3,14 @@ import Page from '../../layouts/Page.astro'
 import RecipeCard from '../../components/RecipeCard.astro'
 import Join from '../../components/Join.astro'
 import { recipes, SITE } from '../../lib/site'
-const kitchens = [['italian', 'Italian'], ['asian', 'Asian'], ['mexican', 'Mexican'], ['indian', 'Indian'], ['', 'From everywhere']] as const
+const kitchens = [['italian', 'Italian'], ['asian', 'Asian'], ['mexican', 'Mexican'], ['indian', 'Indian'], ['', 'More dinners']] as const
 const groups = kitchens.map(([key, name]) => ({ name, dishes: recipes.filter((dish) => (key ? dish.cuisine === key : !kitchens.some(([other]) => other === dish.cuisine))) }))
 ---
-<Page title="Dinner recipes for families and meal prep | Food & Family" description={`${recipes.length} dinners with clear steps, exact amounts, calories and protein. No life stories, no ads.`} from="recipes" crumbs={[{ name: 'Recipes', path: '/recipes' }]}
+<Page title="Dinner recipes for families and meal prep | Food & Family" description={`${recipes.length} dinners with clear steps, exact amounts, calories and protein. Without ads or long stories.`} from="recipes" crumbs={[{ name: 'Recipes', path: '/recipes' }]}
   data={[{ '@type': 'ItemList', name: 'Recipes', itemListElement: recipes.map((dish, index) => ({ '@type': 'ListItem', position: index + 1, name: dish.title, url: `${SITE}/recipes/${dish.key}` })) }]}>
   <section class="wrap pb-12 pt-16 md:pt-24">
-    <h1 class="display enter max-w-[11ch]">Just the recipe.</h1>
-    <p class="lead enter mt-6 max-w-xl" style="--i:1">No life stories, no pop-ups. Exact amounts, short steps, and calories and protein for every portion.</p>
+    <h1 class="display enter max-w-[13ch]">Easy dinner recipes with clear steps.</h1>
+    <p class="lead enter mt-6 max-w-xl" style="--i:1">Every recipe has exact amounts and short steps, with calories and protein for each portion.</p>
   </section>
   {groups.map((group, first) => (
     <section class="wrap pb-16 md:pb-24">
@@ -18,5 +18,5 @@ const groups = kitchens.map(([key, name]) => ({ name, dishes: recipes.filter((di
       <div class="mt-7 grid grid-cols-2 gap-x-4 gap-y-9 md:grid-cols-3 lg:grid-cols-4 lg:gap-x-6">{group.dishes.map((dish, index) => <RecipeCard dish={dish} eager={first === 0 && index < 2} />)}</div>
     </section>
   ))}
-  <Join photo="lasagne" from="recipes-end" title="Keep your own recipes like this." text="Paste a link, or take a photo of the page. You get a clean recipe that everyone at home can open." />
+  <Join photo="lasagne" from="recipes-end" title="Save your own recipes too." text="Paste a link or take a photo of a cookbook page. You get a clear recipe that everyone at home can open." />
 </Page>

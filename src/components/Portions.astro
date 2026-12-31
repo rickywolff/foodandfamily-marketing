@@ -1,0 +1,10 @@
+---
+// Family dinners with a lot of protein, for a normal and a bigger portion. Counted from the recipes.
+import { recipes } from '../lib/site'
+const dishes = recipes.filter((dish) => dish.meal === 'dinner' && dish.kids && dish.nutrition.protein >= 40).sort((a, b) => b.nutrition.protein - a.nutrition.protein)
+---
+<div class="not-prose my-8 text-ink rounded-[1.75rem] bg-white p-4 shadow-card md:-mx-12 md:p-8">
+  <table class="w-full text-left leading-snug"><thead><tr class="align-bottom text-sm text-soft"><th class="pb-3 pr-3">Dinner</th><th class="pb-3 pr-3 text-right">One portion</th><th class="pb-3 text-right">One and a half</th></tr></thead>
+    <tbody>{dishes.map((dish) => <tr class="border-t border-line"><th scope="row" class="py-3.5 pr-3 font-bold"><a href={`/recipes/${dish.key}`} class="underline decoration-line underline-offset-4 hover:decoration-green">{dish.title}</a></th>{[1, 1.5].map((size) => <td class="whitespace-nowrap py-3.5 pl-3 text-right"><span class="block font-bold text-green">{Math.round(dish.nutrition.protein * size)} g<span class="hidden md:inline"> protein</span></span><span class="text-sm text-soft">{Math.round(dish.nutrition.calories * size)} kcal</span></td>)}</tr>)}</tbody></table>
+  <p class="mt-3 text-sm text-soft">Protein and calories. Estimates from our own recipes, all {dishes.length} family dinners with 40 grams or more a portion.</p>
+</div>

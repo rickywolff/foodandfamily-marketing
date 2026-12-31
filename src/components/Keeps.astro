@@ -1,0 +1,11 @@
+---
+// How long foods keep in the fridge, from the kitchen guide.
+import { foodPath, foods, sources } from '../content/kitchen'
+interface Props { slugs: string[] }
+const rows = Astro.props.slugs.map((slug) => foods.find((food) => food.slug === slug)!)
+const used = [...new Set(rows.map((food) => food.source))].map((key) => sources[key])
+---
+<div class="not-prose my-8 text-ink rounded-[1.75rem] bg-white p-5 shadow-card md:p-8">
+  <table class="w-full text-left text-lg"><thead class="sr-only"><tr><th>Food</th><th>In the fridge</th></tr></thead><tbody>{rows.map((food) => <tr class="border-b border-line last:border-0"><th scope="row" class="py-3 pr-4 font-bold first-letter:uppercase"><a href={foodPath(food)} class="inline-block underline decoration-line underline-offset-4 first-letter:uppercase hover:decoration-green">{food.name}</a></th><td class="py-3 text-right font-bold text-green">{food.fridge}</td></tr>)}</tbody></table>
+  <p class="mt-3 text-sm text-soft">Time in the fridge. Sources: {used.map((source, index) => <>{index > 0 && ', '}<a href={source.url} rel="noopener" class="underline underline-offset-4">{source.name}</a></>)}.</p>
+</div>

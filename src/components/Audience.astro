@@ -6,7 +6,8 @@ import Join from './Join.astro'
 import Phone from './Phone.astro'
 import Photo from './Photo.astro'
 import PlanCard from './PlanCard.astro'
-import { plans } from '../content/plans'
+import Reads from './Reads.astro'
+import { collections, plans } from '../content/plans'
 import { recipe, start } from '../lib/site'
 interface Moment { title: string; text: string; screen: 'plan' | 'shop' | 'recipes' | 'cook'; alt: string }
 interface Props { path: string; name: string; title: string; description: string; heading: string; intro: string; hero: string; collection: string; weeks: string; weeksText: string; moments: Moment[]; extras: [string, string][]; end: [string, string, string] }
@@ -19,7 +20,7 @@ const from = path.slice(1)
     <div>
       <h1 class="display enter !text-[clamp(2.8rem,5.4vw,5rem)]">{heading}</h1>
       <p class="lead enter mt-5 max-w-md" style="--i:1">{intro}</p>
-      <div class="enter mt-8 flex flex-wrap gap-3" style="--i:2"><a href={start(from)} class="btn">Start free</a><a href="#weeks" class="btn quiet">See a week</a></div>
+      <div class="enter mt-8 flex flex-wrap gap-3" style="--i:2"><a href={start(from)} class="btn">Start free</a><a href="#weeks" class="btn quiet">See a week of dinners</a></div>
     </div>
   </section>
   {moments.map((moment, index) => (
@@ -31,8 +32,9 @@ const from = path.slice(1)
   <section id="weeks" class="wrap pt-24 md:pt-36">
     <h2 class="title rise">{weeks}</h2><p class="lead mt-4 max-w-xl">{weeksText}</p>
     <div class="mt-10 grid gap-12 md:grid-cols-3 md:gap-6">{plans.filter((plan) => plan.collection === collection).map((plan) => <PlanCard plan={plan} label={false} />)}</div>
-    <a href={`/meal-plans/${collection}`} class="btn quiet mt-10">More like this <Icon name="arrow" /></a>
+    <a href={`/meal-plans/${collection}`} class="btn quiet mt-10">{`See all ${collections.find((item) => item.slug === collection)!.title.toLowerCase()}`} <Icon name="arrow" /></a>
   </section>
   <section class="wrap py-24 md:py-36"><dl class="grid gap-10 md:grid-cols-3 md:gap-12">{extras.map(([term, text]) => <div><dt class="text-2xl font-extrabold tracking-tight">{term}</dt><dd class="mt-2 text-lg leading-relaxed text-soft">{text}</dd></div>)}</dl></section>
+  <Reads match={(article) => article.data.hub === from} />
   <Join photo={end[0]} from={`${from}-end`} title={end[1]} text={end[2]} />
 </Page>

@@ -1,0 +1,15 @@
+---
+// A message to copy into ChatGPT or Claude.
+interface Props { text: string }
+const { text } = Astro.props
+---
+<div class="not-prose my-7 rounded-[1.75rem] bg-mint p-5 md:p-7">
+  <p class="text-lg font-semibold leading-relaxed text-ink">{text}</p>
+  <button type="button" data-prompt={text} class="btn small mt-4">Copy</button>
+</div>
+<script>
+  document.querySelectorAll<HTMLButtonElement>('[data-prompt]').forEach((button) => button.addEventListener('click', async () => {
+    await navigator.clipboard.writeText(button.dataset.prompt!).then(() => { button.textContent = 'Copied' }, () => {})
+    setTimeout(() => (button.textContent = 'Copy'), 2000)
+  }))
+</script>

@@ -1,0 +1,7 @@
+---
+import RecipeCard from './RecipeCard.astro'
+import { recipe } from '../lib/site'
+interface Props { keys: string[]; labels?: string[] }
+const { keys, labels = [] } = Astro.props
+---
+<div class="not-prose my-9 grid text-ink grid-cols-2 gap-x-4 gap-y-8 md:-mx-24 md:grid-cols-3">{keys.map((key, index) => <div class:list={[index === 0 && keys.length % 2 === 1 && 'max-md:col-span-2']}><RecipeCard dish={recipe(key)} label={labels[index]} sizes={index === 0 ? '(min-width: 48rem) 18rem, 92vw' : '(min-width: 48rem) 18rem, 46vw'} /></div>)}</div>

@@ -1,0 +1,39 @@
+---
+import { getImage } from 'astro:assets'
+import { render } from 'astro:content'
+import Page from '../../layouts/Page.astro'
+import ArticleCard from '../../components/ArticleCard.astro'
+import Join from '../../components/Join.astro'
+import Photo from '../../components/Photo.astro'
+import PlanCard from '../../components/PlanCard.astro'
+import { plans } from '../../content/plans'
+import { articlePath, articles, day, hubs, readingTime, type Article } from '../../lib/blog'
+import { photo, recipe, SITE } from '../../lib/site'
+export const getStaticPaths = () => articles.map((article) => ({ params: { article: article.id }, props: { article } }))
+interface Props { article: Article }
+const { article } = Astro.props
+const { title, seo, description, answer, questions, date, updated, hub, photo: cover } = article.data
+const { Content } = await render(article)
+const path = articlePath(article)
+const weeks = article.data.plans.map((slug) => plans.find((plan) => plan.slug === slug) ?? (() => { throw new Error(`No plan called ${slug}`) })())
+article.data.dishes.forEach(recipe)
+const share = await getImage({ src: photo(cover), width: 1200, height: 630, fit: 'cover', format: 'jpg' })
+const more = articles.filter((other) => other.id !== article.id).slice(0, 2)
+---
+<Page type="article" title={`${seo} | Food & Family`} description={description} image={share.src} from={article.id} crumbs={[{ name: 'Blog', path: '/blog' }, { name: seo, path }]}
+  data={[{ '@type': 'BlogPosting', headline: title, description, image: new URL(share.src, SITE).href, datePublished: date.toISOString().slice(0, 10), dateModified: (updated ?? date).toISOString().slice(0, 10), inLanguage: 'en', author: { '@id': `${SITE}/#maker` }, publisher: { '@id': `${SITE}/#maker` }, mainEntityOfPage: SITE + path, isPartOf: { '@id': `${SITE}/#site` }, abstract: answer, mentions: article.data.dishes.map((key) => ({ '@type': 'WebPage', name: recipe(key).title, url: `${SITE}/recipes/${key}` })) }]}>
+  <article>
+    <header class="mx-auto max-w-4xl px-5 pb-10 pt-12 text-center md:pt-20">
+      <a href={`/${hub}`} class="enter inline-block font-bold text-green">{hubs[hub]}</a>
+      <h1 class="title enter mt-3" style="--i:1">{title}</h1>
+      <p class="enter mt-5 text-soft" style="--i:2"><time datetime={date.toISOString().slice(0, 10)}>{day(date)}</time>{updated && <> · Updated <time datetime={updated.toISOString().slice(0, 10)}>{day(updated)}</time></>} · {readingTime(article)} min read</p>
+    </header>
+    <div class="wrap"><div class="aspect-[4/3] overflow-hidden rounded-[2.25rem] bg-sand md:aspect-[21/9] md:rounded-[3rem]"><Photo name={cover} alt={recipe(cover).title} sizes="(min-width: 76rem) 71rem, 95vw" eager class="size-full object-cover" /></div></div>
+    <div class="prose mx-auto max-w-2xl px-5 py-12 md:py-16"><div class="not-prose mb-10 rounded-[1.75rem] bg-mint p-6 text-ink md:p-8"><h2 class="text-xl">The short answer</h2><p class="mt-2 text-lg leading-relaxed">{answer}</p></div><Content /><h2>Common questions</h2>{questions.map(({ q, a }) => <><h3>{q}</h3><p>{a}</p></>)}<p class="!mt-12 !text-sm">By Food &amp; Family. We make the app we mention here, and we made this article, the recipes and the photos with the help of AI. Calories and protein are estimates.</p></div>
+  </article>
+  <section class="wrap pb-20 md:pb-28">
+    <h2 class="text-3xl md:text-4xl">A meal plan and more to read</h2>
+    <div class="mt-7 grid gap-10 md:grid-cols-3 md:gap-6">{weeks.slice(0, 1).map((plan) => <PlanCard plan={plan} />)}{more.map((other) => <ArticleCard article={other} />)}</div>
+  </section>
+  <Join photo={article.data.dishes[0]!} from={`${article.id}-end`} title="Plan your own week of dinners." text="Use your own recipes and share one shopping list with everyone at home. It's free." />
+</Page>

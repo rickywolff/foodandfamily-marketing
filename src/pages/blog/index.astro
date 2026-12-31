@@ -1,0 +1,13 @@
+---
+import Page from '../../layouts/Page.astro'
+import ArticleCard from '../../components/ArticleCard.astro'
+import Join from '../../components/Join.astro'
+import { articlePath, articles } from '../../lib/blog'
+import { SITE } from '../../lib/site'
+---
+<Page title="Blog: planning, cooking and eating together | Food & Family" description="Short, practical reads about planning dinner, cooking for everyone at the table and using ChatGPT or Claude in the kitchen." from="blog" crumbs={[{ name: 'Blog', path: '/blog' }]}
+  data={[{ '@type': 'Blog', name: 'Food & Family blog', url: `${SITE}/blog`, blogPost: articles.map((article) => ({ '@type': 'BlogPosting', headline: article.data.title, url: SITE + articlePath(article), datePublished: article.data.date.toISOString().slice(0, 10) })) }]}>
+  <section class="wrap pb-12 pt-16 md:pb-16 md:pt-24"><h1 class="display enter max-w-[12ch]">Dinner, figured out.</h1><p class="lead enter mt-6 max-w-lg" style="--i:1">Short reads you can use tonight, with the recipes and the plan right next to them.</p></section>
+  <section class="wrap grid gap-x-6 gap-y-12 pb-24 md:grid-cols-2 lg:grid-cols-3 md:pb-32"><h2 class="sr-only">All articles</h2>{articles.map((article, index) => <ArticleCard article={article} eager={index === 0} />)}</section>
+  <Join photo="fish-tacos" from="blog-end" title="Plan your week of dinners in one place." text="Keep your recipes, plan and shopping list together, for everyone at home." />
+</Page>

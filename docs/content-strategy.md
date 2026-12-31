@@ -30,7 +30,7 @@ There are many recipe apps and they all say the same. We don't win on claims. We
 | `/recipes` | One page per recipe | Someone who searches a dish |
 | `/chatgpt-and-claude` | ChatGPT, Claude, one page per skill, MCP | People who already ask an assistant |
 | `/families`, `/meal-prep` | Audience pages, also for ads | Households, fit people |
-| `/blog`, later | Articles that belong to one of the hubs | Seasons, questions, comparisons |
+| `/blog` | Articles that belong to one of the hubs | Seasons, questions, comparisons |
 
 Recipes link to their foods and plans. Foods link to recipes and plans. An article always links to a food, a plan and a recipe.
 
@@ -38,7 +38,7 @@ A food gets a page once three of our dinners use it. A plan gets a page when it 
 
 ## The blog
 
-It comes after the hubs stand. Articles are files in this repository, with a hub, related recipes and a date, so links and structured data are made by themselves. Start with seasons, moving from another app, and what people search for according to Search Console. Fewer and better: one strong article a week at most, read by a person before it goes live.
+An article is one file in `src/content/blog`, with a hub, recipes, foods, plans and a date. The links back from those pages, the structured data and the feed are made by themselves. Every article starts with a short answer and ends with real questions, both in the front matter. Its title and address use the words people search for. Blocks to use in the text: `Dishes`, `Prompt`, `Keeps` and `Portions`. Start with seasons, moving from another app, and what people search for according to Search Console. Fewer and better: one strong article a week at most, read by a person before it goes live.
 
 ## Getting seen
 
@@ -52,7 +52,7 @@ New websites usually need months before Google sends many visitors. Ads and dire
 
 ## Words
 
-Plain and short. Say what someone gets, then stop. Households first; meal prep and protein have their own pages. AI is a way to get dinner planned, never the headline. Say that we made recipes and photos with the help of AI.
+Plain and short. Say what someone gets, then stop. **Every headline makes sense by itself to someone who has never heard of the app.** No riddles, no "the others", no wordplay that needs the text below it. Prefer a verb and the thing: "Share one shopping list". Households first; meal prep and protein have their own pages. AI is a way to get dinner planned, never the headline. Say that we made recipes and photos with the help of AI.
 
 ## Not now
 
