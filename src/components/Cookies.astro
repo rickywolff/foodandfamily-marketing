@@ -1,16 +1,18 @@
 ---
-// The cookie choice. Nothing from Google loads before a yes, and ads are a separate yes. Without a measurement ID there is nothing to ask, so nothing shows.
+// The cookie choice. Nothing from Google loads before a yes, and declining is as easy as accepting. Without a measurement ID there is nothing to ask, so nothing shows.
 import { ANALYTICS } from '../lib/site'
 ---
 <section id="cookie-choice" hidden data-nosnippet data-id={ANALYTICS} tabindex="-1" aria-labelledby="cookies-title"
   class="fixed inset-x-3 bottom-[max(0.75rem,env(safe-area-inset-bottom))] z-50 rounded-[1.75rem] bg-white p-5 shadow-card outline-none sm:right-auto sm:w-[25rem] sm:left-5 sm:bottom-5 sm:p-6">
-  <h2 id="cookies-title" class="text-lg">May we use cookies?</h2>
-  <p class="mt-1.5 text-[0.95rem] leading-normal text-soft"><strong class="text-ink">Statistics</strong> show us which pages people use. <strong class="text-ink">Ads</strong> let Google use your visit to show you personal ads for Food &amp; Family elsewhere, and tell us the age groups, gender and interests of our visitors. Both use Google Analytics. Read <a href="/privacy#cookies" class="font-semibold text-ink underline underline-offset-3">our policy</a> and <a href="https://business.safety.google/privacy/" class="font-semibold text-ink underline underline-offset-3">how Google uses data</a>.</p>
+  <div class="flex items-center gap-3.5">
+    <svg viewBox="0 0 48 48" class="size-12 shrink-0" aria-hidden="true"><path d="M24 3a21 21 0 1 0 21 21c-4 1-7-1-8-4-4 1-8-2-7-7-4 0-7-4-6-10z" fill="#e0a866"/><g fill="#6d3a24"><circle cx="16" cy="17" r="3.4"/><circle cx="14" cy="30" r="2.8"/><circle cx="25" cy="25" r="3"/><circle cx="25" cy="37" r="3.4"/><circle cx="35" cy="31" r="2.6"/></g></svg>
+    <h2 id="cookies-title" class="text-xl">A cookie with your dinner?</h2>
+  </div>
+  <p class="mt-3 text-[0.95rem] leading-normal text-soft">Cookies from Google Analytics show us which pages people like, so we can make them better. They also let Google show you personal ads for Food &amp; Family on other websites. Read <a href="/privacy#cookies" class="font-semibold text-ink underline underline-offset-3">our policy</a> and <a href="https://business.safety.google/privacy/" class="font-semibold text-ink underline underline-offset-3">how Google uses data</a>.</p>
   <p data-now class="mt-2 text-[0.95rem] font-semibold empty:hidden"></p>
-  <div class="mt-4 grid grid-cols-3 gap-2">
-    <button type="button" class="btn small" data-choice="none">None</button>
-    <button type="button" class="btn small" data-choice="statistics">Statistics</button>
-    <button type="button" class="btn small" data-choice="both">Both</button>
+  <div class="mt-4 grid grid-cols-2 gap-2.5">
+    <button type="button" class="btn" data-choice="no">Decline</button>
+    <button type="button" class="btn" data-choice="yes">Accept</button>
   </div>
 </section>
 <style>
@@ -25,8 +27,9 @@ import { ANALYTICS } from '../lib/site'
   const id = box.dataset.id!
   const KEY = 'cookie-choice'
   const HALF_YEAR = 182 * 24 * 60 * 60
-  const NAMES = { none: 'none', statistics: 'statistics', both: 'statistics and ads' }
-  type Answer = keyof typeof NAMES
+  type Answer = 'yes' | 'no'
+  // The first card had three answers. A yes to statistics alone was no yes to ads, so those people get the question again.
+  const EARLIER: Record<string, Answer | undefined> = { yes: 'yes', no: 'no', both: 'yes', none: 'no' }
   let counting = false
 
   function gtag(..._: unknown[]) { (me.dataLayer ??= []).push(arguments) } // Google's script only reads real "arguments" objects
@@ -35,23 +38,23 @@ import { ANALYTICS } from '../lib/site'
   function choice() {
     try {
       const saved = JSON.parse(localStorage.getItem(KEY) ?? 'null')
-      if (saved?.answer in NAMES && Date.now() - saved.at < HALF_YEAR * 1000) return saved.answer as Answer
+      const answer = EARLIER[saved?.answer]
+      if (answer && Date.now() - saved.at < HALF_YEAR * 1000) return answer
     } catch {}
-    return (navigator as Navigator & { globalPrivacyControl?: boolean }).globalPrivacyControl ? 'none' : undefined
+    return (navigator as Navigator & { globalPrivacyControl?: boolean }).globalPrivacyControl ? 'no' : undefined
   }
 
-  function count(ads: boolean) {
+  function count() {
     counting = true
     // Google gets the page and campaign labels, never the foods someone picked: those are in the rest of the address.
     const labels = [...new URLSearchParams(location.search)].filter(([name]) => name.startsWith('utm_'))
-    const ad = ads ? 'granted' : 'denied'
-    gtag('consent', 'default', { analytics_storage: 'granted', ad_storage: ad, ad_user_data: ad, ad_personalization: ad })
+    gtag('consent', 'default', { analytics_storage: 'granted', ad_storage: 'granted', ad_user_data: 'granted', ad_personalization: 'granted' })
     // "set", not "config": Google's script counts the page before it reads what comes with "config".
     gtag('set', {
       page_location: location.origin + location.pathname + (labels.length ? `?${new URLSearchParams(labels)}` : ''),
       page_referrer: document.referrer.split(/[?#]/)[0],
       cookie_domain: 'none', cookie_expires: HALF_YEAR, cookie_update: false, cookie_flags: 'SameSite=Lax;Secure',
-      allow_google_signals: ads, allow_ad_personalization_signals: ads,
+      allow_google_signals: true, allow_ad_personalization_signals: true,
     })
     gtag('js', new Date())
     gtag('config', id)
@@ -62,7 +65,7 @@ import { ANALYTICS } from '../lib/site'
   }
 
   /** Google asks for a record of every yes. Raise the number when the words on the card change. */
-  function note(answer: string) { gtag('event', 'cookie_consent', { cookie_choice: answer, card_version: '2' }) }
+  function note() { gtag('event', 'cookie_consent', { cookie_choice: 'yes', card_version: '3' }) }
 
   function clear() {
     me[`ga-disable-${id}`] = true
@@ -82,19 +85,16 @@ import { ANALYTICS } from '../lib/site'
     box.hidden = true
     if (answer === before) return
     clear()
-    if (counting) { // Google's script is already running with the old answer
-      if (answer !== 'none') sessionStorage.setItem(KEY, answer)
-      return location.reload()
-    }
+    if (counting) return location.reload() // Google's script is still running
     me[`ga-disable-${id}`] = false
-    if (answer === 'none') return
-    count(answer === 'both')
-    note(answer)
+    if (answer === 'no') return
+    count()
+    note()
   })
 
   document.querySelector('[data-cookies]')?.addEventListener('click', () => {
     const now = choice()
-    box.querySelector('[data-now]')!.textContent = now ? `Your choice now: ${NAMES[now]}.` : ''
+    box.querySelector('[data-now]')!.textContent = now ? `You ${now === 'yes' ? 'accepted' : 'declined'} cookies.` : ''
     box.hidden = false
     box.focus()
   })
@@ -112,10 +112,7 @@ import { ANALYTICS } from '../lib/site'
   })
 
   const now = choice()
-  if (!now || now === 'none') clear() // Also when an older yes has run out.
+  if (!now || now === 'no') clear() // Also when an older yes has run out.
   if (!now) box.hidden = false
-  else if (now !== 'none') {
-    count(now === 'both')
-    if (sessionStorage.getItem(KEY)) { note(now); sessionStorage.removeItem(KEY) }
-  }
+  else if (now === 'yes') count()
 </script>
