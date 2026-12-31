@@ -4,9 +4,9 @@ import RecipeCard from '../../../components/RecipeCard.astro'
 import Icon from '../../../components/Icon.astro'
 import Reads from '../../../components/Reads.astro'
 import Join from '../../../components/Join.astro'
-import { collections, DAYS, planPath, plans, type Plan } from '../../../content/plans'
+import { add, collections, DAYS, planPath, plans, type Plan } from '../../../content/plans'
 import { groceries } from '../../../lib/groceries'
-import { minutes, recipe, SITE, start } from '../../../lib/site'
+import { minutes, recipe, SITE } from '../../../lib/site'
 
 export const getStaticPaths = () => plans.map((plan) => ({ params: { collection: plan.collection, plan: plan.slug }, props: { plan } }))
 const { plan } = Astro.props as { plan: Plan }
@@ -17,6 +17,7 @@ const average = (pick: (dish: (typeof dishes)[number]) => number) => Math.round(
 const servings = [...new Set(dishes.map((dish) => dish.servings))].sort((a, b) => a - b)
 const facts = [[`${dishes.length}`, 'dinners'], [`${Math.max(...dishes.map(minutes))} min`, 'at most'], [`${average((dish) => dish.nutrition.protein)} g`, 'protein, average'], [`${average((dish) => dish.nutrition.calories)}`, 'kcal, average']]
 const path = planPath(plan)
+const go = add(plan)
 ---
 <Page title={`${plan.title}: meal plan with grocery list | Food & Family`} description={`${plan.line} ${dishes.length} dinners with recipes, ${average((dish) => dish.nutrition.protein)} g protein on average, and one grocery list.`} from={plan.slug}
   crumbs={[{ name: 'Meal plans', path: '/meal-plans' }, { name: collection.name, path: `/meal-plans/${collection.slug}` }, { name: plan.title, path }]}
@@ -26,6 +27,7 @@ const path = planPath(plan)
     <h1 class="display enter mt-3 max-w-[13ch]">{plan.title}</h1>
     <p class="lead enter mt-6 max-w-xl" style="--i:1">{plan.line}</p>
     <dl class="enter mt-8 flex flex-wrap gap-x-10 gap-y-4" style="--i:2">{facts.map(([value, name]) => <div class="flex flex-col-reverse"><dt class="text-soft">{name}</dt><dd class="text-3xl font-extrabold tracking-tight">{value}</dd></div>)}</dl>
+    <div class="enter mt-9 flex flex-wrap items-center gap-x-5 gap-y-3" style="--i:3"><a href={go.href} class="btn">{go.button}</a>{plan.link && <span class="text-soft">Free, with the recipes and the groceries</span>}</div>
   </section>
   <section class="wrap grid grid-cols-2 gap-x-4 gap-y-9 pb-16 md:grid-cols-3 lg:grid-cols-5" aria-label="The week">
     {dishes.map((dish, index) => <div class="enter" style={`--i:${index + 2}`}><RecipeCard dish={dish} label={DAYS[index]} sizes="(min-width: 64rem) 14rem, 46vw" eager={index < 2} /></div>)}
@@ -34,7 +36,7 @@ const path = planPath(plan)
     <div class="self-start rounded-[2.25rem] bg-deep p-8 text-white md:sticky md:top-28 md:p-12">
       <h2 class="text-3xl md:text-4xl">Why we chose these dinners</h2>
       <ul class="mt-7 grid gap-5 text-lg leading-relaxed">{plan.why.map((line) => <li class="flex gap-3.5"><Icon name="check" class="mt-1 size-5 shrink-0 text-leaf" />{line}</li>)}</ul>
-      <a href={start(plan.slug)} class="btn light mt-10">Plan your week for free</a>
+      <a href={go.href} class="btn light mt-10">{go.button}</a>
     </div>
     <div class="rounded-[2.25rem] bg-white p-8 shadow-card md:p-12">
       <h2 class="text-3xl md:text-4xl">Groceries for the week</h2>
@@ -43,5 +45,5 @@ const path = planPath(plan)
     </div>
   </section>
   <Reads match={(article) => article.data.plans.includes(plan.slug)} />
-  <Join photo={dishes[0]!.key} from={`${plan.slug}-end`} title="Share your grocery list with everyone at home." text="In Food & Family you turn a week of dinners into one shared shopping list, on everyone's phone." />
+  <Join {...go} photo={dishes[0]!.key} from={`${plan.slug}-end`} title="Share your grocery list with everyone at home." text="In Food & Family you turn a week of dinners into one shared shopping list, on everyone's phone." />
 </Page>
