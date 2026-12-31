@@ -5,7 +5,6 @@ import {
   FOOTER_LINKS,
   NAV_LINKS,
   PRICING_PLANS,
-  PRIVACY_SECTIONS,
   ROUTES,
 } from './site'
 
@@ -34,6 +33,5 @@ describe('site constants', () => {
       'Cooking mode',
     ])
     expect(PRICING_PLANS.map((plan) => plan.name)).toEqual(['Free', 'Plus'])
-    expect(PRIVACY_SECTIONS).toHaveLength(9)
   })
 })

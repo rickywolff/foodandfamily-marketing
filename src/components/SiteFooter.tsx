@@ -11,7 +11,7 @@ export default function SiteFooter() {
         <Typography sx={{ color: 'text.secondary', fontSize: 14 }}>
           &copy; 2026 Food &amp; Family. All rights reserved.
         </Typography>
-        <Stack direction="row" spacing={3}>
+        <Stack direction="row" useFlexGap sx={{ columnGap: 3, rowGap: 1, flexWrap: 'wrap' }}>
           {FOOTER_LINKS.map((link) => (
             <Link
               key={link.href}
