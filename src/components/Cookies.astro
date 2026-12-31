@@ -1,0 +1,99 @@
+---
+// The cookie choice. Nothing from Google loads before a yes. Without a measurement ID there is nothing to ask, so nothing shows.
+import { ANALYTICS } from '../lib/site'
+---
+<section id="cookies" hidden data-nosnippet data-id={ANALYTICS} tabindex="-1" aria-labelledby="cookies-title"
+  class="fixed inset-x-3 bottom-[max(0.75rem,env(safe-area-inset-bottom))] z-50 rounded-[1.75rem] bg-white p-5 shadow-card outline-none sm:right-auto sm:w-[25rem] sm:left-5 sm:bottom-5 sm:p-6">
+  <h2 id="cookies-title" class="text-lg">May we count your visit?</h2>
+  <p class="mt-1.5 text-[0.95rem] leading-normal text-soft">If you say yes, Google Analytics places cookies that show us which pages people use. We don't use them for ads. <a href="/privacy" class="font-semibold text-ink underline underline-offset-3">Privacy</a></p>
+  <p data-now class="mt-2 text-[0.95rem] font-semibold empty:hidden"></p>
+  <div class="mt-4 grid grid-cols-2 gap-2">
+    <button type="button" class="btn small" data-choice="no">No</button>
+    <button type="button" class="btn small" data-choice="yes">Yes</button>
+  </div>
+</section>
+<style>
+  section { view-transition-name: cookies; animation: rise 0.5s var(--ease-out-soft); }
+  @keyframes rise { from { opacity: 0; transform: translateY(1.5rem); } }
+  @media (prefers-reduced-motion: reduce) { section { animation: none; } }
+</style>
+<script>
+  type Browser = Window & { dataLayer?: unknown[]; [key: `ga-disable-${string}`]: boolean }
+  const me = window as unknown as Browser
+  const box = document.getElementById('cookies')!
+  const id = box.dataset.id!
+  const KEY = 'cookie-choice'
+  const HALF_YEAR = 182 * 24 * 60 * 60
+  let counting = false
+
+  function gtag(..._: unknown[]) { (me.dataLayer ??= []).push(arguments) } // Google's script only reads real "arguments" objects
+
+  /** The answer from the last six months. A browser that asks sites not to track counts as a no. */
+  function choice() {
+    try {
+      const saved = JSON.parse(localStorage.getItem(KEY) ?? 'null')
+      if (saved && Date.now() - saved.at < HALF_YEAR * 1000) return saved.answer as 'yes' | 'no'
+    } catch {}
+    return (navigator as Navigator & { globalPrivacyControl?: boolean }).globalPrivacyControl ? 'no' : undefined
+  }
+
+  function count() {
+    me[`ga-disable-${id}`] = false
+    if (counting) return gtag('consent', 'update', { analytics_storage: 'granted' })
+    counting = true
+    // Only the page and campaign labels, not what someone typed or picked on it.
+    const labels = [...new URLSearchParams(location.search)].filter(([name]) => name.startsWith('utm_'))
+    gtag('consent', 'default', { analytics_storage: 'granted', ad_storage: 'denied', ad_user_data: 'denied', ad_personalization: 'denied' })
+    gtag('js', new Date())
+    gtag('config', id, {
+      page_location: location.origin + location.pathname + (labels.length ? `?${new URLSearchParams(labels)}` : ''),
+      cookie_domain: 'none', cookie_expires: HALF_YEAR, cookie_update: false, cookie_flags: 'SameSite=Lax;Secure',
+      allow_google_signals: false, allow_ad_personalization_signals: false,
+    })
+    const script = document.createElement('script')
+    script.async = true
+    script.src = `https://www.googletagmanager.com/gtag/js?id=${id}`
+    document.head.append(script)
+  }
+
+  function stop() {
+    me[`ga-disable-${id}`] = true
+    if (counting) gtag('consent', 'update', { analytics_storage: 'denied' })
+    for (const cookie of document.cookie.split('; ')) {
+      const name = cookie.split('=')[0]
+      if (name.startsWith('_ga')) document.cookie = `${name}=; Max-Age=0; Path=/`
+    }
+  }
+
+  box.addEventListener('click', (event) => {
+    const answer = (event.target as Element).closest<HTMLElement>('[data-choice]')?.dataset.choice
+    if (!answer) return
+    try { localStorage.setItem(KEY, JSON.stringify({ answer, at: Date.now() })) } catch {}
+    box.hidden = true
+    if (answer === 'yes') count()
+    else stop()
+  })
+
+  document.querySelector('[data-cookies]')?.addEventListener('click', () => {
+    const now = choice()
+    box.querySelector('[data-now]')!.textContent = now ? `Your choice now: ${now}.` : ''
+    box.hidden = false
+    box.focus()
+  })
+
+  // What leads people to the app: the page, the button and where it stood.
+  document.addEventListener('click', (event) => {
+    if (!counting || me[`ga-disable-${id}`]) return
+    const link = (event.target as Element).closest?.<HTMLAnchorElement>('a[href^="https://app.foodandfamily.app/"]')
+    const copy = (event.target as Element).closest?.('[data-copy], [data-prompt]')
+    if (link) {
+      const url = new URL(link.href)
+      const place = link.closest('header') ? 'top bar' : link.closest('main > :last-child') ? 'closing section' : 'page'
+      gtag('event', url.pathname.startsWith('/shared/') ? 'add_week' : 'start_signup', { button_page: url.searchParams.get('from') ?? '', button_place: place, transport_type: 'beacon' })
+    } else if (copy) gtag('event', copy.matches('[data-copy]') ? 'copy_server_address' : 'copy_prompt')
+  })
+
+  const now = choice()
+  if (now === 'yes') count()
+  else if (!now) box.hidden = false
+</script>

@@ -3,6 +3,8 @@ import recipesJson from '../content/recipes.json'
 
 export const APP = 'https://app.foodandfamily.app'
 export const SITE = 'https://www.foodandfamily.app'
+/** The Google Analytics measurement ID (G-…). Empty means: no Google, no cookies, no question, and the privacy page says so. */
+export const ANALYTICS: string = import.meta.env.PUBLIC_ANALYTICS ?? ''
 /** Where every "Start free" button goes, with the page it was on. */
 export const start = (from: string) => `${APP}/signup?from=${from}`
 

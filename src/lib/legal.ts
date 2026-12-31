@@ -1,3 +1,5 @@
+import { ANALYTICS } from './site'
+
 // The text of the privacy, terms and support pages. [words](address) becomes a link.
 export const COMPANY = 'Wolff Software'
 // From vergio.ai and Ricky.
@@ -77,6 +79,7 @@ export const PRIVACY: TextPageCopy = {
           'Your household sees the recipes you share with it, the shared meal plan and shopping list, your name and photo, and your allergies and diet. Private recipes stay private.',
           'Anyone with a link you share can see that one recipe or template, until you stop sharing it.',
           'Companies that work for us handle data only to provide their service: Supabase (database, sign-in and photo storage), Vercel (hosting and visitor statistics), OpenAI and Google (AI features), Resend (the email with your sign-in code) and Stripe (payments).',
+          ...(ANALYTICS ? ['Google also counts visits to this website with Google Analytics, but only if you say yes to its cookies.'] : []),
           'Resend receives your email address only to send you that code. Google handles your sign-in if you choose Google, and the maker of your browser delivers timer alerts.',
           'Stripe may sell Plus to you in its own name. In that case, the checkout says so and Stripe is responsible for the payment data it collects.',
           'We share data with authorities only when the law requires it.',
@@ -120,8 +123,15 @@ export const PRIVACY: TextPageCopy = {
     {
       title: '10. Cookies',
       body: [
-        'The app uses cookies to sign you in and keep you signed in, and keeps some data on your device so that it is fast and works without a connection. This website sets no cookies.',
+        'The app uses cookies to sign you in and keep you signed in, and keeps some data on your device so that it is fast and works without a connection. ' +
+          (ANALYTICS ? 'This website only places cookies if you say yes to them.' : 'This website sets no cookies.'),
         'We count visits and measure speed with Vercel, without cookies and without following you to other websites. We use no advertising cookies.',
+        ...(ANALYTICS
+          ? [
+              'If you say yes on this website, we also use Google Analytics. It places cookies whose names start with _ga, which stay for up to six months. They tell us which pages and buttons people use and how they found us. Google handles this data for us, also in the United States. We have turned off its advertising features. Without your yes, nothing from Google Analytics is loaded.',
+              'We remember your answer on your device for six months. You can change it at any time with Cookies at the bottom of every page. If you change it to no, we remove those cookies.',
+            ]
+          : []),
       ],
     },
     {

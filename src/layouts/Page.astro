@@ -3,7 +3,8 @@ import '../styles/global.css'
 import font from '../assets/fonts/plus-jakarta-sans-latin.woff2?url'
 import Logo from '../components/Logo.astro'
 import Icon from '../components/Icon.astro'
-import { SITE, start } from '../lib/site'
+import Cookies from '../components/Cookies.astro'
+import { ANALYTICS, SITE, start } from '../lib/site'
 interface Props { title: string; description: string; image?: string; data?: object[]; crumbs?: { name: string; path: string }[]; from?: string; type?: 'website' | 'article' }
 const { title, description, image = '/share.jpg', data = [], crumbs = [], from = 'website', type = 'website' } = Astro.props
 const path = Astro.url.pathname.replace(/\.html$/, '').replace(/\/index$/, '/').replace(/(.)\/$/, '$1')
@@ -69,9 +70,10 @@ const menu = [['Meal plans', '/meal-plans'], ['Recipes', '/recipes'], ['Kitchen 
         <a href="/families">For families</a><a href="/meal-prep">For meal prep</a><a href="/mealime-alternative">Coming from Mealime</a><a href="/pricing">Pricing</a><a href="/blog">Blog</a><a href="/whats-new">What's new</a>
       </nav>
       <nav class="grid content-start gap-2.5 font-semibold" aria-label="About">
-        <a href="/mcp">For developers</a><a href="/support">Support</a><a href="/privacy">Privacy</a><a href="/terms">Terms</a>
+        <a href="/mcp">For developers</a><a href="/support">Support</a><a href="/privacy">Privacy</a><a href="/terms">Terms</a>{ANALYTICS && <button type="button" data-cookies class="cursor-pointer text-left">Cookies</button>}
       </nav>
     </footer>
+    {ANALYTICS && <Cookies />}
     <script>
       // Clips load and play only while they are on screen, and never for people who asked for less motion or data.
       const calm = matchMedia('(prefers-reduced-motion: reduce)').matches || (navigator as Navigator & { connection?: { saveData?: boolean } }).connection?.saveData
