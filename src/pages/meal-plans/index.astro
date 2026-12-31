@@ -1,0 +1,22 @@
+---
+import Page from '../../layouts/Page.astro'
+import PlanCard from '../../components/PlanCard.astro'
+import Join from '../../components/Join.astro'
+import { collections, planPath, plans } from '../../content/plans'
+import { SITE } from '../../lib/site'
+---
+<Page title="Free meal plans for a week of dinners | Food & Family" description="Ready-made weeks for families, high protein and vegetarian cooking. Every plan has photos, recipes and one grocery list, free and without an account." from="meal-plans" crumbs={[{ name: 'Meal plans', path: '/meal-plans' }]}
+  data={[{ '@type': 'ItemList', name: 'Meal plans', itemListElement: plans.map((plan, index) => ({ '@type': 'ListItem', position: index + 1, name: plan.title, url: SITE + planPath(plan) })) }]}>
+  <section class="wrap pb-14 pt-16 md:pb-20 md:pt-24">
+    <h1 class="display enter max-w-[12ch]">A week of dinners, done.</h1>
+    <p class="lead enter mt-6 max-w-xl" style="--i:1">Pick a week, see every recipe and take the grocery list along. It's all here, without an account.</p>
+  </section>
+  {collections.map((collection) => (
+    <section class="wrap pb-20 md:pb-28">
+      <h2 class="text-3xl md:text-4xl"><a href={`/meal-plans/${collection.slug}`}>{collection.title}</a></h2>
+      <p class="lead mt-3 max-w-2xl">{collection.intro}</p>
+      <div class="mt-8 grid gap-12 md:grid-cols-3 md:gap-6">{plans.filter((plan) => plan.collection === collection.slug).map((plan) => <PlanCard plan={plan} />)}</div>
+    </section>
+  ))}
+  <Join photo="pizza-margherita" from="meal-plans-end" title="Make it your own week." text="Swap a dinner, say who cooks, and share the shopping list with everyone at home." />
+</Page>

@@ -1,0 +1,249 @@
+---
+import Page from '../layouts/Page.astro'
+import Photo from '../components/Photo.astro'
+import Phone from '../components/Phone.astro'
+import Icon from '../components/Icon.astro'
+import PlanCard from '../components/PlanCard.astro'
+import { Image } from 'astro:assets'
+import { plans } from '../content/plans'
+import { start, SITE } from '../lib/site'
+
+// The week around the phone in the opening.
+const week = [
+  { day: 'Mon', dish: 'spaghetti-pomodoro', name: 'Spaghetti al pomodoro', cook: 'Nina' },
+  { day: 'Tue', dish: 'chicken-tacos', name: 'Chicken tacos', cook: 'Tom' },
+  { day: 'Wed', dish: 'lemon-salmon-traybake', name: 'Lemon salmon', cook: 'Nina' },
+  { day: 'Fri', dish: 'pizza-margherita', name: 'Pizza margherita', cook: 'Tom' },
+  { day: 'Sat', dish: 'bibimbap', name: 'Bibimbap', cook: 'Nina' },
+  { day: 'Sun', dish: 'lasagne', name: 'Lasagne', cook: 'Tom' },
+]
+const chatWeek = [
+  { day: 'Mon', dish: 'palak-paneer', name: 'Palak paneer', note: 'Uses the spinach' },
+  { day: 'Tue', dish: 'tuna-white-bean-salad', name: 'Tuna and white bean salad', note: '15 minutes' },
+  { day: 'Wed', dish: 'black-bean-chili', name: 'Black bean chili', note: 'Leftovers for Thursday' },
+]
+const foods = import.meta.glob<{ default: ImageMetadata }>('../assets/ingredients/*.webp', { eager: true })
+const food = (name: string) => foods[`../assets/ingredients/${name}.webp`]!.default
+const free = ['All your recipes and photos', 'The meal plan and who cooks', 'The shared shopping list', 'Cooking mode', 'ChatGPT and Claude', 'Everyone in your household']
+const title = 'Food & Family: plan dinners, shop and cook together'
+const description = 'Keep your recipes, plan the week and share one shopping list with your household. Works on its own, or with ChatGPT and Claude. Free to use.'
+---
+<Page title={title} description={description} from="home" data={[
+  { '@type': 'SoftwareApplication', '@id': `${SITE}/#app`, name: 'Food & Family', applicationCategory: 'LifestyleApplication', operatingSystem: 'Web, Android, iOS', url: `${SITE}/`, description, offers: { '@type': 'Offer', price: '0', priceCurrency: 'USD' }, publisher: { '@id': `${SITE}/#maker` } },
+]}>
+  <!-- Opening -->
+  <section class="relative overflow-clip pb-16 pt-12 text-center md:pb-24 md:pt-16">
+    <div class="wrap relative z-10">
+      <h1 class="display enter">Dinner,<br class="md:hidden" /> sorted together.</h1>
+      <p class="lead enter mx-auto mt-6 max-w-[34rem]" style="--i:1">Keep your recipes, plan the week and share one shopping list. Everyone at home knows what's for dinner, and who cooks.</p>
+      <div class="enter mt-7 flex flex-wrap justify-center gap-2.5 [&_.btn]:max-md:px-6" style="--i:2">
+        <a href={start('home')} class="btn">Start free</a>
+        <a href="#weeks" class="btn quiet">See a week of dinners</a>
+      </div>
+    </div>
+
+    <div class="relative mt-10 md:mt-12">
+      <div class="cards">
+        {[...week, ...week].map((meal, index) => (
+          <figure class:list={['card', index >= week.length && 'copy']} style={`--n:${index % week.length}`} aria-hidden={index >= week.length ? 'true' : undefined}>
+            <div class="enter relative size-full overflow-hidden rounded-[1.75rem] shadow-card" style={`--i:${3 + [2, 1, 0, 0, 1, 2][index % week.length]!}`}>
+              <Photo name={meal.dish} alt={meal.name} sizes="(min-width: 64rem) 15vw, 42vw" eager={index > 0 && index < 4} fetchpriority="auto" class="size-full object-cover" />
+              <figcaption class="absolute inset-x-0 bottom-0 bg-gradient-to-t from-black/75 to-transparent p-4 pt-16 text-left text-white">
+                <span class="block text-sm font-semibold opacity-85">{meal.day}</span>
+                <span class="block font-bold leading-tight">{meal.name}</span>
+              </figcaption>
+              <span class:list={['pop absolute right-3 top-3 rounded-full px-3 py-1.5 text-xs font-bold shadow-sm', meal.cook === 'Nina' ? 'bg-green text-white' : 'bg-clay text-clay-ink']} style={`--i:${index % week.length}`}>{meal.cook} cooks</span>
+            </div>
+          </figure>
+        ))}
+      </div>
+      <div class="enter relative z-10 mx-auto w-[15.5rem] md:w-[18.5rem]" style="--i:2">
+        <Phone screen="plan" clip eager alt="The week's meal plan in Food & Family, with a photo, the time and who cooks for every dinner" />
+      </div>
+    </div>
+  </section>
+
+  <!-- The three questions -->
+  <section class="wrap py-16 md:py-28">
+    <h2 class="title rise max-w-[16ch]">Three questions, answered before anyone asks.</h2>
+    <div class="mt-12 grid gap-5 md:mt-16 md:grid-cols-6">
+      <article class="tile rise bg-mint md:col-span-3">
+        <div class="copy"><h3>Who's cooking?</h3><p>Every meal has a name on it. Set your cooking days once, and the week divides itself.</p></div>
+        <ul class="play grid gap-2.5 px-5 pb-7 pt-8 md:px-10 md:pb-10">
+          {week.slice(0, 5).map((meal, index) => (
+            <li class="beat flex items-center gap-4 rounded-3xl bg-white p-2.5 pr-4 shadow-[0_1px_2px_rgb(28_25_23/6%),0_6px_18px_rgb(28_25_23/5%)]" style={`--t:${index * 110}`}>
+              <Photo name={meal.dish} alt="" sizes="72px" widths={[144, 216]} class="size-16 rounded-2xl object-cover md:size-[4.5rem]" />
+              <span class="min-w-0 flex-1"><span class="block text-sm font-semibold text-soft">{meal.day}</span><span class="block truncate text-[1.05rem] font-bold">{meal.name}</span></span>
+              <span class:list={['beat grid size-11 shrink-0 place-items-center rounded-full font-bold', meal.cook === 'Nina' ? 'bg-green text-white' : 'bg-clay text-clay-ink']} style={`--t:${700 + index * 160}`} title={`${meal.cook} cooks`}>{meal.cook[0]}<span class="sr-only">, {meal.cook} cooks</span></span>
+            </li>
+          ))}
+        </ul>
+      </article>
+      <article class="tile rise bg-[#f7e9e1] md:col-span-3">
+        <div class="copy"><h3>What do we need?</h3><p>The plan fills one shopping list for all of you. Tick something off, and it's gone on every phone.</p></div>
+        <div class="stage"><Phone screen="shop" clip alt="The shared shopping list, with items being ticked off" class="mx-auto w-[15rem] md:w-[17rem]" /></div>
+      </article>
+      <article class="tile play rise overflow-hidden bg-deep text-white md:col-span-6 md:grid md:grid-cols-2 md:items-center">
+        <div class="copy"><h3>What do we still have?</h3><p class="!text-white/75">Cook once, eat twice. Sunday's pot becomes Monday's lunch, and the plan remembers for you.</p></div>
+        <div class="relative flex items-center justify-center gap-3 px-6 pb-10 md:gap-5 md:py-14 md:pr-14">
+          <div class="beat w-1/2 max-w-60 -rotate-3" style="--t:100">
+            <Photo name="chicken-cacciatore" alt="A pan of chicken cacciatore" sizes="(min-width: 48rem) 15rem, 42vw" class="aspect-[3/4] w-full rounded-[1.75rem] object-cover" />
+            <p class="mt-3 text-center font-bold !text-white">Sunday dinner</p>
+          </div>
+          <span class="beat absolute z-10 grid size-14 place-items-center rounded-full bg-leaf text-deep shadow-lg" style="--t:900"><Icon name="refresh" class="size-6" /></span>
+          <div class="beat w-1/2 max-w-60 rotate-3" style="--t:600">
+            <Photo name="chicken-cacciatore" alt="The same chicken as Monday's lunch" sizes="(min-width: 48rem) 15rem, 42vw" class="aspect-[3/4] w-full rounded-[1.75rem] object-cover object-left" />
+            <p class="mt-3 text-center font-bold !text-white">Monday lunch</p>
+          </div>
+        </div>
+      </article>
+    </div>
+  </section>
+
+  <!-- ChatGPT and Claude -->
+  <section id="assistants" class="px-2 md:px-4">
+    <div class="grow overflow-hidden rounded-[2.5rem] bg-green text-white md:rounded-[3.5rem]">
+      <div class="wrap grid items-center gap-12 py-20 md:grid-cols-[1fr_1.05fr] md:gap-20 md:py-32">
+        <div>
+          <p class="font-bold text-leaf">Works with ChatGPT and Claude</p>
+          <h2 class="title mt-4">Plan it in the chat. Eat it at home.</h2>
+          <p class="mt-6 max-w-md text-lg leading-relaxed text-white/80">Great dinner ideas get lost in chats. Connect the assistant you already use, and the recipe, the week or the groceries land where your whole household can see them.</p>
+          <ul class="mt-8 grid gap-4 text-lg font-semibold">
+            {['It plans with your own recipes', 'Nothing is saved until you say yes', "The others don't need AI at all"].map((line) => <li class="flex gap-3"><Icon name="check" class="mt-0.5 size-6 shrink-0 text-leaf" />{line}</li>)}
+          </ul>
+        </div>
+        <div class="play relative mx-auto w-full max-w-[34rem]" role="img" aria-label="An example chat. Someone asks for next week's dinners, the assistant suggests palak paneer, tuna salad and black bean chili from their own recipes, and adds them after a yes.">
+          <div class="grid gap-3.5 rounded-[2rem] bg-white p-4 text-ink shadow-phone md:p-6" aria-hidden="true">
+            <p class="beat bubble" style="--t:0">Plan our dinners for next week. Tuesday is busy, and the spinach has to go.</p>
+            <p class="beat pr-6 leading-relaxed" style="--t:450">Here's a start, from your own recipes:</p>
+            <div class="grid gap-2">
+              {chatWeek.map((meal, index) => (
+                <div class="beat flex items-center gap-3.5 rounded-2xl bg-cream p-2.5" style={`--t:${700 + index * 180}`}>
+                  <Photo name={meal.dish} alt="" sizes="64px" widths={[128, 192]} class="size-16 rounded-xl object-cover" />
+                  <div class="min-w-0"><p class="text-sm font-semibold text-soft">{meal.day}</p><p class="truncate font-bold">{meal.name}</p><p class="text-sm font-semibold text-green">{meal.note}</p></div>
+                </div>
+              ))}
+            </div>
+            <p class="beat bubble" style="--t:1500">Looks good, add it!</p>
+            <p class="beat flex items-center gap-2.5 font-bold text-green" style="--t:2100"><span class="grid size-7 place-items-center rounded-full bg-green text-white"><Icon name="check" class="size-4" /></span>Added to your household's plan</p>
+          </div>
+          <p class="mt-4 text-center text-sm text-white/65">An example conversation</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Meal plans -->
+  <section id="weeks" class="wrap py-20 md:py-36">
+    <div class="rise flex flex-wrap items-end justify-between gap-6">
+      <h2 class="title max-w-[14ch]">Start with a week that's ready.</h2>
+      <a href="/meal-plans" class="btn quiet">All meal plans</a>
+    </div>
+    <div class="mt-12 grid gap-12 md:grid-cols-3 md:gap-6">
+      {plans.slice(0, 3).map((plan) => <div class="rise"><PlanCard plan={plan} /></div>)}
+    </div>
+  </section>
+
+  <!-- Recipes and cooking -->
+  <section class="wrap grid gap-5 pb-20 md:grid-cols-2 md:pb-36">
+    <article class="tile rise bg-sand">
+      <div class="copy"><h3>Every recipe, in one place.</h3><p>Paste a link, share a video, take a photo of grandma's card, or type it in. You get a clean recipe, without the life story.</p>
+        <ul class="mt-6 flex flex-wrap gap-2 text-sm font-bold">{([['link', 'Website'], ['video', 'YouTube'], ['camera', 'Cookbook'], ['chat', 'ChatGPT or Claude']] as const).map(([icon, name]) => <li class="flex items-center gap-2 rounded-full bg-white px-4 py-2.5"><Icon name={icon} class="size-4 text-green" />{name}</li>)}</ul>
+      </div>
+      <div class="stage"><Phone screen="recipes" clip alt="A recipe collection with large food photos" class="mx-auto w-[15rem] md:w-[17rem]" /></div>
+    </article>
+    <article class="tile rise bg-[#fbf0d9]">
+      <div class="copy"><h3>Cook without scrolling back.</h3><p>One step at a time, with exactly what that step needs. Timers keep running while you move on.</p>
+        <div class="mt-6 flex gap-2">{['red-cabbage', 'lime', 'avocado', 'cilantro'].map((name) => <Image src={food(name)} alt="" width={56} class="size-14 rounded-2xl bg-white object-contain p-1" />)}</div>
+      </div>
+      <div class="stage"><Phone screen="cook" clip alt="Cooking mode, showing one step with its ingredients" class="mx-auto w-[15rem] md:w-[17rem]" /></div>
+    </article>
+  </section>
+
+  <!-- For whom -->
+  <section class="wrap pb-20 md:pb-36">
+    <h2 class="title rise max-w-[15ch]">Made for how you really eat.</h2>
+    <div class="mt-12 grid gap-5 md:mt-16 md:grid-cols-2">
+      <article class="who rise">
+        <Photo name="lasagne" alt="A slice of lasagne" sizes="(min-width: 48rem) 38rem, 95vw" class="zoom" />
+        <div><h3>For families</h3><p>Add the children, with their own portions. Say once who can't have nuts, and see which recipes suit everyone.</p></div>
+      </article>
+      <article class="who rise">
+        <Photo name="teriyaki-chicken-bowl" alt="A teriyaki chicken bowl with rice, carrot and cucumber" sizes="(min-width: 48rem) 38rem, 95vw" class="zoom" />
+        <div><h3>For meal prep</h3><p>See calories and protein for every portion. Cook on Sunday, and give the leftovers a day.</p></div>
+      </article>
+    </div>
+  </section>
+
+  <!-- Free -->
+  <section id="free" class="wrap pb-20 md:pb-36">
+    <div class="rise grid gap-10 rounded-[2.5rem] bg-white p-7 shadow-card md:grid-cols-2 md:gap-16 md:p-16">
+      <div>
+        <h2 class="title">Free for the whole household.</h2>
+        <p class="lead mt-5">What you save stays yours, and stays free. A Plus plan for more smart planning and cooking is coming later.</p>
+      </div>
+      <ul class="grid content-center gap-4 text-lg font-bold">
+        {free.map((item) => <li class="flex items-center gap-3.5"><span class="grid size-8 shrink-0 place-items-center rounded-full bg-mint text-green"><Icon name="check" class="size-4.5" /></span>{item}</li>)}
+      </ul>
+    </div>
+    <p class="mx-auto mt-8 max-w-xl text-center text-soft">No ads, and we never sell your data. Food &amp; Family is made by a small Dutch company. <a href="/privacy" class="font-bold text-green underline underline-offset-4">How we handle your data</a></p>
+  </section>
+
+  <!-- Last word -->
+  <section class="px-2 md:px-4">
+    <div class="relative isolate grid min-h-[34rem] place-items-end overflow-hidden rounded-[2.5rem] md:min-h-[44rem] md:rounded-[3.5rem]">
+      <Photo name="_dinner" alt="A bowl of rigatoni with tomato, basil and cheese" sizes="100vw" widths={[640, 960, 1344]} class="zoom absolute inset-0 -z-10 size-full object-cover" />
+      <div class="w-full bg-gradient-to-t from-black/80 via-black/45 to-transparent px-6 pb-12 pt-48 text-center text-white md:pb-20">
+        <h2 class="title mx-auto max-w-[14ch]">So, what's for dinner?</h2>
+        <a href={start('home-end')} class="btn light mt-8">Start free</a>
+      </div>
+    </div>
+  </section>
+</Page>
+
+<style>
+  .cards { position: absolute; inset-block: 0; display: flex; align-items: center; }
+  .card { flex: none; width: 10.5rem; height: 15.5rem; margin-right: 0.9rem; }
+  @media (width < 64rem) {
+    .cards { left: 0; width: max-content; }
+    .card:nth-child(odd) { translate: 0 -4rem; }
+    .card:nth-child(even) { translate: 0 4.5rem; }
+    @media (prefers-reduced-motion: no-preference) { .cards { animation: drift 46s linear infinite; } }
+  }
+  @media (width >= 64rem) {
+    .cards { inset-inline: 0; justify-content: center; gap: 0.35rem; }
+    .card.copy { display: none; }
+    .card { width: min(14.2vw, 14.5rem); height: min(21vw, 22rem); margin: 0; }
+    .card:nth-child(3) { margin-right: 19.6rem; }
+    .card:nth-child(1), .card:nth-child(6) { translate: 0 -21rem; }
+    .card:nth-child(2), .card:nth-child(5) { translate: 0 -11rem; }
+    .card:nth-child(3), .card:nth-child(4) { translate: 0 -1.5rem; }
+    .card:nth-child(1) { rotate: -9deg; } .card:nth-child(2) { rotate: -4deg; } .card:nth-child(3) { rotate: -1.5deg; }
+    .card:nth-child(4) { rotate: 1.5deg; } .card:nth-child(5) { rotate: 4deg; } .card:nth-child(6) { rotate: 9deg; }
+    @media (prefers-reduced-motion: no-preference) {
+      @supports (animation-timeline: scroll()) {
+        .card { animation: spread linear both; animation-timeline: scroll(); animation-range: 0 90vh; }
+        .card:nth-child(-n + 3) { --to: -1; } .card:nth-child(n + 4) { --to: 1; }
+      }
+    }
+  }
+  @keyframes spread { to { transform: translate(calc(var(--to) * 3.5rem), -3rem) rotate(calc(var(--to) * 5deg)); } }
+  @keyframes drift { to { transform: translateX(-50%); } }
+
+  .tile { border-radius: 2.25rem; overflow: hidden; }
+  .tile .copy { padding: 2rem 1.75rem 0; }
+  .tile h3 { font-size: clamp(1.75rem, 3vw, 2.6rem); line-height: 1.05; }
+  .tile p { margin-top: 0.8rem; font-size: 1.08rem; line-height: 1.55; color: var(--color-soft); max-width: 27rem; }
+  .stage { height: 25rem; padding-top: 2.5rem; overflow: hidden; }
+  @media (width >= 48rem) { .tile .copy { padding: 3rem 3rem 0; } .stage { height: 31rem; padding-top: 3rem; } .tile:has(.play), .tile.play .copy { padding-bottom: 3rem; } }
+  .tile.play .copy { padding-bottom: 2rem; }
+
+  .bubble { justify-self: end; max-width: 85%; border-radius: 1.4rem 1.4rem 0.4rem 1.4rem; background: var(--color-mint); padding: 0.8rem 1.1rem; font-weight: 600; line-height: 1.45; }
+
+  .who { position: relative; isolation: isolate; overflow: hidden; border-radius: 2.25rem; min-height: 30rem; display: grid; align-items: end; color: white; }
+  .who :global(img) { position: absolute; inset: 0; z-index: -1; width: 100%; height: 100%; object-fit: cover; }
+  .who > div { padding: 9rem 1.75rem 2rem; background: linear-gradient(to top, rgb(0 0 0 / 82%), rgb(0 0 0 / 45%) 55%, transparent); }
+  .who h3 { font-size: clamp(1.9rem, 3vw, 2.6rem); }
+  .who p { margin-top: 0.6rem; font-size: 1.08rem; line-height: 1.5; max-width: 27rem; }
+  @media (width >= 48rem) { .who { min-height: 38rem; } .who > div { padding: 12rem 3rem 3rem; } }
+</style>

@@ -1,0 +1,16 @@
+---
+import Photo from './Photo.astro'
+import { start } from '../lib/site'
+interface Props { photo: string; title: string; text: string; button?: string; from: string }
+const { photo, title, text, button = 'Start free', from } = Astro.props
+---
+<section class="px-2 md:px-4">
+  <div class="relative isolate overflow-hidden rounded-[2.5rem] text-white md:rounded-[3.5rem]">
+    <Photo name={photo} alt="" sizes="100vw" class="zoom absolute inset-0 -z-10 size-full object-cover" />
+    <div class="bg-gradient-to-t from-black/85 to-black/35 px-6 py-24 text-center md:py-36">
+      <h2 class="title mx-auto max-w-[18ch]">{title}</h2>
+      <p class="mx-auto mt-5 max-w-md text-lg text-white/85">{text}</p>
+      <a href={start(from)} class="btn light mt-8">{button}</a>
+    </div>
+  </div>
+</section>

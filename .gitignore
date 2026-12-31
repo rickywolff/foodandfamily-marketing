@@ -1,7 +1,6 @@
 node_modules/
-.worktrees/
-.next/
-out/
-*.tsbuildinfo
+dist/
+.astro/
 .vercel/
-coverage/
+.worktrees/
+*.tsbuildinfo

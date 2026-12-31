@@ -1,0 +1,14 @@
+---
+import Photo from './Photo.astro'
+import { minutes, type Recipe } from '../lib/site'
+interface Props { dish: Recipe; label?: string; sizes?: string; eager?: boolean }
+const { dish, label, sizes = '(min-width: 64rem) 18rem, (min-width: 40rem) 45vw, 46vw', eager } = Astro.props
+---
+<a href={`/recipes/${dish.key}`} class="group block">
+  <div class="aspect-square overflow-hidden rounded-[1.75rem] bg-sand">
+    <Photo name={dish.key} alt={dish.title} sizes={sizes} eager={eager} style={`view-transition-name:photo-${dish.key}`} class="size-full object-cover transition-transform duration-700 ease-out-soft group-hover:scale-107" />
+  </div>
+  {label && <p class="mt-3 text-sm font-bold text-green">{label}</p>}
+  <h3 class:list={['text-[1.08rem] !font-bold leading-snug !tracking-tight', label ? 'mt-0.5' : 'mt-3']}>{dish.title}</h3>
+  <p class="mt-1 text-[0.95rem] text-soft">{minutes(dish)}&nbsp;min · {dish.nutrition.calories}&nbsp;kcal · {dish.nutrition.protein}&nbsp;g&nbsp;protein</p>
+</a>
