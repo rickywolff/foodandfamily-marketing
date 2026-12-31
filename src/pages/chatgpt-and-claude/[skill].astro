@@ -1,0 +1,37 @@
+---
+import Page from '../../layouts/Page.astro'
+import Chat from '../../components/Chat.astro'
+import Connect from '../../components/Connect.astro'
+import Icon from '../../components/Icon.astro'
+import Phone from '../../components/Phone.astro'
+import { skillPath, skills, type Skill } from '../../content/skills'
+import { start } from '../../lib/site'
+export const getStaticPaths = () => skills.map((skill) => ({ params: { skill: skill.slug }, props: { skill } }))
+const { skill } = Astro.props as { skill: Skill }
+const others = skills.filter((other) => other !== skill)
+---
+<Page title={`${skill.title} | Food & Family`} description={skill.intro} from={`skill-${skill.slug}`} crumbs={[{ name: 'ChatGPT & Claude', path: '/chatgpt-and-claude' }, { name: skill.name, path: skillPath(skill) }]}>
+  <section class="wrap grid items-center gap-12 pb-16 pt-12 md:grid-cols-[1fr_1.05fr] md:gap-20 md:pb-28 md:pt-20">
+    <div>
+      <h1 class="title enter !text-[clamp(2.6rem,5.2vw,4.7rem)]">{skill.title}</h1>
+      <p class="lead enter mt-6 max-w-lg" style="--i:1">{skill.intro}</p>
+      <a href={start(`skill-${skill.slug}`)} class="btn enter mt-8" style="--i:2">Start free</a>
+    </div>
+    <Chat chat={skill.chat} label={skill.label} />
+  </section>
+  <section class="px-2 md:px-4">
+    <div class="overflow-hidden rounded-[2.5rem] bg-mint md:rounded-[3.5rem]">
+      <div class="wrap grid items-center gap-12 py-16 md:grid-cols-2 md:gap-20 md:py-28">
+        <Phone screen={skill.after.screen} clip alt={skill.after.title} class="mx-auto w-[62vw] max-w-[19rem]" />
+        <div><h2 class="title">{skill.after.title}</h2><p class="lead mt-5 max-w-md">{skill.after.text}</p></div>
+      </div>
+    </div>
+  </section>
+  <section class="wrap py-20 md:py-32">
+    <h2 class="title">Try saying</h2>
+    <ul class="mt-9 grid gap-3 md:grid-cols-2">{skill.ask.map((line) => <li class="rounded-[1.75rem] rounded-br-md bg-green px-6 py-5 text-lg font-semibold leading-snug text-white">{line}</li>)}</ul>
+    <dl class="mt-16 grid gap-9 md:mt-24 md:grid-cols-3 md:gap-12">{skill.good.map(([name, text]) => <div><dt class="text-2xl font-extrabold tracking-tight">{name}</dt><dd class="mt-2 text-lg leading-relaxed text-soft">{text}</dd></div>)}</dl>
+  </section>
+  <section class="wrap pb-20 md:pb-28"><Connect from={`skill-${skill.slug}-connect`} /></section>
+  <section class="wrap pb-20 md:pb-28"><h2 class="text-3xl md:text-4xl">More to ask</h2><div class="mt-7 grid gap-3 md:grid-cols-2">{others.map((other) => <a href={skillPath(other)} class="group flex items-center justify-between gap-5 rounded-[1.75rem] bg-white p-6 shadow-[inset_0_0_0_1px_var(--color-line)]"><span><span class="block text-xl font-extrabold tracking-tight">{other.name}</span><span class="mt-0.5 block text-soft">{other.line}</span></span><Icon name="arrow" class="size-6 shrink-0 text-green transition-transform group-hover:translate-x-1" /></a>)}</div></section>
+</Page>

@@ -1,0 +1,24 @@
+---
+import Page from '../layouts/Page.astro'
+import Join from '../components/Join.astro'
+import Phone from '../components/Phone.astro'
+const news: { date: string; day: string; items: { title: string; text: string; screen?: 'plan' | 'shop' | 'recipes' | 'cook'; link?: string }[] }[] = [
+  { date: '2026-12-31', day: '31 December', items: [{ title: 'Plan your week with Claude', text: 'Connect Claude and ask for dinners, save a recipe or fill the shopping list. You say yes before anything changes.', link: '/chatgpt-and-claude' }] },
+  { date: '2026-12-30', day: '30 December', items: [{ title: 'Children in the household', text: 'Add your children without an account. They get smaller portions, and the groceries follow.', link: '/families' }, { title: 'Send one recipe to a friend', text: 'Share a recipe by link. Your friend can look right away and add an own copy.' }, { title: 'Photos on the shopping list', text: 'Hundreds of products now show what you’re looking for, even if you typed the name your own way.', screen: 'shop' }] },
+  { date: '2026-12-29', day: '29 December', items: [{ title: 'A calmer way to cook', text: 'Cooking mode shows one step at a time, keeps several timers going and tells you what you can chop ahead.', screen: 'cook' }, { title: 'Plan our week', text: 'Say which days are busy, and get a week from your own recipes. Don’t feel like it tonight? Move dinner along.', screen: 'plan' }, { title: 'Share a whole week', text: 'Send a week by link. Friends can look without an account and add it to their own plan.' }] },
+]
+---
+<Page title="What's new in Food & Family" description="The latest improvements to Food & Family: planning, shopping and cooking together, in short." from="whats-new" crumbs={[{ name: "What's new", path: '/whats-new' }]}>
+  <section class="wrap pb-10 pt-16 md:pt-24"><h1 class="display enter">What's new</h1><p class="lead enter mt-6 max-w-lg" style="--i:1">Small steps to an easier dinner. The newest is on top.</p></section>
+  <section class="wrap pb-24 md:pb-32">{news.map((group) => (
+    <div class="grid gap-6 border-t border-line py-10 md:grid-cols-[14rem_1fr] md:gap-12 md:py-16">
+      <h2 class="text-xl text-green"><time datetime={group.date}>{group.day}</time></h2>
+      <div class="grid gap-12 md:gap-16">{group.items.map((item) => (
+        <article class:list={['grid gap-6', item.screen && 'md:grid-cols-[1fr_20rem] md:items-center']}>
+          <div><h3 class="text-3xl md:text-4xl">{item.title}</h3><p class="lead mt-3 max-w-lg">{item.text}</p>{item.link && <a href={item.link} class="mt-4 inline-block font-bold text-green underline underline-offset-4">See how</a>}</div>
+          {item.screen && <div class="h-[22rem] overflow-hidden rounded-[2.25rem] bg-mint pt-8"><Phone screen={item.screen} clip alt={item.title} class="mx-auto w-[14rem]" /></div>}
+        </article>))}</div>
+    </div>))}
+  </section>
+  <Join photo="fish-tacos" from="whats-new-end" title="See for yourself." text="It's free, and it takes a minute to begin." />
+</Page>

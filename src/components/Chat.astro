@@ -1,0 +1,24 @@
+---
+import Icon from './Icon.astro'
+import Photo from './Photo.astro'
+import { recipe } from '../lib/site'
+import type { Line } from '../content/skills'
+interface Props { chat: Line[]; label: string; dark?: boolean }
+const { chat, label, dark } = Astro.props
+let at = 0
+const lines = chat.map((line) => { const start = at; at += 'dishes' in line ? 250 + line.dishes.length * 180 : 'me' in line ? 450 : 350; return { line, start } })
+---
+<div class="play relative mx-auto w-full min-w-0 max-w-[34rem]" role="img" aria-label={label}>
+  <div class="grid grid-cols-1 gap-3.5 rounded-[2rem] bg-white p-4 text-ink shadow-phone md:p-6" aria-hidden="true">
+    {lines.map(({ line, start }) => 'me' in line ? <p class="beat bubble" style={`--t:${start}`}>{line.me}</p>
+      : 'say' in line ? <p class="beat pr-6 leading-relaxed" style={`--t:${start}`}>{line.say}</p>
+      : 'done' in line ? <p class="beat flex items-center gap-2.5 font-bold text-green" style={`--t:${start + 200}`}><span class="grid size-7 shrink-0 place-items-center rounded-full bg-green text-white"><Icon name="check" class="size-4" /></span>{line.done}</p>
+      : 'list' in line ? <ul class="beat rounded-2xl bg-cream px-4 py-2" style={`--t:${start}`}>{line.list.map((item) => <li class="flex items-center gap-3 border-b border-line py-2.5 font-bold last:border-0"><span class="size-5 rounded-full border-2 border-line"></span>{item}</li>)}</ul>
+      : <div class="grid grid-cols-1 gap-2">{line.dishes.map((dish, index) => (
+          <div class="beat flex items-center gap-3.5 rounded-2xl bg-cream p-2.5" style={`--t:${start + index * 180}`}>
+            <Photo name={dish.key} alt="" sizes="64px" widths={[128, 192]} class="size-16 rounded-xl object-cover" />
+            <div class="min-w-0"><p class="text-sm font-semibold text-soft">{dish.top}</p><p class="truncate font-bold">{recipe(dish.key).title}</p><p class="text-sm font-semibold text-green">{dish.note}</p></div>
+          </div>))}</div>)}
+  </div>
+  <p class:list={['mt-4 text-center text-sm', dark ? 'text-white/65' : 'text-soft']}>An example conversation</p>
+</div>

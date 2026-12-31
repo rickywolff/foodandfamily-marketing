@@ -54,6 +54,8 @@
   &.small { min-height: 2.75rem; padding-inline: 1.25rem; font-size: 0.95rem; }
 }
 
+.bubble { justify-self: end; max-width: 85%; border-radius: 1.4rem 1.4rem 0.4rem 1.4rem; background: var(--color-mint); padding: 0.8rem 1.1rem; font-weight: 600; line-height: 1.45; }
+
 .phone {
   position: relative;
   aspect-ratio: 393 / 790;

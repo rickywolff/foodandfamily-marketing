@@ -14,7 +14,7 @@ const graph = [
   ...(crumbs.length ? [{ '@type': 'BreadcrumbList', itemListElement: [{ name: 'Home', path: '/' }, ...crumbs].map((item, index) => ({ '@type': 'ListItem', position: index + 1, name: item.name, item: SITE + item.path })) }] : []),
   ...data,
 ]
-const menu = [['Meal plans', '/meal-plans'], ['Recipes', '/recipes'], ['Kitchen guide', '/kitchen'], ['ChatGPT & Claude', '/#assistants'], ['Pricing', '/#free']]
+const menu = [['Meal plans', '/meal-plans'], ['Recipes', '/recipes'], ['Kitchen guide', '/kitchen'], ['ChatGPT & Claude', '/chatgpt-and-claude'], ['Pricing', '/pricing']]
 ---
 <!doctype html>
 <html lang="en">
@@ -58,13 +58,16 @@ const menu = [['Meal plans', '/meal-plans'], ['Recipes', '/recipes'], ['Kitchen 
       </div>
     </header>
     <main id="main"><slot /></main>
-    <footer class="wrap grid gap-10 py-16 text-[0.95rem] md:grid-cols-[1fr_auto_auto] md:gap-20">
+    <footer class="wrap grid gap-10 py-16 text-[0.95rem] grid-cols-2 md:grid-cols-[1fr_auto_auto_auto] md:gap-16 [&>div]:col-span-2 md:[&>div]:col-span-1">
       <div><Logo /><p class="mt-3 max-w-xs text-soft">Your household's shared kitchen. Made in the Netherlands by Wolff Software.</p></div>
       <nav class="grid content-start gap-2.5 font-semibold" aria-label="Food">
-        <a href="/meal-plans">Meal plans</a><a href="/recipes">Recipes</a><a href="/kitchen">Kitchen guide</a>
+        <a href="/meal-plans">Meal plans</a><a href="/recipes">Recipes</a><a href="/kitchen">Kitchen guide</a><a href="/chatgpt-and-claude">ChatGPT &amp; Claude</a>
+      </nav>
+      <nav class="grid content-start gap-2.5 font-semibold" aria-label="The app">
+        <a href="/families">For families</a><a href="/meal-prep">For meal prep</a><a href="/mealime-alternative">Coming from Mealime</a><a href="/pricing">Pricing</a><a href="/whats-new">What's new</a>
       </nav>
       <nav class="grid content-start gap-2.5 font-semibold" aria-label="About">
-        <a href="/support">Support</a><a href="/privacy">Privacy</a><a href="/terms">Terms</a>
+        <a href="/mcp">For developers</a><a href="/support">Support</a><a href="/privacy">Privacy</a><a href="/terms">Terms</a>
       </nav>
     </footer>
     <script>

@@ -3,6 +3,8 @@ import Page from '../layouts/Page.astro'
 import Photo from '../components/Photo.astro'
 import Phone from '../components/Phone.astro'
 import Icon from '../components/Icon.astro'
+import Chat from '../components/Chat.astro'
+import { skills } from '../content/skills'
 import PlanCard from '../components/PlanCard.astro'
 import FoodPhoto from '../components/FoodPhoto.astro'
 import { foodPath, foods as guide } from '../content/kitchen'
@@ -19,16 +21,11 @@ const week = [
   { day: 'Sat', dish: 'bibimbap', name: 'Bibimbap', cook: 'Nina' },
   { day: 'Sun', dish: 'lasagne', name: 'Lasagne', cook: 'Tom' },
 ]
-const chatWeek = [
-  { day: 'Mon', dish: 'palak-paneer', name: 'Palak paneer', note: 'Uses the spinach' },
-  { day: 'Tue', dish: 'tuna-white-bean-salad', name: 'Tuna and white bean salad', note: '15 minutes' },
-  { day: 'Wed', dish: 'black-bean-chili', name: 'Black bean chili', note: 'Leftovers for Thursday' },
-]
 const foods = import.meta.glob<{ default: ImageMetadata }>('../assets/ingredients/*.webp', { eager: true })
 const food = (name: string) => foods[`../assets/ingredients/${name}.webp`]!.default
-const free = ['All your recipes and photos', 'The meal plan and who cooks', 'The shared shopping list', 'Cooking mode', 'ChatGPT and Claude', 'Everyone in your household']
+const free = ['All your recipes and photos', 'The meal plan and who cooks', 'The shared shopping list', 'Cooking mode', 'The connection with Claude', 'Everyone in your household']
 const title = 'Food & Family: plan dinners, shop and cook together'
-const description = 'Keep your recipes, plan the week and share one shopping list with your household. Works on its own, or with ChatGPT and Claude. Free to use.'
+const description = 'Keep your recipes, plan the week and share one shopping list with your household. Works on its own, or together with your AI assistant. Free to use.'
 ---
 <Page title={title} description={description} from="home" data={[
   { '@type': 'SoftwareApplication', '@id': `${SITE}/#app`, name: 'Food & Family', applicationCategory: 'LifestyleApplication', operatingSystem: 'Web', url: `${SITE}/`, description, offers: { '@type': 'Offer', price: '0', priceCurrency: 'USD' }, publisher: { '@id': `${SITE}/#maker` } },
@@ -107,30 +104,15 @@ const description = 'Keep your recipes, plan the week and share one shopping lis
     <div class="grow overflow-hidden rounded-[2.5rem] bg-green text-white md:rounded-[3.5rem]">
       <div class="wrap grid items-center gap-12 py-20 md:grid-cols-[1fr_1.05fr] md:gap-20 md:py-32">
         <div>
-          <p class="font-bold text-leaf">Works with ChatGPT and Claude</p>
+          <p class="font-bold text-leaf">Works with Claude. ChatGPT is next.</p>
           <h2 class="title mt-4">Plan it in the chat. Eat it at home.</h2>
           <p class="mt-6 max-w-md text-lg leading-relaxed text-white/80">Great dinner ideas get lost in chats. Connect the assistant you already use, and the recipe, the week or the groceries land where your whole household can see them.</p>
           <ul class="mt-8 grid gap-4 text-lg font-semibold">
             {['It plans with your own recipes', 'Nothing is saved until you say yes', "The others don't need AI at all"].map((line) => <li class="flex gap-3"><Icon name="check" class="mt-0.5 size-6 shrink-0 text-leaf" />{line}</li>)}
           </ul>
+          <a href="/chatgpt-and-claude" class="btn light mt-9">See how it works</a>
         </div>
-        <div class="play relative mx-auto w-full max-w-[34rem]" role="img" aria-label="An example chat. Someone asks for next week's dinners, the assistant suggests palak paneer, tuna salad and black bean chili from their own recipes, and adds them after a yes.">
-          <div class="grid gap-3.5 rounded-[2rem] bg-white p-4 text-ink shadow-phone md:p-6" aria-hidden="true">
-            <p class="beat bubble" style="--t:0">Plan our dinners for next week. Tuesday is busy, and the spinach has to go.</p>
-            <p class="beat pr-6 leading-relaxed" style="--t:450">Here's a start, from your own recipes:</p>
-            <div class="grid gap-2">
-              {chatWeek.map((meal, index) => (
-                <div class="beat flex items-center gap-3.5 rounded-2xl bg-cream p-2.5" style={`--t:${700 + index * 180}`}>
-                  <Photo name={meal.dish} alt="" sizes="64px" widths={[128, 192]} class="size-16 rounded-xl object-cover" />
-                  <div class="min-w-0"><p class="text-sm font-semibold text-soft">{meal.day}</p><p class="truncate font-bold">{meal.name}</p><p class="text-sm font-semibold text-green">{meal.note}</p></div>
-                </div>
-              ))}
-            </div>
-            <p class="beat bubble" style="--t:1500">Looks good, add it!</p>
-            <p class="beat flex items-center gap-2.5 font-bold text-green" style="--t:2100"><span class="grid size-7 place-items-center rounded-full bg-green text-white"><Icon name="check" class="size-4" /></span>Added to your household's plan</p>
-          </div>
-          <p class="mt-4 text-center text-sm text-white/65">An example conversation</p>
-        </div>
+        <Chat chat={skills[0]!.chat} label={skills[0]!.label} dark />
       </div>
     </div>
   </section>
@@ -182,14 +164,14 @@ const description = 'Keep your recipes, plan the week and share one shopping lis
   <section class="wrap pb-20 md:pb-36">
     <h2 class="title rise max-w-[15ch]">Made for how you really eat.</h2>
     <div class="mt-12 grid gap-5 md:mt-16 md:grid-cols-2">
-      <article class="who rise">
+      <a href="/families" class="who rise">
         <Photo name="lasagne" alt="A slice of lasagne" sizes="(min-width: 48rem) 38rem, 95vw" class="zoom" />
         <div><h3>For families</h3><p>Add the children, with their own portions. Say once who can't have nuts, and see which recipes suit everyone.</p></div>
-      </article>
-      <article class="who rise">
+      </a>
+      <a href="/meal-prep" class="who rise">
         <Photo name="teriyaki-chicken-bowl" alt="A teriyaki chicken bowl with rice, carrot and cucumber" sizes="(min-width: 48rem) 38rem, 95vw" class="zoom" />
         <div><h3>For meal prep</h3><p>See calories and protein for every portion. Cook on Sunday, and give the leftovers a day.</p></div>
-      </article>
+      </a>
     </div>
   </section>
 
@@ -256,7 +238,6 @@ const description = 'Keep your recipes, plan the week and share one shopping lis
   @media (width >= 48rem) { .tile .copy { padding: 3rem 3rem 0; } .stage { height: 31rem; padding-top: 3rem; } .tile:has(.play), .tile.play .copy { padding-bottom: 3rem; } }
   .tile.play .copy { padding-bottom: 2rem; }
 
-  .bubble { justify-self: end; max-width: 85%; border-radius: 1.4rem 1.4rem 0.4rem 1.4rem; background: var(--color-mint); padding: 0.8rem 1.1rem; font-weight: 600; line-height: 1.45; }
 
   .who { position: relative; isolation: isolate; overflow: hidden; border-radius: 2.25rem; min-height: 30rem; display: grid; align-items: end; color: white; }
   .who :global(img) { position: absolute; inset: 0; z-index: -1; width: 100%; height: 100%; object-fit: cover; }
