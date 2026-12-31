@@ -1,5 +1,6 @@
 ---
 import Page from '../layouts/Page.astro'
+import Join from '../components/Join.astro'
 import Photo from '../components/Photo.astro'
 import Phone from '../components/Phone.astro'
 import Icon from '../components/Icon.astro'
@@ -9,7 +10,7 @@ import PlanCard from '../components/PlanCard.astro'
 import FoodPhoto from '../components/FoodPhoto.astro'
 import { foodPath, foods as guide } from '../content/kitchen'
 import { Image } from 'astro:assets'
-import { plans } from '../content/plans'
+import { collections, plans } from '../content/plans'
 import { start, SITE } from '../lib/site'
 
 // The week around the phone in the opening.
@@ -124,7 +125,7 @@ const description = 'Keep your recipes, plan the week and share one shopping lis
       <a href="/meal-plans" class="btn quiet">All meal plans</a>
     </div>
     <div class="mt-12 grid gap-12 md:grid-cols-3 md:gap-6">
-      {plans.slice(0, 3).map((plan) => <div class="rise"><PlanCard plan={plan} /></div>)}
+      {collections.map(({ slug }) => plans.find((plan) => plan.collection === slug)!).map((plan) => <div class="rise"><PlanCard plan={plan} /></div>)}
     </div>
   </section>
 
@@ -136,8 +137,8 @@ const description = 'Keep your recipes, plan the week and share one shopping lis
     </div>
     {[guide.filter((_, index) => index % 2 === 0), guide.filter((_, index) => index % 2)].map((row, line) => (
       <div class="mt-8 flex w-max md:mt-10">
-        <div class="drift flex" style={line ? 'animation-direction:reverse' : undefined}>
-          {[0, 1].map((copy) => <div class="flex" aria-hidden={copy ? 'true' : undefined}>{row.map((item) => <a href={foodPath(item)} tabindex={copy ? -1 : undefined} class="group isolate block w-28 px-3 md:w-48 md:px-5"><FoodPhoto food={item} sizes="(min-width: 48rem) 10rem, 6rem" class="aspect-square w-full transition-transform duration-500 ease-out-soft group-hover:scale-112" /><span class="block text-sm font-bold first-letter:uppercase md:text-base">{item.name}</span></a>)}</div>)}
+        <div class="drift flex" style={line ? 'animation-direction:reverse;animation-duration:92s' : 'animation-duration:92s'}>
+          {[0, 1, 2, 3].map((copy) => <div class="flex" aria-hidden={copy ? 'true' : undefined}>{row.map((item) => <a href={foodPath(item)} tabindex={copy ? -1 : undefined} class="group isolate block w-28 px-3 md:w-48 md:px-5"><FoodPhoto food={item} sizes="(min-width: 48rem) 10rem, 6rem" class="aspect-square w-full transition-transform duration-500 ease-out-soft group-hover:scale-112" /><span class="block text-sm font-bold first-letter:uppercase md:text-base">{item.name}</span></a>)}</div>)}
         </div>
       </div>
     ))}
@@ -189,16 +190,7 @@ const description = 'Keep your recipes, plan the week and share one shopping lis
     <p class="mx-auto mt-8 max-w-xl text-center text-soft">No ads, and we never sell your data. Food &amp; Family is made by a small Dutch company. <a href="/privacy" class="font-bold text-green underline underline-offset-4">How we handle your data</a></p>
   </section>
 
-  <!-- Last word -->
-  <section class="px-2 md:px-4">
-    <div class="relative isolate grid min-h-[34rem] place-items-end overflow-hidden rounded-[2.5rem] md:min-h-[44rem] md:rounded-[3.5rem]">
-      <Photo name="_dinner" alt="A bowl of rigatoni with tomato, basil and cheese" sizes="100vw" widths={[640, 960, 1344]} class="zoom absolute inset-0 -z-10 size-full object-cover" />
-      <div class="w-full bg-gradient-to-t from-black/80 via-black/45 to-transparent px-6 pb-12 pt-48 text-center text-white md:pb-20">
-        <h2 class="title mx-auto max-w-[14ch]">So, what's for dinner?</h2>
-        <a href={start('home-end')} class="btn light mt-8">Start free</a>
-      </div>
-    </div>
-  </section>
+  <Join photo="chicken-tacos" from="home-end" title="So, what's for dinner?" text="Pick a week or bring your own recipes. In a few minutes everyone at home knows the answer." />
 </Page>
 
 <style>

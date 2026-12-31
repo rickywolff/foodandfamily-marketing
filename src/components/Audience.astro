@@ -14,14 +14,12 @@ const { path, name, title, description, heading, intro, hero, collection, weeks,
 const from = path.slice(1)
 ---
 <Page title={title} description={description} from={from} crumbs={[{ name, path }]}>
-  <section class="px-2 pt-3 md:px-4">
-    <div class="relative isolate grid min-h-[82svh] items-end overflow-hidden rounded-[2.5rem] text-white md:rounded-[3.5rem]">
-      <Photo name={hero} alt={recipe(hero).title} eager sizes="100vw" class="absolute inset-0 -z-10 size-full object-cover" />
-      <div class="bg-gradient-to-t from-black/85 via-black/45 to-transparent px-6 pb-12 pt-64 md:px-16 md:pb-20">
-        <h1 class="display enter max-w-[13ch] !text-[clamp(2.8rem,7.4vw,6.4rem)]">{heading}</h1>
-        <p class="enter mt-5 max-w-xl text-lg leading-relaxed text-white/85 md:text-xl" style="--i:1">{intro}</p>
-        <div class="enter mt-8 flex flex-wrap gap-3" style="--i:2"><a href={start(from)} class="btn light">Start free</a><a href="#weeks" class="btn !bg-white/15 backdrop-blur-md">See a week</a></div>
-      </div>
+  <section class="wrap grid items-center gap-9 pt-8 md:grid-cols-2 md:gap-14 md:pt-14">
+    <div class="aspect-[4/3] overflow-hidden rounded-[2.25rem] bg-sand md:order-2 md:aspect-square"><Photo name={hero} alt={recipe(hero).title} eager sizes="(min-width: 76rem) 34rem, (min-width: 48rem) 46vw, 92vw" class="size-full object-cover" /></div>
+    <div>
+      <h1 class="display enter !text-[clamp(2.8rem,5.4vw,5rem)]">{heading}</h1>
+      <p class="lead enter mt-5 max-w-md" style="--i:1">{intro}</p>
+      <div class="enter mt-8 flex flex-wrap gap-3" style="--i:2"><a href={start(from)} class="btn">Start free</a><a href="#weeks" class="btn quiet">See a week</a></div>
     </div>
   </section>
   {moments.map((moment, index) => (
@@ -32,7 +30,7 @@ const from = path.slice(1)
   ))}
   <section id="weeks" class="wrap pt-24 md:pt-36">
     <h2 class="title rise">{weeks}</h2><p class="lead mt-4 max-w-xl">{weeksText}</p>
-    <div class="mt-10 grid gap-12 md:grid-cols-3 md:gap-6">{plans.filter((plan) => plan.collection === collection).map((plan) => <PlanCard plan={plan} />)}</div>
+    <div class="mt-10 grid gap-12 md:grid-cols-3 md:gap-6">{plans.filter((plan) => plan.collection === collection).map((plan) => <PlanCard plan={plan} label={false} />)}</div>
     <a href={`/meal-plans/${collection}`} class="btn quiet mt-10">More like this <Icon name="arrow" /></a>
   </section>
   <section class="wrap py-24 md:py-36"><dl class="grid gap-10 md:grid-cols-3 md:gap-12">{extras.map(([term, text]) => <div><dt class="text-2xl font-extrabold tracking-tight">{term}</dt><dd class="mt-2 text-lg leading-relaxed text-soft">{text}</dd></div>)}</dl></section>
