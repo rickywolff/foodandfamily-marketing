@@ -1,0 +1,24 @@
+# Tells Bing and the other IndexNow search engines about our pages after content went live.
+name: IndexNow
+on: deployment_status
+permissions:
+  contents: read
+jobs:
+  submit:
+    if: github.event.deployment_status.state == 'success' && github.event.deployment.environment == 'Production'
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: ${{ github.event.deployment.sha }}
+          fetch-depth: 2
+      - name: Submit the pages in the sitemap
+        run: |
+          if git diff --quiet HEAD~1 -- src/content; then echo 'No new content'; exit 0; fi
+          site=https://www.foodandfamily.app
+          key=120b768b694d4eec7db093a634ad2a12
+          curl -fsS "$site/sitemap-0.xml" | grep -o '<loc>[^<]*' | sed 's/<loc>//' \
+            | jq -Rn --arg key "$key" --arg site "$site" '{host: "www.foodandfamily.app", key: $key, keyLocation: "\($site)/\($key).txt", urlList: [inputs]}' > pages.json
+          jq '.urlList | length' pages.json
+          curl -sS -o answer.txt -w '%{http_code}\n' -H 'Content-Type: application/json; charset=utf-8' -d @pages.json https://api.indexnow.org/indexnow | tee code.txt
+          grep -qE '^20[02]$' code.txt || { cat answer.txt; exit 1; }

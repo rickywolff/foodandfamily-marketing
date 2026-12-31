@@ -55,6 +55,12 @@ export const foods: Food[] = [
   { slug: 'canned-tomatoes', name: 'canned tomatoes', match: /canned tomatoes|passata/, state: 'Opened can', fridge: '5 to 7 days', tip: 'Half a can left? Freeze it in a box and it is the start of the next sauce.', swap: 'Fresh ripe tomatoes, simmered a little longer.', source: 'keeper' },
   { slug: 'coconut-milk', name: 'coconut milk', match: /coconut milk/, state: 'Opened can', fridge: '3 to 4 days', tip: 'Shake the can before you open it, because the cream floats to the top.', swap: 'Cream, with a pinch of sugar.', source: 'keeper' },
   { slug: 'rice', name: 'rice', match: /^(basmati )?rice$/, state: 'Cooked', fridge: 'Best within 1 day', freezer: '1 to 2 months', tip: 'Put cooked rice in the fridge within two hours, and heat it until it steams. Cold rice from yesterday makes the best fried rice.', swap: 'Couscous, noodles or potatoes.', source: 'keeper' },
+  { slug: 'cabbage', name: 'cabbage', match: /cabbage/, fridge: '1 to 2 weeks', freezer: '10 to 12 months', tip: 'Leave the outer leaves on and wrap the cut side tightly. Slice off the dry edge next time, and the rest is still crisp.', swap: 'Brussels sprouts or kale when you cook it, lettuce when you eat it raw.', source: 'unl' },
+  { slug: 'celery', name: 'celery', match: /celery/, fridge: '1 to 2 weeks', freezer: '10 to 12 months', tip: 'Chop what is left with onion and carrot and freeze it in a bag. That is the start of your next soup.', swap: 'Fennel, or a bit more carrot and onion in a soup.', source: 'unl' },
+  { slug: 'spring-onion', name: 'spring onions', match: /spring onion/, fridge: '1 to 2 weeks', freezer: '10 to 12 months', tip: 'Stand them in a glass with a little water. The green tops even grow back.', swap: 'Chives, or a little finely sliced red onion.', source: 'keeper' },
+  { slug: 'peas', name: 'peas', match: /^peas/, state: 'Thawed', fridge: '3 to 4 days', freezer: '8 months', tip: 'Keep a bag in the freezer and pour out what you need. They only take two or three minutes in a hot pan.', swap: 'Green beans cut small, or edamame.', source: 'keeper' },
+  { slug: 'lentils', name: 'lentils', match: /lentil/, state: 'Cooked', fridge: '3 to 4 days', freezer: '6 months', tip: 'Cook twice as many as you need and freeze half. Brown lentils hold their shape, red ones melt into a sauce.', swap: 'Canned beans, or ground beef in a pasta sauce.', source: 'unl' },
+  { slug: 'white-beans', name: 'white beans', match: /white beans/, state: 'Opened can', fridge: '3 to 4 days', tip: 'Mash what is left with olive oil, lemon and garlic. That is a spread for tomorrow’s bread.', swap: 'Chickpeas or butter beans.', source: 'ndsu' },
 ]
 
 const LINE = /^([\d.]+)\s+(?:(kg|g|ml|l|tbsp|tsp|bunch|cloves?|stalks?|slices?|sprigs?)\s+)?(.+)$/
@@ -82,11 +88,7 @@ const more: Record<string, [name: string, match: RegExp]> = {
   cauliflower: ['cauliflower', /cauliflower/],
   kale: ['kale', /kale/],
   'sweet-potato': ['sweet potatoes', /sweet potato/],
-  'spring-onion': ['spring onions', /spring onion/],
-  celery: ['celery', /celery/],
   'bok-choy': ['bok choy', /bok choy/],
-  peas: ['peas', /^peas/],
-  'red-cabbage': ['red cabbage', /red cabbage/],
   arugula: ['arugula', /arugula/],
   'bean-sprouts': ['bean sprouts', /bean sprouts/],
   apple: ['apples', /^apples?$/],
@@ -110,8 +112,6 @@ const more: Record<string, [name: string, match: RegExp]> = {
   pasta: ['pasta', /spaghetti|penne|lasagne sheets/],
   tortillas: ['tortillas', /tortilla/],
   noodles: ['noodles', /noodles|vermicelli/],
-  lentils: ['lentils', /lentil/],
-  'white-beans': ['white beans', /white beans/],
   'kidney-beans': ['kidney beans', /kidney beans/],
   corn: ['corn', /canned corn/],
   'canned-tuna': ['canned tuna', /canned tuna/],
@@ -123,9 +123,9 @@ const more: Record<string, [name: string, match: RegExp]> = {
   polenta: ['polenta', /polenta/],
 }
 // Other names people type in the search box.
-const alias: Record<string, string> = { zucchini: 'courgette', cilantro: 'fresh coriander', 'bell-pepper': 'capsicum paprika', 'white-fish': 'cod fish', 'ground-beef': 'minced beef mince', cheddar: 'cheese', 'canned-tomatoes': 'passata tinned', 'green-beans': 'french beans', tomato: 'cherry tomatoes', onion: 'red onion', chickpeas: 'garbanzo beans', 'spring-onion': 'scallions green onions', 'bok-choy': 'pak choi', arugula: 'rocket', salmon: 'fish', shrimp: 'prawns', steak: 'beef', mozzarella: 'cheese', parmesan: 'cheese', feta: 'cheese', cream: 'whipping', pasta: 'macaroni noodles', tortillas: 'wraps', noodles: 'ramen', corn: 'sweetcorn maize', 'canned-tuna': 'fish', polenta: 'cornmeal' }
+const alias: Record<string, string> = { cabbage: 'red cabbage white cabbage green cabbage', 'white-beans': 'cannellini beans', zucchini: 'courgette', cilantro: 'fresh coriander', 'bell-pepper': 'capsicum paprika', 'white-fish': 'cod fish', 'ground-beef': 'minced beef mince', cheddar: 'cheese', 'canned-tomatoes': 'passata tinned', 'green-beans': 'french beans', tomato: 'cherry tomatoes', onion: 'red onion', chickpeas: 'garbanzo beans', 'spring-onion': 'scallions green onions', 'bok-choy': 'pak choi', arugula: 'rocket', salmon: 'fish', shrimp: 'prawns', steak: 'beef', mozzarella: 'cheese', parmesan: 'cheese', feta: 'cheese', cream: 'whipping', pasta: 'macaroni noodles', tortillas: 'wraps', noodles: 'ramen', corn: 'sweetcorn maize', 'canned-tuna': 'fish', polenta: 'cornmeal' }
 const groups = {
-  'Vegetables': 'onion carrot tomato bell-pepper potato spinach mushrooms broccoli zucchini cucumber lettuce green-beans garlic ginger cauliflower kale sweet-potato spring-onion celery peas red-cabbage bok-choy arugula bean-sprouts',
+  'Vegetables': 'onion carrot tomato bell-pepper potato spinach mushrooms broccoli zucchini cucumber lettuce green-beans garlic ginger cauliflower kale sweet-potato spring-onion celery peas cabbage bok-choy arugula bean-sprouts',
   'Fruit and herbs': 'avocado lemon lime cilantro basil parsley apple mint rosemary dill pineapple',
   'Meat and fish': 'chicken-breast chicken-thighs ground-beef salmon shrimp white-fish steak smoked-sausage',
   'Eggs, dairy and tofu': 'egg yogurt cheddar mozzarella parmesan cream milk butter feta sour-cream tofu',
