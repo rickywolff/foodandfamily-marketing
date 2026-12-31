@@ -15,6 +15,8 @@ export const recipe = (key: string): Recipe => {
   if (!found) throw new Error(`No recipe called ${key}`)
   return found
 }
+/** Where people add a recipe to their own app. The app reads it from our /recipes/<key>.json. */
+export const addRecipe = (item: Recipe) => `${APP}/shared/recipe/${item.key}`
 export const minutes = (item: Recipe) => item.prep + item.cook
 
 const photos = import.meta.glob<{ default: ImageMetadata }>('../assets/food/*.webp', { eager: true })
