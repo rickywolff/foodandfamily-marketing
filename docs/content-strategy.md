@@ -38,7 +38,7 @@ A food gets a page once three of our dinners use it. A plan gets a page when it 
 
 ## The blog
 
-An article is one file in `src/content/blog`, with a hub, recipes, foods, plans and a date. The links back from those pages, the structured data and the feed are made by themselves. Blocks to use in the text: `Dishes`, `Prompt`, `Keeps` and `Portions`. Start with seasons, moving from another app, and what people search for according to Search Console. Fewer and better: one strong article a week at most, read by a person before it goes live.
+An article is one file in `src/content/blog`, with a hub, recipes, foods, plans and a date. The links back from those pages, the structured data and the feed are made by themselves. Every article starts with a short answer and ends with real questions, both in the front matter. Its title and address use the words people search for. Blocks to use in the text: `Dishes`, `Prompt`, `Keeps` and `Portions`. Start with seasons, moving from another app, and what people search for according to Search Console. Fewer and better: one strong article a week at most, read by a person before it goes live.
 
 ## Getting seen
 
@@ -52,7 +52,7 @@ New websites usually need months before Google sends many visitors. Ads and dire
 
 ## Words
 
-Plain and short. Say what someone gets, then stop. Households first; meal prep and protein have their own pages. AI is a way to get dinner planned, never the headline. Say that we made recipes and photos with the help of AI.
+Plain and short. Say what someone gets, then stop. **Every headline makes sense by itself to someone who has never heard of the app.** No riddles, no "the others", no wordplay that needs the text below it. Prefer a verb and the thing: "Share one shopping list". Households first; meal prep and protein have their own pages. AI is a way to get dinner planned, never the headline. Say that we made recipes and photos with the help of AI.
 
 ## Not now
 

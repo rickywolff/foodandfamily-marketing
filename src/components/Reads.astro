@@ -3,7 +3,7 @@
 import ArticleCard from './ArticleCard.astro'
 import { articles, type Article } from '../lib/blog'
 interface Props { match: (article: Article) => boolean; title?: string }
-const { match, title = 'Good to read' } = Astro.props
+const { match, title = 'From our blog' } = Astro.props
 const found = articles.filter(match).slice(0, 3)
 ---
 {found.length > 0 && <section class="wrap pb-20 md:pb-28"><h2 class="text-3xl md:text-4xl">{title}</h2><div class="mt-7 grid gap-9 md:grid-cols-3 md:gap-6">{found.map((article) => <ArticleCard article={article} />)}</div></section>}

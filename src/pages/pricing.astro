@@ -3,17 +3,17 @@ import Page from '../layouts/Page.astro'
 import Icon from '../components/Icon.astro'
 import Join from '../components/Join.astro'
 import { SITE, start } from '../lib/site'
-const free = [['Recipes', 'As many as you like, with photos, from links, pictures or your own hands.'], ['The meal plan', 'Every meal, who cooks it, and leftovers.'], ['The shopping list', 'Shared, and up to date on every phone.'], ['Cooking mode', 'One step at a time, with timers.'], ['Your whole household', 'Invite everyone. Children don’t need an account.'], ['Your assistant', 'Connect Claude. Planning in the chat costs nothing extra.']]
+const free = [['Recipes', 'Save as many as you like, from links, photos or typed in.'], ['The meal plan', 'Plan every meal, who cooks it and when you eat leftovers.'], ['The shopping list', 'Everyone sees the same list on their own phone.'], ['Cooking mode', 'Cook one step at a time, with timers.'], ['Your whole household', 'Invite everyone at home. Children don’t need an account.'], ['Planning with Claude', 'Connect Claude to your household. It costs nothing extra.']]
 const description = 'Food & Family is free: recipes, meal plan, shared shopping list, cooking mode and everyone in your household. No card needed.'
 ---
 <Page title="Pricing: free for the whole household | Food & Family" description={description} from="pricing" crumbs={[{ name: 'Pricing', path: '/pricing' }]}
   data={[{ '@type': 'SoftwareApplication', '@id': `${SITE}/#app`, name: 'Food & Family', applicationCategory: 'LifestyleApplication', operatingSystem: 'Web', url: `${SITE}/`, description, offers: { '@type': 'Offer', price: '0', priceCurrency: 'USD' } }]}>
   <section class="wrap pb-14 pt-16 text-center md:pt-24">
-    <h1 class="display enter">Free. For all of you.</h1>
-    <p class="lead enter mx-auto mt-6 max-w-lg" style="--i:1">Everything a household needs to plan, shop and cook together. No card, no ads.</p>
+    <h1 class="display enter">Free for your whole household.</h1>
+    <p class="lead enter mx-auto mt-6 max-w-lg" style="--i:1">Plan, shop and cook together without paying. There are no ads, and you don't need a card.</p>
     <a href={start('pricing')} class="btn enter mt-8" style="--i:2">Start free</a>
   </section>
   <section class="wrap pb-6"><ul class="grid gap-x-12 rounded-[2.5rem] bg-white p-7 shadow-card md:grid-cols-2 md:p-14">{free.map(([name, text]) => <li class="flex gap-4 border-b border-line py-6 md:[&:nth-last-child(2)]:border-0 last:border-0"><span class="grid size-9 shrink-0 place-items-center rounded-full bg-mint text-green"><Icon name="check" /></span><span><span class="block text-2xl font-extrabold tracking-tight">{name}</span><span class="mt-1 block text-lg leading-relaxed text-soft">{text}</span></span></li>)}</ul></section>
-  <section class="wrap pb-24 md:pb-32"><div class="rounded-[2.5rem] bg-mint p-7 md:p-14"><h2 class="text-3xl md:text-4xl">Plus comes later</h2><p class="lead mt-3 max-w-2xl">Some smart features cost us money each time they run, such as putting a whole week together for you and working out the smartest way to cook. Everyone can use them now. Later, a Plus plan will give one household unlimited use of them. The list above stays free, and you'll hear the price before anything changes.</p></div></section>
-  <Join photo="gnocchi-tomato-mozzarella" from="pricing-end" title="Keep the money for dessert." text="Start with one recipe and one dinner." />
+  <section class="wrap pb-24 md:pb-32"><div class="rounded-[2.5rem] bg-mint p-7 md:p-14"><h2 class="text-3xl md:text-4xl">A paid plan is coming later</h2><p class="lead mt-3 max-w-2xl">Some features cost us money each time you use them, such as letting the app put a whole week together. Everyone can use them now. Later there will be a paid plan, called Plus, for households that use them a lot. Everything in the list above stays free, and we'll tell you the price before anything changes.</p></div></section>
+  <Join photo="gnocchi-tomato-mozzarella" from="pricing-end" title="Start planning dinner for free." text="Add your first recipe and plan it for tonight." />
 </Page>

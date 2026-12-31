@@ -29,11 +29,11 @@ const others = skills.filter((other) => other !== skill)
     </div>
   </section>
   <section class="wrap py-20 md:py-32">
-    <h2 class="title">Try saying</h2>
+    <h2 class="title">What you can ask</h2>
     <ul class="mt-9 grid gap-3 md:grid-cols-2">{skill.ask.map((line) => <li class="rounded-[1.75rem] rounded-br-md bg-green px-6 py-5 text-lg font-semibold leading-snug text-white">{line}</li>)}</ul>
     <dl class="mt-16 grid gap-9 md:mt-24 md:grid-cols-3 md:gap-12">{skill.good.map(([name, text]) => <div><dt class="text-2xl font-extrabold tracking-tight">{name}</dt><dd class="mt-2 text-lg leading-relaxed text-soft">{text}</dd></div>)}</dl>
   </section>
   <section class="wrap pb-20 md:pb-28"><Connect from={`skill-${skill.slug}-connect`} /></section>
-  <section class="wrap pb-20 md:pb-28"><h2 class="text-3xl md:text-4xl">More to ask</h2><div class="mt-7 grid gap-3 md:grid-cols-2">{others.map((other) => <a href={skillPath(other)} class="group flex items-center justify-between gap-5 rounded-[1.75rem] bg-white p-6 shadow-[inset_0_0_0_1px_var(--color-line)]"><span><span class="block text-xl font-extrabold tracking-tight">{other.name}</span><span class="mt-0.5 block text-soft">{other.line}</span></span><Icon name="arrow" class="size-6 shrink-0 text-green transition-transform group-hover:translate-x-1" /></a>)}</div></section>
-  <Join photo={skill.chat.flatMap((line) => ('dishes' in line ? line.dishes : []))[0]?.key ?? 'chicken-tacos'} from={`skill-${skill.slug}-end`} title="Ask it tonight." text="Start your kitchen, connect Claude and see dinner appear on every phone at home." />
+  <section class="wrap pb-20 md:pb-28"><h2 class="text-3xl md:text-4xl">More you can do with Claude</h2><div class="mt-7 grid gap-3 md:grid-cols-2">{others.map((other) => <a href={skillPath(other)} class="group flex items-center justify-between gap-5 rounded-[1.75rem] bg-white p-6 shadow-[inset_0_0_0_1px_var(--color-line)]"><span><span class="block text-xl font-extrabold tracking-tight">{other.name}</span><span class="mt-0.5 block text-soft">{other.line}</span></span><Icon name="arrow" class="size-6 shrink-0 text-green transition-transform group-hover:translate-x-1" /></a>)}</div></section>
+  <Join photo={skill.chat.flatMap((line) => ('dishes' in line ? line.dishes : []))[0]?.key ?? 'chicken-tacos'} from={`skill-${skill.slug}-end`} title="Try it with your next dinner." text="Create a free account, connect Claude and ask your first question." />
 </Page>

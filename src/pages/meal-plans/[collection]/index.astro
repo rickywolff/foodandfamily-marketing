@@ -20,8 +20,8 @@ const dishes = recipes.filter((dish) => dish.meal === 'dinner' && fits(dish))
   </section>
   <section class="wrap grid gap-12 pb-20 md:grid-cols-3 md:gap-6">{own.map((plan) => <PlanCard plan={plan} label={false} />)}</section>
   <section class="wrap pb-20 md:pb-28">
-    <h2 class="title">Recipes that fit</h2>
+    <h2 class="title">{`More ${collection.adjective} dinners`}</h2>
     <div class="mt-10 grid grid-cols-2 gap-x-4 gap-y-9 md:grid-cols-3 lg:grid-cols-4 lg:gap-x-6">{dishes.map((dish) => <RecipeCard dish={dish} />)}</div>
   </section>
-  <Join photo={recipe(own[0]!.days[0]!).key} from={`${collection.slug}-end`} title="Plan it with everyone at home." text="One plan, one shopping list and a name on every dinner." />
+  <Join photo={recipe(own[0]!.days[0]!).key} from={`${collection.slug}-end`} title="Plan these dinners with everyone at home." text="Share one plan and one shopping list, and agree on who cooks." />
 </Page>

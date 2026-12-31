@@ -9,14 +9,14 @@ import Phone from '../../components/Phone.astro'
 import { skillPath, skills } from '../../content/skills'
 import { SITE, start } from '../../lib/site'
 ---
-<Page title="Meal planning with Claude and ChatGPT | Food & Family" description="Keep recipes from the chat, plan a week with your assistant and see it on every phone at home. Works with Claude now, ChatGPT is next." from="assistants" crumbs={[{ name: 'ChatGPT & Claude', path: '/chatgpt-and-claude' }]}
+<Page title="Meal planning with Claude and ChatGPT | Food & Family" description="Ask Claude for a week of dinners, a recipe or a shopping list, and see it on every phone at home. ChatGPT is coming next." from="assistants" crumbs={[{ name: 'ChatGPT & Claude', path: '/chatgpt-and-claude' }]}
   data={[{ '@type': 'ItemList', name: 'What you can ask', itemListElement: skills.map((skill, index) => ({ '@type': 'ListItem', position: index + 1, name: skill.name, url: SITE + skillPath(skill) })) }]}>
   <section class="px-2 pt-6 md:px-4">
     <div class="overflow-hidden rounded-[2.5rem] bg-green text-white md:rounded-[3.5rem]">
       <div class="wrap grid items-center gap-12 py-16 md:grid-cols-[1fr_1.05fr] md:gap-20 md:py-28">
         <div>
-          <h1 class="title enter !text-[clamp(2.7rem,5.6vw,5rem)]">The chat has ideas. Now they reach the kitchen.</h1>
-          <p class="enter mt-6 max-w-md text-lg leading-relaxed text-white/80" style="--i:1">Connect the assistant you already use. Recipes, weeks and groceries land in an app that everyone at home can open.</p>
+          <h1 class="title enter !text-[clamp(2.7rem,5.6vw,5rem)]">Plan dinner with Claude, and soon with ChatGPT.</h1>
+          <p class="enter mt-6 max-w-md text-lg leading-relaxed text-white/80" style="--i:1">Ask for a week of dinners, save a recipe or fill your shopping list. It all appears in the app, for everyone at home.</p>
           <div class="enter mt-8 flex flex-wrap gap-3" style="--i:2"><a href={start('assistants')} class="btn light">Start free</a><a href="#connect" class="btn !bg-white/12">How to connect</a></div>
         </div>
         <Chat chat={skills[0]!.chat} label={skills[0]!.label} dark />
@@ -24,15 +24,15 @@ import { SITE, start } from '../../lib/site'
     </div>
   </section>
   <section class="wrap py-20 md:py-32">
-    <h2 class="title rise max-w-[14ch]">Five things to ask tonight.</h2>
+    <h2 class="title rise max-w-[14ch]">Five things you can ask Claude.</h2>
     <div class="mt-10 grid gap-3 md:mt-14">{skills.map((skill) => <a href={skillPath(skill)} class="rise group grid items-baseline gap-1.5 rounded-[2rem] bg-white p-6 shadow-[inset_0_0_0_1px_var(--color-line)] transition-colors hover:bg-mint md:grid-cols-[1fr_1.4fr_auto] md:gap-8 md:p-8"><span class="text-2xl font-extrabold tracking-tight md:text-3xl">{skill.name}</span><span class="text-lg text-soft">“{skill.ask[0]}”</span><Icon name="arrow" class="hidden size-7 self-center text-green transition-transform group-hover:translate-x-1 md:block" /></a>)}</div>
   </section>
   <section class="wrap grid items-center gap-12 pb-20 md:grid-cols-2 md:gap-20 md:pb-32">
     <Phone screen="plan" clip alt="The planned week in Food & Family" class="mx-auto w-[62vw] max-w-[19rem]" />
-    <div><h2 class="title">The others never open the chat.</h2><p class="lead mt-5 max-w-md">One of you plans with Claude. The rest open the app and see what's for dinner, who cooks and what to buy. AI is a way in, not a condition.</p>
-      <ul class="mt-7 grid gap-3.5 text-lg font-bold">{['You say yes before anything is saved', 'Allergies, your account and payment stay out of the chat', 'Disconnect in the app whenever you like'].map((line) => <li class="flex gap-3"><Icon name="check" class="mt-0.5 size-6 shrink-0 text-green" />{line}</li>)}</ul></div>
+    <div><h2 class="title">Plan with Claude. Everyone at home sees it.</h2><p class="lead mt-5 max-w-md">You ask Claude for a week of dinners. Everyone else opens the app and sees what's for dinner, who cooks and what to buy. They don't need Claude for that.</p>
+      <ul class="mt-7 grid gap-3.5 text-lg font-bold">{['Nothing is saved until you say yes', 'Claude can’t see allergies, your account or payments', 'You can disconnect Claude in the app at any time'].map((line) => <li class="flex gap-3"><Icon name="check" class="mt-0.5 size-6 shrink-0 text-green" />{line}</li>)}</ul></div>
   </section>
   <section id="connect" class="wrap pb-20 md:pb-32"><Connect from="assistants-connect" /><p class="mt-7 text-center text-soft">For developers: <a href="/mcp" class="font-bold text-green underline underline-offset-4">the MCP server and its tools</a></p></section>
   <Reads match={(article) => article.data.hub === 'chatgpt-and-claude'} />
-  <Join photo="black-bean-chili" from="assistants-end" title="Your next good idea is worth keeping." text="Start your kitchen, connect your assistant and cook it on Thursday." />
+  <Join photo="black-bean-chili" from="assistants-end" title="Let Claude plan your next week of dinners." text="Create a free account, connect Claude and ask for five dinners." />
 </Page>

@@ -24,7 +24,7 @@ const week = [
 ]
 const foods = import.meta.glob<{ default: ImageMetadata }>('../assets/ingredients/*.webp', { eager: true })
 const food = (name: string) => foods[`../assets/ingredients/${name}.webp`]!.default
-const free = ['All your recipes and photos', 'The meal plan and who cooks', 'The shared shopping list', 'Cooking mode', 'The connection with Claude', 'Everyone in your household']
+const free = ['All your recipes and photos', 'The meal plan and who cooks', 'The shared shopping list', 'Cooking mode', 'Planning with Claude', 'Everyone in your household']
 const title = 'Food & Family: plan dinners, shop and cook together'
 const description = 'Keep your recipes, plan the week and share one shopping list with your household. Works on its own, or together with your AI assistant. Free to use.'
 ---
@@ -34,8 +34,8 @@ const description = 'Keep your recipes, plan the week and share one shopping lis
   <!-- Opening -->
   <section class="relative overflow-clip pb-16 pt-12 text-center md:pb-24 md:pt-16">
     <div class="wrap relative z-10">
-      <h1 class="display enter">Dinner,<br class="md:hidden" /> sorted together.</h1>
-      <p class="lead enter mx-auto mt-6 max-w-[34rem]" style="--i:1">Keep your recipes, plan the week and share one shopping list. Everyone at home knows what's for dinner, and who cooks.</p>
+      <h1 class="display enter">Plan dinner<br class="md:hidden" /> together.</h1>
+      <p class="lead enter mx-auto mt-6 max-w-[34rem]" style="--i:1">Your recipes, your week of dinners and one shopping list, in one app for everyone at home.</p>
       <div class="enter mt-7 flex flex-wrap justify-center gap-2.5 [&_.btn]:max-md:px-6" style="--i:2">
         <a href={start('home')} class="btn">Start free</a>
         <a href="#weeks" class="btn quiet">See a week of dinners</a>
@@ -65,10 +65,10 @@ const description = 'Keep your recipes, plan the week and share one shopping lis
 
   <!-- The three questions -->
   <section class="wrap py-16 md:py-28">
-    <h2 class="title rise max-w-[16ch]">Three questions, answered before anyone asks.</h2>
+    <h2 class="title rise max-w-[16ch]">Everyone at home knows what's for dinner.</h2>
     <div class="mt-12 grid gap-5 md:mt-16 md:grid-cols-6">
       <article class="tile rise bg-mint md:col-span-3">
-        <div class="copy"><h3>Who's cooking?</h3><p>Every meal has a name on it. Set your cooking days once, and the week divides itself.</p></div>
+        <div class="copy"><h3>See who cooks each day</h3><p>Put a name on every dinner. Or set your cooking days once, and the app fills them in.</p></div>
         <ul class="play grid grid-cols-1 gap-2.5 px-5 pb-7 pt-8 md:px-10 md:pb-10">
           {week.slice(0, 5).map((meal, index) => (
             <li class="beat flex items-center gap-4 rounded-3xl bg-white p-2.5 pr-4 shadow-[0_1px_2px_rgb(28_25_23/6%),0_6px_18px_rgb(28_25_23/5%)]" style={`--t:${index * 110}`}>
@@ -80,11 +80,11 @@ const description = 'Keep your recipes, plan the week and share one shopping lis
         </ul>
       </article>
       <article class="tile rise bg-[#f7e9e1] md:col-span-3">
-        <div class="copy"><h3>What do we need?</h3><p>The plan fills one shopping list for all of you. Tick something off, and it's gone on every phone.</p></div>
+        <div class="copy"><h3>Share one shopping list</h3><p>Turn the week into a shopping list. When one of you ticks off the milk, the other sees it right away.</p></div>
         <div class="stage"><Phone screen="shop" clip alt="The shared shopping list, with items being ticked off" class="mx-auto w-[15rem] md:w-[17rem]" /></div>
       </article>
       <article class="tile play rise overflow-hidden bg-deep text-white md:col-span-6 md:grid md:grid-cols-2 md:items-center">
-        <div class="copy"><h3>What do we still have?</h3><p class="!text-white/75">Cook once, eat twice. Sunday's pot becomes Monday's lunch, and the plan remembers for you.</p></div>
+        <div class="copy"><h3>Plan your leftovers</h3><p class="!text-white/75">Cook a bigger pan on Sunday, and put the rest in the plan as Monday's lunch.</p></div>
         <div class="relative flex items-center justify-center gap-3 px-6 pb-10 md:gap-5 md:py-14 md:pr-14">
           <div class="beat w-1/2 max-w-60 -rotate-3" style="--t:100">
             <Photo name="chicken-cacciatore" alt="A pan of chicken cacciatore" sizes="(min-width: 48rem) 15rem, 42vw" class="aspect-[3/4] w-full rounded-[1.75rem] object-cover" />
@@ -105,11 +105,11 @@ const description = 'Keep your recipes, plan the week and share one shopping lis
     <div class="grow overflow-hidden rounded-[2.5rem] bg-green text-white md:rounded-[3.5rem]">
       <div class="wrap grid items-center gap-12 py-20 md:grid-cols-[1fr_1.05fr] md:gap-20 md:py-32">
         <div>
-          <p class="font-bold text-leaf">Works with Claude. ChatGPT is next.</p>
-          <h2 class="title mt-4">Plan it in the chat. Eat it at home.</h2>
-          <p class="mt-6 max-w-md text-lg leading-relaxed text-white/80">Great dinner ideas get lost in chats. Connect the assistant you already use, and the recipe, the week or the groceries land where your whole household can see them.</p>
+          <p class="font-bold text-leaf">Works with Claude today. ChatGPT is coming next.</p>
+          <h2 class="title mt-4">Ask Claude to plan your week of dinners.</h2>
+          <p class="mt-6 max-w-md text-lg leading-relaxed text-white/80">Connect Claude to Food &amp; Family and ask for a week, a recipe or a shopping list. It appears in the app for everyone at home.</p>
           <ul class="mt-8 grid gap-4 text-lg font-semibold">
-            {['It plans with your own recipes', 'Nothing is saved until you say yes', "The others don't need AI at all"].map((line) => <li class="flex gap-3"><Icon name="check" class="mt-0.5 size-6 shrink-0 text-leaf" />{line}</li>)}
+            {['Claude plans with your own recipes', 'Nothing is saved until you say yes', "The rest of your household only needs the app"].map((line) => <li class="flex gap-3"><Icon name="check" class="mt-0.5 size-6 shrink-0 text-leaf" />{line}</li>)}
           </ul>
           <a href="/chatgpt-and-claude" class="btn light mt-9">See how it works</a>
         </div>
@@ -121,7 +121,7 @@ const description = 'Keep your recipes, plan the week and share one shopping lis
   <!-- Meal plans -->
   <section id="weeks" class="wrap py-20 md:py-36">
     <div class="rise flex flex-wrap items-end justify-between gap-6">
-      <h2 class="title max-w-[14ch]">Start with a week that's ready.</h2>
+      <h2 class="title max-w-[14ch]">Pick a ready-made week of dinners.</h2>
       <a href="/meal-plans" class="btn quiet">All meal plans</a>
     </div>
     <div class="mt-12 grid gap-12 md:grid-cols-3 md:gap-6">
@@ -132,8 +132,8 @@ const description = 'Keep your recipes, plan the week and share one shopping lis
   <!-- Kitchen guide -->
   <section id="fridge" class="mb-5 overflow-clip bg-white py-20 text-center md:mb-6 md:py-32">
     <div class="wrap">
-      <h2 class="title rise">What's in your fridge?</h2>
-      <p class="lead mx-auto mt-5 max-w-md">Half a bag of spinach and three carrots are already most of a dinner.</p>
+      <h2 class="title rise">Cook with what's in your fridge.</h2>
+      <p class="lead mx-auto mt-5 max-w-md">Choose the ingredients you have, and see which dinners use them.</p>
     </div>
     {[guide.filter((_, index) => index % 2 === 0), guide.filter((_, index) => index % 2)].map((row, line) => (
       <div class="mt-8 flex w-max md:mt-10">
@@ -142,19 +142,19 @@ const description = 'Keep your recipes, plan the week and share one shopping lis
         </div>
       </div>
     ))}
-    <a href="/kitchen" class="btn mt-10 md:mt-14">Tap what you have</a>
+    <a href="/kitchen" class="btn mt-10 md:mt-14">Find a dinner</a>
   </section>
 
   <!-- Recipes and cooking -->
   <section class="wrap grid gap-5 pb-20 md:grid-cols-2 md:pb-36">
     <article class="tile rise bg-sand">
-      <div class="copy"><h3>Every recipe, in one place.</h3><p>Paste a link, share a video, take a photo of grandma's card, or type it in. You get a clean recipe, without the life story.</p>
+      <div class="copy"><h3>Keep all your recipes in one place</h3><p>Paste a link, share a YouTube video, photograph a cookbook page or type it in. You get a clear recipe with amounts and steps.</p>
         <ul class="mt-6 flex flex-wrap gap-2 text-sm font-bold">{([['link', 'Website'], ['video', 'YouTube'], ['camera', 'Cookbook'], ['chat', 'ChatGPT or Claude']] as const).map(([icon, name]) => <li class="flex items-center gap-2 rounded-full bg-white px-4 py-2.5"><Icon name={icon} class="size-4 text-green" />{name}</li>)}</ul>
       </div>
       <div class="stage"><Phone screen="recipes" clip alt="A recipe collection with large food photos" class="mx-auto w-[15rem] md:w-[17rem]" /></div>
     </article>
     <article class="tile rise bg-[#fbf0d9]">
-      <div class="copy"><h3>Cook without scrolling back.</h3><p>One step at a time, with exactly what that step needs. Timers keep running while you move on.</p>
+      <div class="copy"><h3>Cook one step at a time</h3><p>Every step shows the amounts you need for it. Timers keep running while you go on to the next one.</p>
         <div class="mt-6 flex gap-2">{['red-cabbage', 'lime', 'avocado', 'cilantro'].map((name) => <Image src={food(name)} alt="" width={56} class="size-14 rounded-2xl bg-white object-contain p-1" />)}</div>
       </div>
       <div class="stage"><Phone screen="cook" clip alt="Cooking mode, showing one step with its ingredients" class="mx-auto w-[15rem] md:w-[17rem]" /></div>
@@ -163,15 +163,15 @@ const description = 'Keep your recipes, plan the week and share one shopping lis
 
   <!-- For whom -->
   <section class="wrap pb-20 md:pb-36">
-    <h2 class="title rise max-w-[15ch]">Made for how you really eat.</h2>
+    <h2 class="title rise max-w-[15ch]">For family dinners and for meal prep.</h2>
     <div class="mt-12 grid gap-5 md:mt-16 md:grid-cols-2">
       <a href="/families" class="who rise">
         <Photo name="lasagne" alt="A slice of lasagne" sizes="(min-width: 48rem) 38rem, 95vw" class="zoom" />
-        <div><h3>For families</h3><p>Add the children, with their own portions. Say once who can't have nuts, and see which recipes suit everyone.</p></div>
+        <div><h3>For families</h3><p>Add your children, with smaller portions. Fill in allergies once, and see which recipes suit everyone.</p></div>
       </a>
       <a href="/meal-prep" class="who rise">
         <Photo name="teriyaki-chicken-bowl" alt="A teriyaki chicken bowl with rice, carrot and cucumber" sizes="(min-width: 48rem) 38rem, 95vw" class="zoom" />
-        <div><h3>For meal prep</h3><p>See calories and protein for every portion. Cook on Sunday, and give the leftovers a day.</p></div>
+        <div><h3>For meal prep</h3><p>See calories and protein for every portion. Cook once, and plan the leftovers as lunches.</p></div>
       </a>
     </div>
   </section>
@@ -181,7 +181,7 @@ const description = 'Keep your recipes, plan the week and share one shopping lis
     <div class="rise grid gap-10 rounded-[2.5rem] bg-white p-7 shadow-card md:grid-cols-2 md:gap-16 md:p-16">
       <div>
         <h2 class="title">Free for the whole household.</h2>
-        <p class="lead mt-5">What you save stays yours, and stays free. A Plus plan for more smart planning and cooking is coming later.</p>
+        <p class="lead mt-5">Your recipes, meal plan and shopping list stay free. Later there will also be a paid plan, with more automatic planning and cooking help.</p>
       </div>
       <ul class="grid content-center gap-4 text-lg font-bold">
         {free.map((item) => <li class="flex items-center gap-3.5"><span class="grid size-8 shrink-0 place-items-center rounded-full bg-mint text-green"><Icon name="check" class="size-4.5" /></span>{item}</li>)}
@@ -190,7 +190,7 @@ const description = 'Keep your recipes, plan the week and share one shopping lis
     <p class="mx-auto mt-8 max-w-xl text-center text-soft">No ads, and we never sell your data. Food &amp; Family is made by a small Dutch company. <a href="/privacy" class="font-bold text-green underline underline-offset-4">How we handle your data</a></p>
   </section>
 
-  <Join photo="chicken-tacos" from="home-end" title="So, what's for dinner?" text="Pick a week or bring your own recipes. In a few minutes everyone at home knows the answer." />
+  <Join photo="chicken-tacos" from="home-end" title="Plan your first week of dinners." text="Start with a ready-made week or your own recipes, and invite everyone at home." />
 </Page>
 
 <style>
