@@ -25,7 +25,7 @@ export const PRIVACY: TextPageCopy = {
       title: '1. What we collect',
       body: [
         [
-          'Your account: your name, email address and profile photo from Google when you sign in, and your language and settings.',
+          'Your account: your email address, your name and profile photo if you sign in with Google or add them yourself, and your language and settings.',
           'What you add: recipes, photos, notes, ratings, meal plans, templates, cooking days, what you cooked and shopping lists.',
           'What you eat, if you fill it in: allergies, diets and goals. This can say something about your health, so it is always optional.',
           'Your household: who is in it, and the people you add who do not use the app, with a name, an age, their portion and what they do not eat.',
@@ -76,8 +76,8 @@ export const PRIVACY: TextPageCopy = {
         [
           'Your household sees the recipes you share with it, the shared meal plan and shopping list, your name and photo, and your allergies and diet. Private recipes stay private.',
           'Anyone with a link you share can see that one recipe or template, until you stop sharing it.',
-          'Companies that work for us handle data only to provide their service: Supabase (database, sign-in and photo storage), Vercel (hosting and visitor statistics), OpenAI and Google (AI features), and Stripe (payments).',
-          'Google also handles your sign-in, and the maker of your browser delivers timer alerts.',
+          'Companies that work for us handle data only to provide their service: Supabase (database, sign-in and photo storage), Vercel (hosting and visitor statistics), OpenAI and Google (AI features), Resend (the email with your sign-in code) and Stripe (payments).',
+          'Resend receives your email address only to send you that code. Google handles your sign-in if you choose Google, and the maker of your browser delivers timer alerts.',
           'Stripe may sell Plus to you in its own name. In that case, the checkout says so and Stripe is responsible for the payment data it collects.',
           'We share data with authorities only when the law requires it.',
         ],
@@ -143,7 +143,7 @@ export const TERMS: TextPageCopy = {
     {
       title: '1. Your account',
       body: [
-        'You need to be 18 or older and sign in with your own Google account. You are responsible for what happens in your account, so keep it safe and tell us if you think someone else is using it.',
+        'You need to be 18 or older and sign in with your own Google account or email address. You are responsible for what happens in your account, so keep it safe and tell us if you think someone else is using it.',
       ],
     },
     {
@@ -254,7 +254,7 @@ export const SUPPORT: TextPageCopy = {
     },
     {
       title: 'I cannot sign in',
-      body: ['You sign in with Google. Use the same Google account as the first time, because another account starts empty. If it still fails, close the page, open the app again and try once more, or email us.'],
+      body: ['You sign in with Google or with a code that we email you. Use the same email address as the first time, because another address starts an empty account. No code? Check your spam folder, or ask for a new one. If it still fails, close the page, open the app again and try once more, or email us.'],
     },
     {
       title: 'Invite someone to my household',
