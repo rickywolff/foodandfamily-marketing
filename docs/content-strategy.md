@@ -27,6 +27,7 @@ There are many recipe apps and they all say the same. We don't win on claims. We
 |---|---|---|
 | `/kitchen` | One page per food: dinners that use it up, how long it keeps, what to use instead | Someone with half a cabbage |
 | `/meal-plans` | Collections (family, high protein, vegetarian, healthy, budget, and a season such as winter) with weeks | Someone who doesn't want to think |
+| `/weekly-meal-planner` | One page: a week that fits your household, with groceries, to share or print | Someone who wants to choose |
 | `/recipes` | One page per recipe | Someone who searches a dish |
 | `/chatgpt-and-claude` | ChatGPT, Claude, one page per skill, MCP | People who already ask an assistant |
 | `/families`, `/meal-prep` | Audience pages, also for ads | Households, fit people |

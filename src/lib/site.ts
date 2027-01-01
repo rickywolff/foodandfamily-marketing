@@ -1,5 +1,6 @@
 import type { ImageMetadata } from 'astro'
 import recipesJson from '../content/recipes.json'
+import { weekPath } from './week'
 
 export const APP = 'https://app.foodandfamily.app'
 export const SITE = 'https://www.foodandfamily.app'
@@ -17,6 +18,8 @@ export const recipe = (key: string): Recipe => {
 }
 /** Where people add a recipe to their own app. The app reads it from our /recipes/<key>.json. */
 export const addRecipe = (item: Recipe) => `${APP}/shared/recipe/${item.key}?from=${item.key}`
+/** Where people add a week from the planner to their own plan. */
+export const addWeek = (week: string[], people: number) => APP + weekPath(week, people)
 export const minutes = (item: Recipe) => item.prep + item.cook
 
 const photos = import.meta.glob<{ default: ImageMetadata }>('../assets/food/*.webp', { eager: true })
