@@ -29,7 +29,7 @@ const more = articles.filter((other) => other.id !== article.id).slice(0, 2)
       <p class="enter mt-5 text-soft" style="--i:2"><time datetime={date.toISOString().slice(0, 10)}>{day(date)}</time>{updated && <> · Updated <time datetime={updated.toISOString().slice(0, 10)}>{day(updated)}</time></>} · {readingTime(article)} min read</p>
     </header>
     <div class="wrap"><div class="aspect-[4/3] overflow-hidden rounded-[2.25rem] bg-sand md:aspect-[21/9] md:rounded-[3rem]"><Photo name={cover} alt={recipe(cover).title} sizes="(min-width: 76rem) 71rem, 95vw" eager class="size-full object-cover" /></div></div>
-    <div class="prose mx-auto max-w-2xl px-5 py-12 md:py-16"><div class="not-prose mb-10 rounded-[1.75rem] bg-mint p-6 text-ink md:p-8"><h2 class="text-xl">The short answer</h2><p class="mt-2 text-lg leading-relaxed">{answer}</p></div><Content /><h2>Common questions</h2>{questions.map(({ q, a }) => <><h3>{q}</h3><p>{a}</p></>)}<p class="!mt-12 !text-sm">By Food &amp; Family. We make the app we mention here, and we made this article, the recipes and the photos with the help of AI. Calories and protein are estimates.</p></div>
+    <div class="prose mx-auto max-w-2xl px-5 py-12 md:py-16"><div class="not-prose mb-10 rounded-[1.75rem] bg-mint p-6 text-ink md:p-8"><h2 class="text-xl">The short answer</h2><p class="mt-2 text-lg leading-relaxed">{answer}</p></div><Content /><h2>Common questions</h2>{questions.map(({ q, a }) => <><h3>{q}</h3><p>{a}</p></>)}<p class="!mt-12 !text-sm">By Food &amp; Family. We make the app we mention here. Calories and protein are estimates.</p></div>
   </article>
   <section class="wrap pb-20 md:pb-28">
     <h2 class="text-3xl md:text-4xl">A meal plan and more to read</h2>

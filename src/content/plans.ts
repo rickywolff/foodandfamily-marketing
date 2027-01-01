@@ -6,6 +6,7 @@ export interface Collection { slug: string; name: string; title: string; adjecti
 export interface Plan { link?: string; slug: string; collection: string; title: string; line: string; why: string[]; days: string[] }
 
 export const collections: Collection[] = [
+  { slug: 'winter', name: 'Winter', title: 'Winter meal plans', adjective: 'winter', intro: 'Five warm dinners a week with leeks, squash, kale, cauliflower and Brussels sprouts. Pick soups, family dinners or a week without meat.' },
   { slug: 'family', name: 'Family dinners', title: 'Family meal plans', adjective: 'family', intro: 'Five dinners a week for adults and children, with recipes and one grocery list. Everyone eats the same meal.' },
   { slug: 'high-protein', name: 'High protein', title: 'High-protein meal plans', adjective: 'high-protein', intro: 'Five dinners a week with at least 35 grams of protein a portion. You see the calories and protein for every dinner.' },
   { slug: 'vegetarian', name: 'Vegetarian', title: 'Vegetarian meal plans', adjective: 'vegetarian', intro: 'Five filling dinners a week without meat or fish, with beans, eggs, cheese and tofu.' },
@@ -14,6 +15,24 @@ export const collections: Collection[] = [
 ]
 
 export const plans: Plan[] = [
+  {
+    slug: 'winter-family-week', collection: 'winter', title: 'Winter dinners for the family',
+    line: 'Creamy leek pasta, mac and cheese, and a beef stew for the end of the week.',
+    why: ['All five suit children, and each portion has at least 25 grams of protein.', 'Chicken and fresh sausages come first. Split peas and smoked sausage can wait until Thursday.', 'The beef stew simmers for almost two hours without much help from you. Buy the beef on Thursday, or freeze it.'],
+    days: ['creamy-chicken-leek-pasta', 'sausage-sprouts-traybake', 'cauliflower-mac-cheese', 'split-pea-soup', 'beef-stew'],
+  },
+  {
+    slug: 'winter-soup-week', collection: 'winter', title: 'Winter soups for a week',
+    line: 'Chicken noodle, potato and leek, squash, minestrone and Dutch pea soup.',
+    why: ['Each soup is a whole dinner, with noodles, bread, beans or potatoes in it or next to it.', 'One bag of carrots goes into four soups, and one bunch of celery into three.', 'Three of the five have no meat.'],
+    days: ['chicken-noodle-soup', 'potato-leek-soup', 'minestrone', 'butternut-squash-soup', 'split-pea-soup'],
+  },
+  {
+    slug: 'vegetarian-winter-week', collection: 'winter', title: 'Vegetarian winter dinners',
+    line: 'Roasted squash pasta, bean stew with kale, and a golden lentil pie.',
+    why: ['Five dinners without meat or fish, built on winter vegetables, beans and lentils.', 'Kale goes into the first two dinners, so a big bag gets finished while it is fresh.', 'The two oven dishes come last, once the kale, spinach and mushrooms are used up.'],
+    days: ['butternut-squash-kale-pasta', 'white-bean-kale-stew', 'polenta-mushrooms', 'cauliflower-mac-cheese', 'lentil-shepherds-pie'],
+  },
   {
     slug: 'quick-family-week', link: 'd8516a8bd9a4900ed57b7fec659f8e0f', collection: 'family', title: 'Family dinners in 30 minutes',
     line: 'Tacos, pasta and burgers, all on the table within half an hour.',

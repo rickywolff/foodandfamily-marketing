@@ -6,7 +6,7 @@ import Join from '../../components/Join.astro'
 import { collections, planPath, plans } from '../../content/plans'
 import { SITE } from '../../lib/site'
 ---
-<Page title="Free meal plans for a week of dinners | Food & Family" description="Ready-made weeks: family, high-protein, vegetarian, healthy and budget. Every plan has photos, recipes and one grocery list, free and without an account." from="meal-plans" crumbs={[{ name: 'Meal plans', path: '/meal-plans' }]}
+<Page title="Free meal plans for a week of dinners | Food & Family" description="Ready-made weeks: winter, family, high-protein, vegetarian, healthy and budget. Every plan has photos, recipes and one grocery list, free and without an account." from="meal-plans" crumbs={[{ name: 'Meal plans', path: '/meal-plans' }]}
   data={[{ '@type': 'ItemList', name: 'Meal plans', itemListElement: plans.map((plan, index) => ({ '@type': 'ListItem', position: index + 1, name: plan.title, url: SITE + planPath(plan) })) }]}>
   <section class="wrap pb-14 pt-16 md:pb-20 md:pt-24">
     <h1 class="display enter max-w-[12ch]">Free meal plans for a week of dinners.</h1>
