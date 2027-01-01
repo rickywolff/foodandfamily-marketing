@@ -55,7 +55,7 @@ New websites usually need months before Google sends many visitors. Ads and dire
 
 ## Words
 
-Plain and short. Say what someone gets, then stop. **Every headline makes sense by itself to someone who has never heard of the app.** No riddles, no "the others", no wordplay that needs the text below it. Prefer a verb and the thing: "Share one shopping list". Households first; meal prep and protein have their own pages. AI is a way to get dinner planned, never the headline. Don't put labels about how pages, recipes or photos were made.
+Plain and short. Say what someone gets, then stop. **Every headline makes sense by itself to someone who has never heard of the app.** No riddles, no "the others", no wordplay that needs the text below it. Prefer a verb and the thing: "Share one shopping list". Households first; meal prep and protein have their own pages. AI is a way to get dinner planned, never the headline. Pages don't say how they were made.
 
 ## Not now
 

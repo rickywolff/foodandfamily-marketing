@@ -18,14 +18,14 @@ export interface TextPageCopy {
 
 export const PRIVACY: TextPageCopy = {
   title: 'Privacy Policy',
-  updated: UPDATED,
-  intro: `Food & Family is made by ${COMPANY} ("we"). We decide how your data is used and are responsible for it. This page says what we keep, why, who else handles it and what you can do about it. It covers the app at ${APP}, this website, and the connection with Claude and ChatGPT.`,
+  updated: 'January 1, 2027',
+  intro: `Food & Family is made by ${COMPANY} ("we"). We decide how your data is used and are responsible for it. This page says what we keep, why, who else handles it and what you can do about it. It covers the app at ${APP}, the same app from the App Store and Google Play, this website, and the connection with Claude and ChatGPT.`,
   sections: [
     {
       title: '1. What we collect',
       body: [
         [
-          'Your account: your email address, your name and profile photo if you sign in with Google or add them yourself, and your language and settings.',
+          'Your account: your email address, your name and profile photo if you sign in with Google or Apple or add them yourself, and your language and settings.',
           'What you add: recipes, photos, notes, ratings, meal plans, templates, cooking days, what you cooked and shopping lists.',
           'What you eat, if you fill it in: allergies, diets and goals. This can say something about your health, so it is always optional.',
           'Your household: who is in it, and the people you add who do not use the app, with a name, an age, their portion and what they do not eat.',
@@ -83,7 +83,7 @@ export const PRIVACY: TextPageCopy = {
           'Companies that work for us handle data only to provide their service: Supabase (database, sign-in and photo storage), Vercel (hosting and visitor statistics), OpenAI and Google (AI features), Resend (the email with your sign-in code) and Stripe (payments).',
           'Google also counts visits to this website with Google Analytics, but only if you accept cookies or choose only statistics. If you accept, Google can also use those visits for its advertising features.',
           'For ads, Google also decides for itself how it uses this data, under [its own privacy policy](https://policies.google.com/privacy).',
-          'Resend receives your email address only to send you that code. Google handles your sign-in if you choose Google, and the maker of your browser delivers timer alerts.',
+          'Resend receives your email address only to send you that code. Google handles your sign-in if you choose Google, and Apple if you choose Apple. If you get the app from the App Store or Google Play, Apple or Google handles that download under its own privacy policy. The maker of your browser delivers timer alerts.',
           'Stripe may sell Plus to you in its own name. In that case, the checkout says so and Stripe is responsible for the payment data it collects.',
           'We share data with authorities only when the law requires it.',
         ],
