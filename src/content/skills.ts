@@ -67,3 +67,5 @@ export const skills: Skill[] = [
 ]
 export const skillPath = (skill: Skill) => `/chatgpt-and-claude/${skill.slug}`
 export const MCP = 'https://app.foodandfamily.app/api/mcp'
+/** Our page in Claude's directory, where people add Food & Family to Claude. */
+export const CLAUDE = 'https://claude.ai/directory/food-and-family'

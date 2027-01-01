@@ -110,12 +110,12 @@ import { ANALYTICS } from '../lib/site'
   document.addEventListener('click', (event) => {
     if (!counting) return
     const link = (event.target as Element).closest?.<HTMLAnchorElement>('a[href^="https://app.foodandfamily.app/"]')
-    const copy = (event.target as Element).closest?.('[data-copy], [data-prompt]')
+    const copy = (event.target as Element).closest?.('[data-claude], [data-prompt]')
     if (link) {
       const url = new URL(link.href)
       const place = link.closest('header') ? 'top bar' : link.closest('main > :last-child') ? 'closing section' : 'page'
       gtag('event', url.pathname.startsWith('/shared/recipe/') ? 'add_recipe' : url.pathname.startsWith('/shared/') ? 'add_week' : 'start_signup', { button_page: url.searchParams.get('from') ?? location.pathname, button_place: place, transport_type: 'beacon' })
-    } else if (copy) gtag('event', copy.matches('[data-copy]') ? 'copy_server_address' : 'copy_prompt')
+    } else if (copy) gtag('event', copy.matches('[data-claude]') ? 'add_to_claude' : 'copy_prompt')
   })
 
   const now = choice()

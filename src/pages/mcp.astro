@@ -1,16 +1,16 @@
 ---
 import Page from '../layouts/Page.astro'
 import tools from '../content/tools.json'
-import { MCP, skillPath, skills } from '../content/skills'
+import { CLAUDE, MCP, skillPath, skills } from '../content/skills'
 const groups = [...new Set(tools.map((tool) => tool.group))]
-const facts = [['Address', MCP], ['Transport', 'Streamable HTTP, only POST, no session'], ['Sign-in', 'OAuth 2.1 with PKCE. Clients register themselves'], ['Price', 'Free with a Food & Family account'], ['Tools', `${tools.length}, of which ${tools.filter((tool) => tool.reads).length} only read`]]
+const facts = [['Address', MCP], ['In Claude’s directory', CLAUDE], ['Transport', 'Streamable HTTP, only POST, no session'], ['Sign-in', 'OAuth 2.1 with PKCE. Clients register themselves'], ['Price', 'Free with a Food & Family account'], ['Tools', `${tools.length}, of which ${tools.filter((tool) => tool.reads).length} only read`]]
 const hidden = [['Allergies and diets', 'The app applies them when it suggests a week, and tells the assistant only which dishes fit.'], ['Members and invites', 'The assistant sees the names of who can cook. It can’t add or remove people.'], ['Account and payment', 'People manage these in the app.']]
 ---
 <Page title="MCP server for recipes, meal plans and shopping lists | Food & Family" description={`Connect an assistant to a household's recipes, meal plan and shopping list. ${tools.length} tools, OAuth sign-in, Streamable HTTP.`} from="mcp" crumbs={[{ name: 'ChatGPT & Claude', path: '/chatgpt-and-claude' }, { name: 'MCP server', path: '/mcp' }]}>
   <section class="wrap pb-14 pt-16 md:pt-24">
     <h1 class="display enter max-w-[12ch] !text-[clamp(2.7rem,7vw,6rem)]">Connect your assistant to Food &amp; Family.</h1>
     <p class="lead enter mt-6 max-w-2xl" style="--i:1">The Food &amp; Family MCP server gives an assistant the recipes, meal plan and shopping list of one household. It asks the person before it changes anything.</p>
-    <dl class="mt-10 rounded-[2.25rem] bg-white p-6 shadow-card md:p-10">{facts.map(([name, value]) => <div class="grid gap-1 border-b border-line py-4 last:border-0 md:grid-cols-[12rem_1fr]"><dt class="text-soft">{name}</dt><dd class="break-words font-bold">{value}</dd></div>)}</dl>
+    <dl class="mt-10 rounded-[2.25rem] bg-white p-6 shadow-card md:p-10">{facts.map(([name, value]) => <div class="grid gap-1 border-b border-line py-4 last:border-0 md:grid-cols-[12rem_1fr]"><dt class="text-soft">{name}</dt><dd class="min-w-0 font-bold wrap-anywhere">{value === CLAUDE ? <a href={CLAUDE} class="text-green underline underline-offset-4" rel="noopener">{value}</a> : value}</dd></div>)}</dl>
   </section>
   <section class="wrap pb-16 md:pb-24">
     <h2 class="title">The tools</h2>
