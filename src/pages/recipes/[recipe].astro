@@ -18,6 +18,12 @@ const more = recipes.filter((other) => other.key !== dish.key && other.cuisine =
 const src = photo(dish.key)
 const pictures = await Promise.all([[1, 1], [4, 3], [16, 9]].map(async ([w, h]) => { const width = Math.min(1200, src.width, Math.floor(src.height * (w! / h!))); return SITE + (await getImage({ src, width, height: Math.round((width * h!) / w!), fit: 'cover', format: 'jpeg' })).src }))
 const time = (value: number) => `PT${value}M`
+// What else people call this dish, from its own facts.
+const keywords = [...new Set([
+  ...(inPlans.some((plan) => plan.collection === 'winter') ? ['winter'] : []), ...(minutes(dish) <= 30 ? ['quick'] : []), ...(dish.meatless ? ['vegetarian'] : []),
+  ...(dish.nutrition.protein >= 35 ? ['high protein'] : []), ...(dish.nutrition.fiber >= 13 ? ['high fiber'] : []), ...(dish.kids ? ['family dinner'] : []),
+  ...dish.ingredients.flatMap((line) => foodIn(line)?.name ?? []).slice(0, 4),
+])]
 const { calories, protein, carbs, fat, fiber, sugar } = dish.nutrition
 const facts = [[`${minutes(dish)} min`, 'total'], [`${calories}`, 'kcal'], [`${protein} g`, 'protein'], [`${dish.servings}`, 'portions']]
 ---
@@ -25,8 +31,8 @@ const facts = [[`${minutes(dish)} min`, 'total'], [`${calories}`, 'kcal'], [`${p
   crumbs={[{ name: 'Recipes', path: '/recipes' }, { name: dish.title, path }]}
   data={[{
     '@type': 'Recipe', name: dish.title, description: dish.description, image: pictures, author: { '@type': 'Organization', name: 'Food & Family', url: `${SITE}/` }, datePublished: '2026-12-31', url: SITE + path, inLanguage: 'en',
-    prepTime: time(dish.prep), cookTime: time(dish.cook), totalTime: time(minutes(dish)), recipeYield: `${dish.servings} servings`, recipeCategory: dish.meal, ...(['american', 'brazilian', 'dutch', 'indian', 'italian', 'mediterranean', 'mexican', 'asian'].includes(dish.cuisine) && { recipeCuisine: dish.cuisine }),
-    recipeIngredient: dish.ingredients, recipeInstructions: dish.steps.map((text, index) => ({ '@type': 'HowToStep', position: index + 1, text })),
+    prepTime: time(dish.prep), cookTime: time(dish.cook), totalTime: time(minutes(dish)), recipeYield: `${dish.servings} servings`, recipeCategory: dish.meal, recipeCuisine: dish.cuisine, keywords: keywords.join(', '),
+    recipeIngredient: dish.ingredients, recipeInstructions: dish.steps.map((text, index) => ({ '@type': 'HowToStep', position: index + 1, text, url: `${SITE + path}#step-${index + 1}` })),
     nutrition: { '@type': 'NutritionInformation', calories: `${calories} calories`, proteinContent: `${protein} g`, carbohydrateContent: `${carbs} g`, fatContent: `${fat} g`, fiberContent: `${fiber} g`, sugarContent: `${sugar} g` },
   }]}>
   <article>
@@ -46,7 +52,7 @@ const facts = [[`${minutes(dish)} min`, 'total'], [`${calories}`, 'kcal'], [`${p
       </section>
       <section class="px-1 md:px-10 md:pt-8">
         <h2 class="text-3xl">Method</h2>
-        <ol class="mt-6 grid gap-8">{dish.steps.map((step, index) => <li class="flex gap-5"><span class="grid size-10 shrink-0 place-items-center rounded-full bg-mint font-extrabold text-green">{index + 1}</span><p class="pt-1 text-xl leading-relaxed">{step}</p></li>)}</ol>
+        <ol class="mt-6 grid gap-8">{dish.steps.map((step, index) => <li id={`step-${index + 1}`} class="flex gap-5"><span class="grid size-10 shrink-0 place-items-center rounded-full bg-mint font-extrabold text-green">{index + 1}</span><p class="pt-1 text-xl leading-relaxed">{step}</p></li>)}</ol>
         <p class="mt-10 text-sm text-soft">Calories and protein are estimates per portion.</p>
       </section>
     </div>
