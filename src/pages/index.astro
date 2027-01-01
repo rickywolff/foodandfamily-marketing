@@ -123,7 +123,7 @@ const description = 'Keep your recipes, plan the week and share one shopping lis
   <section id="weeks" class="wrap py-20 md:py-36">
     <div class="rise flex flex-wrap items-end justify-between gap-6">
       <h2 class="title max-w-[14ch]">Pick a ready-made week of dinners.</h2>
-      <a href="/meal-plans" class="btn quiet">All meal plans</a>
+      <div class="flex flex-wrap gap-2.5"><a href="/meal-plans" class="btn quiet">All meal plans</a><a href="/weekly-meal-planner" class="btn quiet">Make your own week</a></div>
     </div>
     <div class="mt-12 grid gap-12 md:grid-cols-3 md:gap-6">
       {collections.map(({ slug }) => plans.find((plan) => plan.collection === slug)!).map((plan) => <div class="rise"><PlanCard plan={plan} /></div>)}

@@ -27,6 +27,7 @@ const rows = [['Recipes and meal planning', 'Yes', 'Yes'], ["Mealime's own recip
   <section id="weeks" class="wrap pb-20 md:pb-28">
     <h2 class="title">Ready-made weeks to start with</h2>
     <div class="mt-9 grid gap-12 md:grid-cols-3 md:gap-6">{['quick-family-week', 'quick-high-protein-week', 'quick-vegetarian-week'].map((slug) => <PlanCard plan={plans.find((plan) => plan.slug === slug)!} />)}</div>
+    <a href="/weekly-meal-planner" class="btn quiet mt-10">Make your own week</a>
   </section>
   <section class="wrap pb-20 md:pb-28">
     <h2 class="title max-w-[16ch]">Food &amp; Family or Meals Hub?</h2>
