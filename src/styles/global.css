@@ -72,12 +72,12 @@
 
 .phone {
   position: relative;
-  aspect-ratio: 393 / 790;
+  display: flow-root;
   border-radius: 13.5% / 6.7%;
   background: #14110f;
-  padding: 2.6%;
   box-shadow: var(--shadow-phone), inset 0 0 0 1.5px rgb(255 255 255 / 14%);
-  & > div { position: relative; height: 100%; overflow: hidden; border-radius: 11.5% / 5.6%; background: var(--color-cream); }
+  /* The screen sets the height: Safari gets a percentage height wrong inside an aspect ratio with padding. */
+  & > div { position: relative; margin: 2.6%; aspect-ratio: 474 / 979; overflow: hidden; border-radius: 11.5% / 5.6%; background: var(--color-cream); }
   & :is(img, video) { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; object-position: top; }
 }
 

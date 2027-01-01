@@ -10,5 +10,5 @@ const { dish, label, sizes = '(min-width: 64rem) 18rem, (min-width: 40rem) 45vw,
   </div>
   {label && <p class="mt-3 text-sm font-bold text-green">{label}</p>}
   <h3 class:list={['text-[1.08rem] !font-bold leading-snug !tracking-tight', label ? 'mt-0.5' : 'mt-3']}>{dish.title}</h3>
-  <p class="mt-1 text-[0.95rem] text-soft">{minutes(dish)}&nbsp;min · {dish.nutrition.calories}&nbsp;kcal · {dish.nutrition.protein}&nbsp;g&nbsp;protein</p>
+  <p class="mt-1 text-[0.95rem] text-soft">{minutes(dish)}&nbsp;min · {dish.nutrition.calories}&nbsp;kcal&nbsp;· {dish.nutrition.protein}&nbsp;g&nbsp;protein</p>
 </a>

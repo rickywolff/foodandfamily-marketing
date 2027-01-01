@@ -108,6 +108,6 @@ export const plans: Plan[] = [
 export const DAYS = ['Monday', 'Tuesday', 'Wednesday', 'Thursday', 'Friday', 'Saturday', 'Sunday']
 /** Shows the week in the app, with a button to add it. The link stays through sign-in. */
 export const add = (plan: Plan) => plan.link
-  ? { href: `${APP}/shared/${plan.link}`, button: 'Add this week to my plan' }
+  ? { href: `${APP}/shared/${plan.link}?from=${plan.slug}`, button: 'Add this week to my plan' }
   : { href: start(plan.slug), button: 'Plan your week for free' }
 export const planPath = (plan: Plan) => `/meal-plans/${plan.collection}/${plan.slug}`
