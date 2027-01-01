@@ -1,0 +1,221 @@
+---
+import Page from '../layouts/Page.astro'
+import RecipeCard from '../components/RecipeCard.astro'
+import PlanCard from '../components/PlanCard.astro'
+import Icon from '../components/Icon.astro'
+import Join from '../components/Join.astro'
+import { DAYS, plans } from '../content/plans'
+import { groceries } from '../lib/groceries'
+import { minutes, recipe, recipes, SITE, start } from '../lib/site'
+
+const path = '/weekly-meal-planner'
+const description = `Get a week of dinners that suits everyone at home. Swap what you don't like, and take the grocery list with you. Free, without an account.`
+const dishes = recipes.filter((dish) => dish.meal !== 'breakfast')
+// Shown before anyone taps. Two evenings stay free, so people see that they can.
+const first = ['chicken-tacos', 'red-lentil-dal', 'lemon-salmon-traybake', 'spaghetti-pomodoro', 'smash-burgers', '', '']
+const wishes = [['kids', 'Children eat along'], ['meatless', 'Vegetarian'], ['protein', 'High protein'], ['quick', '30 minutes or less']]
+const fits = (dish: (typeof dishes)[number]) => [dish.kids && 'kids', dish.meatless && 'meatless', dish.nutrition.protein >= 35 && 'protein', minutes(dish) <= 30 && 'quick'].filter(Boolean)
+const data = Object.fromEntries(dishes.map((dish) => [dish.key, { title: dish.title, cuisine: dish.cuisine, servings: dish.servings, ingredients: dish.ingredients, fits: fits(dish) }]))
+const list = groceries(first.filter(Boolean).map(recipe), 4)
+const round = 'pointer-events-auto m-2.5 grid size-11 cursor-pointer place-items-center rounded-full bg-white/95 text-ink shadow-card transition-transform duration-300 ease-spring active:scale-85'
+---
+<Page title="Free weekly meal planner with grocery list | Food & Family" description={description} from="week-planner" crumbs={[{ name: 'Weekly meal planner', path }]}
+  data={[{ '@type': 'WebApplication', name: 'Weekly meal planner', url: SITE + path, description, applicationCategory: 'LifestyleApplication', operatingSystem: 'Any', offers: { '@type': 'Offer', price: 0, priceCurrency: 'EUR' } }]}>
+  <section class="wrap pb-8 pt-16 md:pb-10 md:pt-24" data-screen>
+    <h1 class="display enter max-w-[12ch]">Plan your week of dinners.</h1>
+    <p class="lead enter mt-6 max-w-xl" style="--i:1">Choose what suits everyone at home, swap what you don't like and take the grocery list with you.</p>
+  </section>
+  <div data-planner>
+    <section class="wrap" data-screen>
+      <div class="enter flex flex-wrap items-center gap-2.5" style="--i:2">
+        {wishes.map(([name, label]) => (
+          <label class="wish cursor-pointer rounded-full bg-white px-5 py-3 font-bold shadow-[inset_0_0_0_1px_var(--color-line)] transition-colors"><input type="checkbox" value={name} class="sr-only" />{label}</label>
+        ))}
+        <div class="flex items-center rounded-full bg-white p-0.5 font-bold shadow-[inset_0_0_0_1px_var(--color-line)]" role="group" aria-label="How many people">
+          <button type="button" data-less aria-label="One person less" class="grid size-11 cursor-pointer place-items-center rounded-full text-green active:bg-mint"><Icon name="minus" /></button>
+          <span data-people aria-live="polite" class="min-w-[5.4rem] text-center">4 people</span>
+          <button type="button" data-more aria-label="One person more" class="grid size-11 cursor-pointer place-items-center rounded-full text-green active:bg-mint"><Icon name="plus" /></button>
+        </div>
+      </div>
+      <p data-note role="status" class="mt-4 font-bold text-green empty:hidden"></p>
+    </section>
+    <section class="wrap grid grid-cols-2 gap-x-4 gap-y-9 pb-16 pt-7 md:grid-cols-4 md:gap-x-6 md:gap-y-12 md:pb-24" aria-label="Your week">
+      {DAYS.map((day, index) => (
+        <div data-day={day} class="relative">
+          <h2 class="mb-2.5 text-lg md:text-xl">{day}</h2>
+          <div data-slot class="relative">
+            {first[index] && <div data-dish={first[index]}><RecipeCard dish={recipe(first[index])} eager={index < 2} /></div>}
+            <div data-tools hidden={!first[index]} class="tools pointer-events-none absolute inset-x-0 top-0 flex aspect-square items-end justify-between">
+              <button type="button" data-remove class={round} aria-label={`No dinner on ${day}`}><Icon name="close" /></button>
+              <button type="button" data-swap class={round} aria-label={`Another dinner on ${day}`}><Icon name="refresh" /></button>
+            </div>
+            <button type="button" data-add hidden={!!first[index]} aria-label={`Add a dinner on ${day}`} class="tools grid aspect-square w-full cursor-pointer place-content-center justify-items-center gap-2 rounded-[1.75rem] border-2 border-dashed border-line text-soft transition-colors hover:border-green hover:text-green"><Icon name="plus" class="size-7" /><span class="font-bold">Add a dinner</span></button>
+          </div>
+        </div>
+      ))}
+      <button type="button" data-new class="tools group mt-[2.4rem] grid aspect-square cursor-pointer place-content-center justify-items-center gap-3 rounded-[1.75rem] bg-green text-white md:mt-[2.55rem]"><Icon name="refresh" class="size-8 transition-transform duration-700 ease-out-soft group-hover:rotate-90 group-active:rotate-180 md:size-10" /><span class="text-lg font-extrabold leading-tight md:text-2xl">Another week</span></button>
+    </section>
+    <section class="wrap grid gap-5 pb-20 md:grid-cols-[1.3fr_1fr] md:pb-28">
+      <div class="rounded-[2.25rem] bg-white p-8 shadow-card md:p-12">
+        <h2 class="text-3xl md:text-4xl">Groceries for your week</h2>
+        <p data-count class="mt-2 text-soft">{list.length} items, for 4 people.</p>
+        <ul data-list class="mt-6 grid gap-x-10 sm:grid-cols-2">{list.map((item) => <li><label class="flex min-h-12 cursor-pointer items-center gap-3 border-b border-line py-2 has-checked:text-soft has-checked:line-through"><input type="checkbox" class="size-5 shrink-0 accent-green" /><span data-name class="flex-1 first-letter:uppercase">{item.name}</span><span data-amount class="text-soft">{item.amount}</span></label></li>)}</ul>
+      </div>
+      <div class="self-start rounded-[2.25rem] bg-deep p-8 text-white md:sticky md:top-28 md:p-12" data-screen>
+        <h2 class="text-3xl md:text-4xl">Take your week with you</h2>
+        <p class="mt-4 text-lg leading-relaxed text-white/85">Send it to everyone at home, or hang it on the fridge.</p>
+        <div class="tools mt-7 grid gap-3">
+          <button type="button" data-share class="btn light cursor-pointer">Share this week</button>
+          <button type="button" data-copy-list class="btn cursor-pointer !bg-white/15">Copy the groceries</button>
+          <button type="button" data-print class="btn cursor-pointer !bg-white/15">Print</button>
+        </div>
+        <p class="mt-8 border-t border-white/15 pt-7 text-white/85">In the Food &amp; Family app, everyone sees the same plan and ticks off the same shopping list. <a href={start('week-planner-list')} class="font-bold text-white underline underline-offset-4">Start free</a></p>
+      </div>
+    </section>
+    <div data-pool hidden>{dishes.filter((dish) => !first.includes(dish.key)).map((dish) => <div data-dish={dish.key}><RecipeCard dish={dish} /></div>)}</div>
+    <script is:inline type="application/json" data-dishes set:html={JSON.stringify(data).replaceAll('<', '\\u003c')} />
+  </div>
+  <section class="wrap pb-20 md:pb-28" data-screen>
+    <h2 class="title max-w-[16ch]">Or pick a ready-made week.</h2>
+    <div class="mt-8 grid gap-12 md:grid-cols-3 md:gap-6">{['quick-family-week', 'quick-high-protein-week', 'quick-vegetarian-week'].map((slug) => <PlanCard plan={plans.find((plan) => plan.slug === slug)!} />)}</div>
+  </section>
+  <Join photo="lemon-salmon-traybake" from="week-planner-end" title="Plan next week together." text="Use your own recipes, agree on who cooks and share one shopping list. It's free." />
+</Page>
+<style>
+  :global(html:not(.js)) .tools { display: none; }
+  .wish:has(:checked) { background: var(--color-green); color: #fff; }
+  .wish:has(:disabled) { opacity: 0.4; cursor: default; }
+  .wish:has(:focus-visible) { outline: 3px solid var(--color-leaf); outline-offset: 3px; }
+  /* On paper: the seven days, then the list. */
+  @media print {
+    :global(body > *:not(main)), :global(main > section:last-child), [data-screen], .tools { display: none !important; }
+    :global(body) { background: #fff; }
+    .wrap { display: block; max-width: none; padding: 0 0 1rem; }
+    [aria-label='Your week'] { display: grid; }
+    [data-day] :global(a > div) { aspect-ratio: 3 / 2; }
+    [aria-label='Your week'] { grid-template-columns: repeat(4, 1fr); gap: 0.8rem; }
+    [data-list] { grid-template-columns: repeat(3, 1fr); }
+    [data-list] label { min-height: 0; padding-block: 0.3rem; font-size: 0.8rem; }
+    [data-list] li { break-inside: avoid; }
+    .shadow-card { box-shadow: none; padding: 0; }
+  }
+</style>
+<script>
+  import { groceries } from '../lib/groceries'
+  interface Dish { title: string; cuisine: string; servings: number; ingredients: string[]; fits: string[] }
+  const planner = document.querySelector<HTMLElement>('[data-planner]')!
+  const get = <T extends HTMLElement>(name: string) => planner.querySelector<T>(`[data-${name}]`)!
+  const dishes: Record<string, Dish> = JSON.parse(get('dishes').textContent!)
+  const keys = Object.keys(dishes)
+  const cards = new Map([...planner.querySelectorAll<HTMLElement>('[data-dish]')].map((card) => [card.dataset.dish!, card]))
+  const days = [...planner.querySelectorAll<HTMLElement>('[data-day]')]
+  const wishes = [...planner.querySelectorAll<HTMLInputElement>('.wish input')]
+  const pool = get('pool'), note = get('note')
+  const calm = matchMedia('(prefers-reduced-motion: reduce)').matches
+
+  let week = days.map((day) => day.querySelector<HTMLElement>('[data-dish]')?.dataset.dish ?? '')
+  let people = 4
+  const ticked = new Set<string>()
+  // What was shown lately, so tapping again brings something new.
+  let seen = new Set(week)
+
+  const wanted = () => wishes.filter((wish) => wish.checked).map((wish) => wish.value)
+  const suits = (key: string, want = wanted()) => want.every((wish) => dishes[key]!.fits.includes(wish))
+
+  /** A dinner that isn't in the week yet, if possible from another kitchen than the days around it. */
+  function pick(day: number, old = '') {
+    const free = keys.filter((key) => suits(key) && key !== old && !week.includes(key))
+    let fresh = free.filter((key) => !seen.has(key))
+    if (!fresh.length) { seen = new Set([...week, old]); fresh = free }
+    const near = [week[day - 1], week[day + 1]].map((key) => key && dishes[key]!.cuisine)
+    const other = fresh.filter((key) => !near.includes(dishes[key]!.cuisine))
+    const from = other.length ? other : fresh
+    const key = from[Math.floor(Math.random() * from.length)] ?? ''
+    if (key) seen.add(key)
+    return key
+  }
+
+  function fill(which: number[]) {
+    const old = which.map((day) => week[day])
+    for (const day of which) week[day] = ''
+    which.forEach((day, index) => (week[day] = pick(day, old[index])))
+    note.textContent = which.some((day) => !week[day]) ? "We don't have more dinners that fit. Turn off a choice to see others." : ''
+    show()
+  }
+
+  function show(save = true) {
+    days.forEach((day, index) => {
+      const key = week[index]!, slot = day.querySelector<HTMLElement>('[data-slot]')!, now = slot.querySelector<HTMLElement>('[data-dish]')
+      day.querySelector<HTMLElement>('[data-tools]')!.hidden = !key
+      day.querySelector<HTMLElement>('[data-add]')!.hidden = !!key
+      if ((now?.dataset.dish ?? '') === key) return
+      if (now) pool.append(now)
+      if (!key) return
+      const card = cards.get(key)!
+      slot.prepend(card)
+      if (!calm) card.animate([{ opacity: 0, transform: 'scale(0.86) rotate(-2deg)' }, { opacity: 1, transform: 'none' }], { duration: 520, delay: index * 35, easing: 'cubic-bezier(0.34, 1.4, 0.64, 1)', fill: 'backwards' })
+    })
+    for (const wish of wishes) wish.disabled = !wish.checked && !keys.some((key) => suits(key, [...wanted(), wish.value]))
+    get('people').textContent = people === 1 ? '1 person' : `${people} people`
+    const list = groceries(week.filter(Boolean).map((key) => dishes[key]!), people)
+    get('count').textContent = list.length ? `${list.length} items, for ${people === 1 ? '1 person' : `${people} people`}.` : 'Add a dinner to see what to buy.'
+    const line = lines[0]!
+    get('list').replaceChildren(...list.map(({ name, amount }) => {
+      const item = line.cloneNode(true) as HTMLElement, box = item.querySelector('input')!
+      item.querySelector('[data-name]')!.textContent = name
+      item.querySelector('[data-amount]')!.textContent = amount
+      box.checked = ticked.has(name)
+      box.addEventListener('change', () => { if (box.checked) ticked.add(name); else ticked.delete(name) })
+      return item
+    }))
+    if (save) history.replaceState(null, '', address())
+  }
+  const lines = [get('list').firstElementChild!.cloneNode(true)]
+  const address = () => `${location.pathname}?week=${week.map((key) => key || '-').join(',')}&people=${people}`
+
+  days.forEach((day, index) => {
+    day.querySelector('[data-swap]')!.addEventListener('click', () => {
+      const old = week[index]!
+      fill([index])
+      if (!week[index]) { week[index] = old; show() } // Nothing else fits, so the dinner stays.
+    })
+    day.querySelector('[data-add]')!.addEventListener('click', () => fill([index]))
+    day.querySelector('[data-remove]')!.addEventListener('click', () => { week[index] = ''; note.textContent = ''; show(); day.querySelector<HTMLElement>('[data-add]')!.focus({ preventScroll: true }) })
+  })
+  // Dinners that still fit stay where they are.
+  for (const wish of wishes) wish.addEventListener('change', () => fill(week.flatMap((key, day) => (key && !suits(key) ? [day] : []))))
+  get('new').addEventListener('click', () => {
+    const planned = week.flatMap((key, day) => (key ? [day] : []))
+    fill(planned.length ? planned : [0, 1, 2, 3, 4])
+  })
+  get('less').addEventListener('click', () => { people = Math.max(1, people - 1); show() })
+  get('more').addEventListener('click', () => { people = Math.min(12, people + 1); show() })
+
+  /** Says on the button itself that it worked. */
+  function done(button: HTMLElement, text: string) {
+    const label = button.dataset.label ??= button.textContent!
+    button.textContent = text
+    setTimeout(() => (button.textContent = label), 2000)
+  }
+  const copy = (button: HTMLElement, text: string, label: string) => navigator.clipboard.writeText(text).then(() => done(button, label), () => done(button, "Couldn't copy"))
+  get('share').addEventListener('click', ({ currentTarget }) => {
+    const url = new URL(address(), location.href).href
+    if (navigator.share) navigator.share({ title: 'Our week of dinners', url }).catch(() => {})
+    else void copy(currentTarget as HTMLElement, url, 'Link copied')
+  })
+  get('copy-list').addEventListener('click', ({ currentTarget }) => {
+    const list = groceries(week.filter(Boolean).map((key) => dishes[key]!), people)
+    void copy(currentTarget as HTMLElement, list.map(({ name, amount }) => `${name[0]!.toUpperCase()}${name.slice(1)}${amount && `, ${amount}`}`).join('\n'), 'Groceries copied')
+  })
+  get('print').addEventListener('click', () => print())
+
+  // Someone opened a shared week.
+  const asked = new URLSearchParams(location.search)
+  const shared = asked.get('week')?.split(',').slice(0, 7).map((key) => (Object.hasOwn(dishes, key) ? key : ''))
+  if (shared?.some(Boolean)) {
+    week = days.map((_, day) => (shared.indexOf(shared[day]!) === day ? shared[day]! : ''))
+    people = Math.min(12, Math.max(1, Math.round(Number(asked.get('people'))) || 4))
+    seen = new Set(week)
+  }
+  show(false)
+</script>
