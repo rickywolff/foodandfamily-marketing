@@ -6,7 +6,7 @@ import Icon from '../components/Icon.astro'
 import Join from '../components/Join.astro'
 import { DAYS, plans } from '../content/plans'
 import { groceries } from '../lib/groceries'
-import { minutes, recipe, recipes, SITE, start } from '../lib/site'
+import { addWeek, minutes, recipe, recipes, SITE } from '../lib/site'
 
 const path = '/weekly-meal-planner'
 const description = `Get a week of dinners that suits everyone at home. Swap what you don't like, and take the grocery list with you. Free, without an account.`
@@ -39,7 +39,7 @@ const round = 'pointer-events-auto m-2.5 grid size-11 cursor-pointer place-items
       </div>
       <p data-note role="status" class="mt-4 font-bold text-green empty:hidden"></p>
     </section>
-    <section class="wrap grid grid-cols-2 gap-x-4 gap-y-9 pb-16 pt-7 md:grid-cols-4 md:gap-x-6 md:gap-y-12 md:pb-24" aria-label="Your week">
+    <section class="wrap grid grid-cols-2 gap-x-4 gap-y-9 pb-9 pt-7 md:grid-cols-4 md:gap-x-6 md:gap-y-12 md:pb-12" aria-label="Your week">
       {DAYS.map((day, index) => (
         <div data-day={day} class="relative">
           <h2 class="mb-2.5 text-lg md:text-xl">{day}</h2>
@@ -55,6 +55,7 @@ const round = 'pointer-events-auto m-2.5 grid size-11 cursor-pointer place-items
       ))}
       <button type="button" data-new class="tools group mt-[2.4rem] grid aspect-square cursor-pointer place-content-center justify-items-center gap-3 rounded-[1.75rem] bg-green text-white md:mt-[2.55rem]"><Icon name="refresh" class="size-8 transition-transform duration-700 ease-out-soft group-hover:rotate-90 group-active:rotate-180 md:size-10" /><span class="text-lg font-extrabold leading-tight md:text-2xl">Another week</span></button>
     </section>
+    <div class="wrap flex flex-wrap items-center gap-x-5 gap-y-3 pb-16 md:pb-24" data-screen><a data-app href={addWeek(first, 4)} class="btn">Add this week to my plan</a><span class="text-soft">Free, with the recipes and the groceries</span></div>
     <section class="wrap grid gap-5 pb-20 md:grid-cols-[1.3fr_1fr] md:pb-28">
       <div class="rounded-[2.25rem] bg-white p-8 shadow-card md:p-12">
         <h2 class="text-3xl md:text-4xl">Groceries for your week</h2>
@@ -69,7 +70,7 @@ const round = 'pointer-events-auto m-2.5 grid size-11 cursor-pointer place-items
           <button type="button" data-copy-list class="btn cursor-pointer !bg-white/15">Copy the groceries</button>
           <button type="button" data-print class="btn cursor-pointer !bg-white/15">Print</button>
         </div>
-        <p class="mt-8 border-t border-white/15 pt-7 text-white/85">In the Food &amp; Family app, everyone sees the same plan and ticks off the same shopping list. <a href={start('week-planner-list')} class="font-bold text-white underline underline-offset-4">Start free</a></p>
+        <p class="mt-8 border-t border-white/15 pt-7 text-white/85">In the Food &amp; Family app, everyone sees the same plan and ticks off the same shopping list. <a data-app href={addWeek(first, 4)} class="font-bold text-white underline underline-offset-4">Add this week</a></p>
       </div>
     </section>
     <div data-pool hidden>{dishes.filter((dish) => !first.includes(dish.key)).map((dish) => <div data-dish={dish.key}><RecipeCard dish={dish} /></div>)}</div>
@@ -102,6 +103,7 @@ const round = 'pointer-events-auto m-2.5 grid size-11 cursor-pointer place-items
 </style>
 <script>
   import { groceries } from '../lib/groceries'
+  import { weekPath } from '../lib/week'
   interface Dish { title: string; cuisine: string; servings: number; ingredients: string[]; fits: string[] }
   const planner = document.querySelector<HTMLElement>('[data-planner]')!
   const get = <T extends HTMLElement>(name: string) => planner.querySelector<T>(`[data-${name}]`)!
@@ -168,6 +170,8 @@ const round = 'pointer-events-auto m-2.5 grid size-11 cursor-pointer place-items
       box.addEventListener('change', () => { if (box.checked) ticked.add(name); else ticked.delete(name) })
       return item
     }))
+    // An empty week goes to sign-up.
+    planner.querySelectorAll<HTMLAnchorElement>('[data-app]').forEach((link) => (link.href = new URL(weekPath(week, people), link.href).href))
     if (save) history.replaceState(null, '', address())
   }
   const lines = [get('list').firstElementChild!.cloneNode(true)]
