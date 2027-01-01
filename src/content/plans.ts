@@ -1,8 +1,8 @@
 // Our public meal plans. Each belongs to one collection and has five dinners.
-import { APP, start } from '../lib/site'
+import { addWeek, APP } from '../lib/site'
 
 export interface Collection { slug: string; name: string; title: string; adjective: string; intro: string }
-/** `link` is the end of the address of the same week in the app, where people add it to their own plan. A new plan gets one once its week is in the app. */
+/** `link` is the end of the address of the same week in the app, where people add it to their own plan. New plans don't need one. */
 export interface Plan { link?: string; slug: string; collection: string; title: string; line: string; why: string[]; days: string[] }
 
 export const collections: Collection[] = [
@@ -125,8 +125,9 @@ export const plans: Plan[] = [
   },
 ]
 export const DAYS = ['Monday', 'Tuesday', 'Wednesday', 'Thursday', 'Friday', 'Saturday', 'Sunday']
-/** Shows the week in the app, with a button to add it. The link stays through sign-in. */
-export const add = (plan: Plan) => plan.link
-  ? { href: `${APP}/shared/${plan.link}?from=${plan.slug}`, button: 'Add this week to my plan' }
-  : { href: start(plan.slug), button: 'Plan your week for free' }
+/** Shows the week in the app, with a button to add it. The link stays through sign-in. Without a `link`, the app reads the five recipes from our pages. */
+export const add = (plan: Plan) => ({
+  href: plan.link ? `${APP}/shared/${plan.link}` : addWeek([...plan.days, '', ''], 4, plan.slug),
+  button: 'Add this week to my plan',
+})
 export const planPath = (plan: Plan) => `/meal-plans/${plan.collection}/${plan.slug}`

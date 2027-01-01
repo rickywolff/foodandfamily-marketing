@@ -1,18 +1,18 @@
 import type { Recipe } from './site'
 
-const LINE = /^([\d.]+)\s+(?:(g|kg|ml|l|tbsp|tsp|cloves?|bunch(?:es)?|stalks?|slices?|cans?|cm)\s+)?(.+)$/
-const plural = (word: string) => word.replace(/^(clove|stalk|slice|can)s?$/, '$1s').replace(/^bunch(es)?$/, 'bunches')
+const LINE = /^([\d.]+)\s+(?:(g|kg|ml|l|tbsp|tsp|cloves?|bunch(?:es)?|stalks?|slices?|sprigs?|cans?|cm)\s+)?(.+)$/
+const plural = (word: string) => word.replace(/^(clove|stalk|slice|sprig|can)s?$/, '$1s').replace(/^bunch(es)?$/, 'bunches')
 
 /** What you can buy or measure: 5 grams, a whole egg or half an onion. */
 function round(amount: number, unit: string, name: string) {
   if (/^(g|ml)$/.test(unit)) return Math.max(5, Math.round(amount / 5) * 5)
-  const step = /^(cloves|stalks|slices|cans)$/.test(unit) || /egg(?!plant)|bun|tortilla|fillet/.test(name) ? 1 : 2
+  const step = /^(cloves|stalks|slices|sprigs|cans)$/.test(unit) || /egg(?!plant)|bun|tortilla|fillet/.test(name) ? 1 : 2
   return Math.ceil(amount * step - 0.01) / step
 }
 /** 1200 g is 1.2 kg, and 1.5 is 1½. */
 function write(amount: number, unit: string) {
   if (/^(g|ml)$/.test(unit) && amount >= 1000) return `${Math.round(amount / 10) / 100} ${unit === 'g' ? 'kg' : 'l'}`
-  const one = amount <= 1 ? unit.replace(/^bunches$/, 'bunch').replace(/^(clove|stalk|slice|can)s$/, '$1') : unit
+  const one = amount <= 1 ? unit.replace(/^bunches$/, 'bunch').replace(/^(clove|stalk|slice|sprig|can)s$/, '$1') : unit
   return `${`${Math.round(amount * 100) / 100}`.replace(/^0\.5$/, '½').replace(/\.5$/, '½')} ${one}`.trim()
 }
 
