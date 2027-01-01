@@ -61,6 +61,8 @@ export const foods: Food[] = [
   { slug: 'peas', name: 'peas', match: /^peas/, state: 'Thawed', fridge: '3 to 4 days', freezer: '8 months', tip: 'Keep a bag in the freezer and pour out what you need. They only take two or three minutes in a hot pan.', swap: 'Green beans cut small, or edamame.', source: 'keeper' },
   { slug: 'lentils', name: 'lentils', match: /lentil/, state: 'Cooked', fridge: '3 to 4 days', freezer: '6 months', tip: 'Cook twice as many as you need and freeze half. Brown lentils hold their shape, red ones melt into a sauce.', swap: 'Canned beans, or ground beef in a pasta sauce.', source: 'unl' },
   { slug: 'white-beans', name: 'white beans', match: /white beans/, state: 'Opened can', fridge: '3 to 4 days', tip: 'Mash what is left with olive oil, lemon and garlic. That is a spread for tomorrow’s bread.', swap: 'Chickpeas or butter beans.', source: 'ndsu' },
+  { slug: 'kale', name: 'kale', match: /kale/, fridge: '1 to 4 days', freezer: '10 to 12 months', tip: 'Pull the leaves off the thick stems before you cook them. Slice the stems thin and give them five minutes longer.', swap: 'Spinach, added at the very end, or green cabbage.', source: 'ndsu' },
+  { slug: 'leek', name: 'leeks', match: /leek/, fridge: '1 to 2 weeks', freezer: '10 to 12 months', tip: 'Cut them open before you wash them, because sand hides between the layers. Most of the green part is good in soup.', swap: 'Onions, or spring onions when it cooks for a short time.', source: 'keeper' },
 ]
 
 const LINE = /^([\d.]+)\s+(?:(kg|g|ml|l|tbsp|tsp|bunch|cloves?|stalks?|slices?|sprigs?)\s+)?(.+)$/
@@ -86,7 +88,7 @@ const more: Record<string, [name: string, match: RegExp]> = {
   garlic: ['garlic', /^garlic/],
   ginger: ['ginger', /ginger/],
   cauliflower: ['cauliflower', /cauliflower/],
-  kale: ['kale', /kale/],
+  'brussels-sprouts': ['Brussels sprouts', /brussels sprouts/],
   'sweet-potato': ['sweet potatoes', /sweet potato/],
   'bok-choy': ['bok choy', /bok choy/],
   arugula: ['arugula', /arugula/],
@@ -109,7 +111,7 @@ const more: Record<string, [name: string, match: RegExp]> = {
   milk: ['milk', /^milk/],
   butter: ['butter', /^butter/],
   tofu: ['tofu', /tofu/],
-  pasta: ['pasta', /spaghetti|penne|lasagne sheets/],
+  pasta: ['pasta', /spaghetti|penne|macaroni|small pasta|lasagne sheets/],
   tortillas: ['tortillas', /tortilla/],
   noodles: ['noodles', /noodles|vermicelli/],
   'kidney-beans': ['kidney beans', /kidney beans/],
@@ -125,7 +127,7 @@ const more: Record<string, [name: string, match: RegExp]> = {
 // Other names people type in the search box.
 const alias: Record<string, string> = { cabbage: 'red cabbage white cabbage green cabbage', 'white-beans': 'cannellini beans', zucchini: 'courgette', cilantro: 'fresh coriander', 'bell-pepper': 'capsicum paprika', 'white-fish': 'cod fish', 'ground-beef': 'minced beef mince', cheddar: 'cheese', 'canned-tomatoes': 'passata tinned', 'green-beans': 'french beans', tomato: 'cherry tomatoes', onion: 'red onion', chickpeas: 'garbanzo beans', 'spring-onion': 'scallions green onions', 'bok-choy': 'pak choi', arugula: 'rocket', salmon: 'fish', shrimp: 'prawns', steak: 'beef', mozzarella: 'cheese', parmesan: 'cheese', feta: 'cheese', cream: 'whipping', pasta: 'macaroni noodles', tortillas: 'wraps', noodles: 'ramen', corn: 'sweetcorn maize', 'canned-tuna': 'fish', polenta: 'cornmeal' }
 const groups = {
-  'Vegetables': 'onion carrot tomato bell-pepper potato spinach mushrooms broccoli zucchini cucumber lettuce green-beans garlic ginger cauliflower kale sweet-potato spring-onion celery peas cabbage bok-choy arugula bean-sprouts',
+  'Vegetables': 'onion carrot tomato bell-pepper potato spinach mushrooms broccoli zucchini cucumber lettuce green-beans garlic ginger cauliflower kale leek brussels-sprouts sweet-potato spring-onion celery peas cabbage bok-choy arugula bean-sprouts',
   'Fruit and herbs': 'avocado lemon lime cilantro basil parsley apple mint rosemary dill pineapple',
   'Meat and fish': 'chicken-breast chicken-thighs ground-beef salmon shrimp white-fish steak smoked-sausage',
   'Eggs, dairy and tofu': 'egg yogurt cheddar mozzarella parmesan cream milk butter feta sour-cream tofu',
