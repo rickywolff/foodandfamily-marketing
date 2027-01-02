@@ -41,7 +41,7 @@ A food gets a page once three of our dinners use it. A plan gets a page when it 
 
 ## The blog
 
-An article is one file in `src/content/blog`, with a hub, recipes, foods, plans and a date. The links back from those pages, the structured data and the feed are made by themselves. Every article starts with a short answer and ends with real questions, both in the front matter. Its title and address use the words people search for. Blocks to use in the text: `Dishes`, `Prompt`, `Keeps` and `Portions`. Start with seasons, moving from another app, and what people search for according to Search Console. Fewer and better: one strong article a week at most, read by a person before it goes live.
+An article is one file in `src/content/blog`, with a hub, recipes, foods, plans and a date. The links back from those pages, the structured data and the feed are made by themselves. Every article starts with a short answer and ends with real questions, both in the front matter. Its title and address use the words people search for. Blocks to use in the text: `Dishes`, `Prompt`, `Keeps`, `Portions`, `Fiber` and `ProteinPrices`. Start with seasons, moving from another app, and what people search for according to Search Console. Fewer and better: one strong article a week at most, read by a person before it goes live.
 
 ## Getting seen
 

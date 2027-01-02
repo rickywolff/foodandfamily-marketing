@@ -1,0 +1,19 @@
+---
+// What 25 grams of protein costs. Prices: US city averages of the Bureau of Labor Statistics. Protein: USDA FoodData Central, grams in the amount the price is for.
+const foods = [
+  { name: 'Dried beans', price: 1.615, unit: 'lb', protein: 97 },
+  { name: 'Spaghetti and macaroni', price: 1.398, unit: 'lb', protein: 59 },
+  { name: 'Eggs', price: 2.301, unit: 'dozen', protein: 76 },
+  { name: 'Chicken legs', price: 1.698, unit: 'lb', protein: 56 },
+  { name: 'Whole milk', price: 4.187, unit: 'gallon', protein: 123 },
+  { name: 'White rice', price: 1.115, unit: 'lb', protein: 32 },
+  { name: 'Chicken breast', price: 4.021, unit: 'lb', protein: 102 },
+  { name: 'Cheddar', price: 5.783, unit: 'lb', protein: 104 },
+  { name: 'Ground beef', price: 6.761, unit: 'lb', protein: 78 },
+].map((food) => ({ ...food, cost: (food.price / food.protein) * 25 })).sort((a, b) => a.cost - b.cost)
+---
+<div class="not-prose my-8 text-ink rounded-[1.75rem] bg-white p-4 shadow-card md:-mx-12 md:p-8">
+  <table class="w-full text-left leading-snug"><thead><tr class="align-bottom text-sm text-soft"><th class="pb-3 pr-3">Food</th><th class="pb-3 pr-3 text-right">Average price</th><th class="pb-3 text-right">25 g of protein</th></tr></thead>
+    <tbody>{foods.map((food) => <tr class="border-t border-line"><th scope="row" class="py-3.5 pr-3 font-bold">{food.name}</th><td class="py-3.5 pr-3 text-right">${(food.price + 1e-6).toFixed(2)} <span class="whitespace-nowrap">a {food.unit}</span></td><td class="whitespace-nowrap py-3.5 text-right font-bold text-green">${food.cost.toFixed(2)}</td></tr>)}</tbody></table>
+  <p class="mt-3 text-sm text-soft">Average prices in US cities, November 2026, from the Bureau of Labor Statistics. Protein from USDA food data. For chicken legs we counted a quarter of the weight as bone.</p>
+</div>
