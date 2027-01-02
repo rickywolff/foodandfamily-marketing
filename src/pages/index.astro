@@ -12,7 +12,7 @@ import FoodPhoto from '../components/FoodPhoto.astro'
 import { foodPath, foods as guide } from '../content/kitchen'
 import { Image } from 'astro:assets'
 import { collections, plans } from '../content/plans'
-import { start, SITE } from '../lib/site'
+import { app, PLUS, start } from '../lib/site'
 
 // The week around the phone in the opening.
 const week = [
@@ -29,9 +29,7 @@ const free = ['All your recipes and photos', 'The meal plan and who cooks', 'The
 const title = 'Food & Family: plan dinners, shop and cook together'
 const description = 'Keep your recipes, plan the week and share one shopping list with your household. Works on its own, or together with your AI assistant. Free to use.'
 ---
-<Page title={title} description={description} from="home" data={[
-  { '@type': 'SoftwareApplication', '@id': `${SITE}/#app`, name: 'Food & Family', applicationCategory: 'LifestyleApplication', operatingSystem: 'Web', url: `${SITE}/`, description, offers: { '@type': 'Offer', price: '0', priceCurrency: 'USD' }, publisher: { '@id': `${SITE}/#maker` } },
-]}>
+<Page title={title} description={description} from="home" data={[app(description)]}>
   <!-- Opening -->
   <section class="relative overflow-clip pb-16 pt-12 text-center md:pb-24 md:pt-16">
     <div class="wrap relative z-10">
@@ -182,7 +180,8 @@ const description = 'Keep your recipes, plan the week and share one shopping lis
     <div class="rise grid gap-10 rounded-[2.5rem] bg-white p-7 shadow-card md:grid-cols-2 md:gap-16 md:p-16">
       <div>
         <h2 class="title">Free for the whole household.</h2>
-        <p class="lead mt-5">Your recipes, meal plan and shopping list stay free. Later there will also be a paid plan, with more automatic planning and cooking help.</p>
+        <p class="lead mt-5">Your recipes, meal plan and shopping list stay free. With Plus, the app plans the week for you: €{PLUS.year} or ${PLUS.year} a year for everyone at home. Your first {PLUS.freeDays} days include Plus, without a card.</p>
+        <a href="/pricing" class="btn quiet mt-7">Compare Free and Plus</a>
       </div>
       <ul class="grid content-center gap-4 text-lg font-bold">
         {free.map((item) => <li class="flex items-center gap-3.5"><span class="grid size-8 shrink-0 place-items-center rounded-full bg-mint text-green"><Icon name="check" class="size-4.5" /></span>{item}</li>)}
