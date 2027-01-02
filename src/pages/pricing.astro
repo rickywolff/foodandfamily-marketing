@@ -2,18 +2,59 @@
 import Page from '../layouts/Page.astro'
 import Icon from '../components/Icon.astro'
 import Join from '../components/Join.astro'
-import { SITE, start } from '../lib/site'
-const free = [['Recipes', 'Save as many as you like, from links, photos or typed in.'], ['The meal plan', 'Plan every meal, who cooks it and when you eat leftovers.'], ['The shopping list', 'Everyone sees the same list on their own phone.'], ['Cooking mode', 'Cook one step at a time, with timers.'], ['Your whole household', 'Invite everyone at home. Children don’t need an account.'], ['Planning with Claude', 'Connect Claude to your household. It costs nothing extra.']]
-const description = 'Food & Family is free: recipes, meal plan, shared shopping list, cooking mode and everyone in your household. No card needed.'
+import Photo from '../components/Photo.astro'
+import { app, PLUS, start } from '../lib/site'
+const free = [
+  ['Save all your recipes', 'From a link, a photo, a video or typed in.'],
+  ['Plan every dinner yourself', 'Choose the dishes, who cooks and when you eat leftovers.'],
+  ['Share one shopping list', 'Everyone at home sees the same list on their own phone.'],
+  ['Cook one step at a time', 'With timers, as often as you like.'],
+  ['Plan with Claude', 'Connect Claude to your household. We charge nothing extra for it.'],
+]
+const plus = [
+  ['The app plans your week', 'Say which days are busy and what needs to be used up. You get a week from your own recipes, with the leftovers planned in.', 'Free: a preview of your week'],
+  ['Smart cooking for every meal', 'The steps in the easiest order, and what you can do while something is in the oven.', 'Free: twice a week'],
+]
+const week = [['Mon', 'chicken-tacos'], ['Tue', 'spaghetti-pomodoro'], ['Wed', 'lemon-salmon-traybake'], ['Thu', 'bibimbap'], ['Fri', 'pizza-margherita']] as const
+const questions = [
+  ['What happens after the first 30 days?', 'Nothing is charged, because we never asked for your card. You go on with the free version, and all your recipes, plans and shopping lists are still there. You can choose Plus whenever you like.'],
+  ['Who can use it at home?', `One plan covers your whole household, with up to ${PLUS.people} people who have their own account. Children without an account don't count.`],
+  ['Is the price the same everywhere?', `You pay in euros in countries that use the euro, and in dollars everywhere else: €${PLUS.year} or $${PLUS.year} a year, €${PLUS.month} or $${PLUS.month} a month. Taxes are included.`],
+  ['Can I cancel?', 'Yes, at any time in the app. Plus stays on until the end of the time you paid for.'],
+  ['What if I change my mind?', 'Within 14 days of buying Plus you get all your money back. Open Plus in the app and tap “Withdraw from this purchase”.'],
+  ['Does planning with Claude need Plus?', 'No. Claude can plan a week with you and save it in the app for free. Plus is for the planner and smart cooking inside Food & Family.'],
+]
+const description = `Recipes, meal plan, shared shopping list and cooking mode are free for your whole household. Plus plans the week for you, for €${PLUS.year} or $${PLUS.year} a year.`
 ---
-<Page title="Pricing: free for the whole household | Food & Family" description={description} from="pricing" crumbs={[{ name: 'Pricing', path: '/pricing' }]}
-  data={[{ '@type': 'SoftwareApplication', '@id': `${SITE}/#app`, name: 'Food & Family', applicationCategory: 'LifestyleApplication', operatingSystem: 'Web', url: `${SITE}/`, description, offers: { '@type': 'Offer', price: '0', priceCurrency: 'USD' } }]}>
-  <section class="wrap pb-14 pt-16 text-center md:pt-24">
-    <h1 class="display enter">Free for your whole household.</h1>
-    <p class="lead enter mx-auto mt-6 max-w-lg" style="--i:1">Plan, shop and cook together without paying. There are no ads, and you don't need a card.</p>
+<Page title="Pricing: free, or Plus for the whole household | Food & Family" description={description} from="pricing" crumbs={[{ name: 'Pricing', path: '/pricing' }]}
+  data={[app(description), { '@type': 'FAQPage', mainEntity: questions.map(([name, text]) => ({ '@type': 'Question', name, acceptedAnswer: { '@type': 'Answer', text } })) }]}>
+  <section class="wrap pb-12 pt-14 text-center md:pb-16 md:pt-20">
+    <h1 class="display enter mx-auto max-w-[17ch] !text-[clamp(2.7rem,6vw,5.5rem)]">Plan dinner for free, or let the app do it for you.</h1>
+    <p class="lead enter mx-auto mt-6 max-w-xl" style="--i:1">Try everything for {PLUS.freeDays} days with everyone at home. You don't need a card, and nothing starts by itself.</p>
     <a href={start('pricing')} class="btn enter mt-8" style="--i:2">Start free</a>
   </section>
-  <section class="wrap pb-6"><ul class="grid gap-x-12 rounded-[2.5rem] bg-white p-7 shadow-card md:grid-cols-2 md:p-14">{free.map(([name, text]) => <li class="flex gap-4 border-b border-line py-6 md:[&:nth-last-child(2)]:border-0 last:border-0"><span class="grid size-9 shrink-0 place-items-center rounded-full bg-mint text-green"><Icon name="check" /></span><span><span class="block text-2xl font-extrabold tracking-tight">{name}</span><span class="mt-1 block text-lg leading-relaxed text-soft">{text}</span></span></li>)}</ul></section>
-  <section class="wrap pb-24 md:pb-32"><div class="rounded-[2.5rem] bg-mint p-7 md:p-14"><h2 class="text-3xl md:text-4xl">A paid plan is coming later</h2><p class="lead mt-3 max-w-2xl">Some features cost us money each time you use them, such as letting the app put a whole week together. Everyone can use them now. Later there will be a paid plan, called Plus, for households that use them a lot. Everything in the list above stays free, and we'll tell you the price before anything changes.</p></div></section>
+
+  <section class="wrap grid gap-5 md:grid-cols-2 md:gap-6" aria-label="Free and Plus">
+    <article class="rounded-[2.5rem] bg-white p-7 shadow-card md:p-12">
+      <h2 class="text-3xl md:text-4xl">Free</h2>
+      <p class="mt-5 text-6xl font-extrabold tracking-tight md:text-7xl">€0</p>
+      <p class="mt-2 text-lg text-soft">You organize dinner yourself.</p>
+      <ul class="mt-8 grid gap-6">{free.map(([name, text]) => <li class="flex gap-4"><span class="grid size-8 shrink-0 place-items-center rounded-full bg-mint text-green"><Icon name="check" class="size-4.5" /></span><span><span class="block text-xl font-extrabold tracking-tight">{name}</span><span class="mt-0.5 block text-lg leading-snug text-soft">{text}</span></span></li>)}</ul>
+    </article>
+    <article class="flex flex-col rounded-[2.5rem] bg-green p-7 text-white md:p-12">
+      <h2 class="text-3xl md:text-4xl">Plus</h2>
+      <p class="mt-5 flex flex-wrap items-baseline gap-x-3"><span class="text-6xl font-extrabold tracking-tight md:text-7xl">€{PLUS.year}</span><span class="text-xl font-bold">a year</span></p>
+      <p class="mt-2 text-lg text-white/80">Or €{PLUS.month} a month. One price for everyone at home.</p>
+      <ul class="mt-8 grid grid-cols-5 gap-1.5 md:gap-2.5" aria-hidden="true">{week.map(([day, dish]) => <li class="text-center text-sm font-bold"><Photo name={dish} alt="" sizes="(min-width: 48rem) 6.5rem, 16vw" class="mb-2 aspect-[3/4] w-full rounded-2xl object-cover" />{day}</li>)}</ul>
+      <ul class="mt-8 grid gap-6">{plus.map(([name, text, without]) => <li class="flex gap-4"><span class="grid size-8 shrink-0 place-items-center rounded-full bg-leaf text-deep"><Icon name="check" class="size-4.5" /></span><span><span class="block text-xl font-extrabold tracking-tight">{name}</span><span class="mt-0.5 block text-lg leading-snug text-white/80">{text}</span><span class="mt-2.5 inline-block rounded-full bg-white/12 px-3.5 py-1.5 text-sm font-bold">{without}</span></span></li>)}</ul>
+      <p class="mt-8 border-t border-white/20 pt-6 text-lg font-semibold">Everything in Free is included too.</p>
+    </article>
+  </section>
+  <p class="wrap mt-6 text-center text-soft">Outside the euro countries you pay the same amount in dollars. Taxes are included.</p>
+
+  <section class="wrap py-20 md:py-32">
+    <h2 class="title">Questions about the price</h2>
+    <dl class="mt-10 grid gap-x-12 gap-y-10 md:grid-cols-2">{questions.map(([question, answer]) => <div><dt class="text-2xl font-extrabold tracking-tight">{question}</dt><dd class="mt-2 text-lg leading-relaxed text-soft">{answer}</dd></div>)}</dl>
+  </section>
   <Join photo="gnocchi-tomato-mozzarella" from="pricing-end" title="Start planning dinner for free." text="Add your first recipe and plan it for tonight." />
 </Page>

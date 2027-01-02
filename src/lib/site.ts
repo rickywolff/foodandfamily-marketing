@@ -9,6 +9,19 @@ export const ANALYTICS: string = import.meta.env.PUBLIC_ANALYTICS ?? 'G-TD50H5FZ
 /** Where every "Start free" button goes, with the page it was on. */
 export const start = (from: string) => `${APP}/signup?from=${from}`
 
+/** What Plus costs, in euros and in dollars, and what is free. The app has its own copy, in Stripe and in src/lib/billing/plans.ts. */
+export const PLUS = { year: '49', month: '5.99', freeDays: 30, people: 6 }
+/** The app and its prices, for search engines. */
+export const app = (description: string) => ({
+  '@type': 'SoftwareApplication', '@id': `${SITE}/#app`, name: 'Food & Family', applicationCategory: 'LifestyleApplication', operatingSystem: 'Web', url: `${SITE}/`, description, publisher: { '@id': `${SITE}/#maker` },
+  offers: [
+    { '@type': 'Offer', name: 'Free', price: '0', priceCurrency: 'USD' },
+    ...['USD', 'EUR'].flatMap((priceCurrency) => ([['Plus, per year', PLUS.year, 'P1Y'], ['Plus, per month', PLUS.month, 'P1M']] as const).map(([name, price, billingDuration]) => ({
+      '@type': 'Offer', name, price, priceCurrency, priceSpecification: { '@type': 'UnitPriceSpecification', price, priceCurrency, billingDuration, valueAddedTaxIncluded: true },
+    }))),
+  ],
+})
+
 export type Recipe = (typeof recipesJson)[number]
 export const recipes: Recipe[] = recipesJson
 export const recipe = (key: string): Recipe => {

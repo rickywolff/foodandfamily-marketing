@@ -6,7 +6,7 @@ export const CONTACT_EMAIL = 'ricky.wolff@vergio.ai'
 
 const EMAIL = `[${CONTACT_EMAIL}](mailto:${CONTACT_EMAIL})`
 const APP = '[app.foodandfamily.app](https://app.foodandfamily.app)'
-const UPDATED = 'December 31, 2026'
+const UPDATED = 'January 2, 2027'
 
 export interface TextPageCopy {
   title: string
@@ -18,7 +18,7 @@ export interface TextPageCopy {
 
 export const PRIVACY: TextPageCopy = {
   title: 'Privacy Policy',
-  updated: 'January 1, 2027',
+  updated: UPDATED,
   intro: `Food & Family is made by ${COMPANY} ("we"). We decide how your data is used and are responsible for it. This page says what we keep, why, who else handles it and what you can do about it. It covers the app at ${APP}, the same app from the App Store and Google Play, this website, and the connection with Claude and ChatGPT.`,
   sections: [
     {
@@ -44,7 +44,7 @@ export const PRIVACY: TextPageCopy = {
           'To give you the app: saving, planning, shopping, cooking and sharing with your household. We need this to keep our agreement with you.',
           'To warn you about allergies and leave out recipes that do not suit someone. We do this only because you chose to fill it in, and you can remove it at any time.',
           'To handle payments and keep the records the law asks for.',
-          'To show creators how many people they brought to the app. They see totals only, never who you are. This is our legitimate interest.',
+          'To show creators how many people they brought to the app and how many of them took Plus, and to work out what we pay those creators. They see totals only, never who you are. This is our legitimate interest.',
           'To keep the app safe, fix errors, prevent misuse and make the app better. This is our legitimate interest.',
           'To answer you when you contact us.',
           'To see how people use this website, with Google Analytics. We do this only if you accept cookies or choose only statistics, and you can change your mind at any time.',
@@ -80,10 +80,10 @@ export const PRIVACY: TextPageCopy = {
         [
           'Your household sees the recipes you share with it, the shared meal plan and shopping list, your name and photo, and your allergies and diet. Private recipes stay private.',
           'Anyone with a link you share can see that one recipe or template, until you stop sharing it.',
-          'Companies that work for us handle data only to provide their service: Supabase (database, sign-in and photo storage), Vercel (hosting and visitor statistics), OpenAI and Google (AI features), Resend (the email with your sign-in code) and Stripe (payments).',
+          'Companies that work for us handle data only to provide their service: Supabase (database, sign-in and photo storage), Vercel (hosting and visitor statistics), OpenAI and Google (AI features), Resend (the emails we send you) and Stripe (payments).',
           'Google also counts visits to this website with Google Analytics, but only if you accept cookies or choose only statistics. If you accept, Google can also use those visits for its advertising features.',
           'For ads, Google also decides for itself how it uses this data, under [its own privacy policy](https://policies.google.com/privacy).',
-          'Resend receives your email address only to send you that code. Google handles your sign-in if you choose Google, and Apple if you choose Apple. If you get the app from the App Store or Google Play, Apple or Google handles that download under its own privacy policy. The maker of your browser delivers timer alerts.',
+          'Resend receives your email address only to send you your sign-in code and messages about your plan. Google handles your sign-in if you choose Google, and Apple if you choose Apple. If you get the app from the App Store or Google Play, Apple or Google handles that download under its own privacy policy. The maker of your browser delivers timer alerts.',
           'Stripe may sell Plus to you in its own name. In that case, the checkout says so and Stripe is responsible for the payment data it collects.',
           'We share data with authorities only when the law requires it.',
         ],
@@ -190,17 +190,18 @@ export const TERMS: TextPageCopy = {
     {
       title: '6. Free and Plus',
       body: [
-        'Food & Family is free to use. Some smart features have a limit in the free version. Food & Family Plus is a paid plan without those limits, for you and everyone in your household. When Plus is for sale:',
+        'Food & Family is free to use. Some smart features have a limit in the free version, which [our pricing page](/pricing) explains. Food & Family Plus is a paid plan without those limits, for you and everyone in your household.',
         [
-          'Your first month includes everything, without a card, and does not turn into a paid plan by itself.',
+          'Your first 30 days include everything, without a card, and do not turn into a paid plan by themselves. If you choose Plus before they are over, you keep the days that are left.',
           'You see the price, and any tax, before you pay. You pay per month or per year.',
-          'Plus renews by itself at the end of each month or year, until you cancel.',
+          'Plus renews by itself at the end of each month or year, until you cancel. A discount for the first year counts once: after that you pay the normal price, which you see before you buy.',
           'You can cancel at any time in the app. Plus then stays on until the end of the time you paid for.',
           'If you delete your account, Plus stops right away.',
-          'We do not give money back for time you did not use, unless the law says we must.',
         ],
-        `If you live in the European Union or the United Kingdom, you can change your mind within 14 days of buying Plus. Email ${EMAIL}. If you asked us to start Plus right away, we may keep the part for the days you had it.`,
-        'Payments go through Stripe. If Stripe or an app store sells Plus to you in its own name, the checkout says so, and its terms apply to the payment as well.',
+        `You can change your mind within 14 days after the day you bought Plus, without giving a reason, and get back everything you paid. In the app, open Plus in your profile, tap "Withdraw from this purchase" and confirm. We email you that we received it. You can also email ${EMAIL}. Plus then stops right away, and we send the money back to the way you paid, within 14 days.`,
+        'After those 14 days, we do not give money back for time you did not use, unless the law or section 8 says we must.',
+        'We can change the price of Plus, for example when our costs change. If you already have Plus, we tell you by email at least 30 days before. The new price starts when your plan renews, never during a month or year you already paid for, and you can cancel before then.',
+        'Payments go through Stripe. If Stripe sells Plus to you in its own name, the checkout says so, and its terms apply to the payment as well.',
       ],
     },
     {
@@ -280,6 +281,10 @@ export const SUPPORT: TextPageCopy = {
     {
       title: 'Change or cancel Plus',
       body: ['If you pay for Plus, go to your profile, open Plus and tap Change or cancel. After cancelling, Plus stays on until the end of the time you paid for. For a question about a payment, email us.'],
+    },
+    {
+      title: 'Get my money back for Plus',
+      body: ['Within 14 days after the day you bought Plus, you get back everything you paid. Go to your profile, open Plus, tap "Withdraw from this purchase" and confirm. You get an email, and the money usually arrives in 5 to 10 days.'],
     },
     {
       title: 'Delete my account',
