@@ -6,7 +6,7 @@ export const CONTACT_EMAIL = 'ricky.wolff@vergio.ai'
 
 const EMAIL = `[${CONTACT_EMAIL}](mailto:${CONTACT_EMAIL})`
 const APP = '[app.foodandfamily.app](https://app.foodandfamily.app)'
-const UPDATED = 'December 31, 2026'
+const UPDATED = 'January 2, 2027'
 
 export interface TextPageCopy {
   title: string
@@ -18,7 +18,7 @@ export interface TextPageCopy {
 
 export const PRIVACY: TextPageCopy = {
   title: 'Privacy Policy',
-  updated: 'January 1, 2027',
+  updated: UPDATED,
   intro: `Food & Family is made by ${COMPANY} ("we"). We decide how your data is used and are responsible for it. This page says what we keep, why, who else handles it and what you can do about it. It covers the app at ${APP}, the same app from the App Store and Google Play, this website, and the connection with Claude and ChatGPT.`,
   sections: [
     {
