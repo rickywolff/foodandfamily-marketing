@@ -18,7 +18,7 @@ export interface TextPageCopy {
 
 export const PRIVACY: TextPageCopy = {
   title: 'Privacy Policy',
-  updated: 'January 1, 2027',
+  updated: 'January 2, 2027',
   intro: `Food & Family is made by ${COMPANY} ("we"). We decide how your data is used and are responsible for it. This page says what we keep, why, who else handles it and what you can do about it. It covers the app at ${APP}, the same app from the App Store and Google Play, this website, and the connection with Claude and ChatGPT.`,
   sections: [
     {
@@ -81,6 +81,7 @@ export const PRIVACY: TextPageCopy = {
           'Your household sees the recipes you share with it, the shared meal plan and shopping list, your name and photo, and your allergies and diet. Private recipes stay private.',
           'Anyone with a link you share can see that one recipe or template, until you stop sharing it.',
           'Companies that work for us handle data only to provide their service: Supabase (database, sign-in and photo storage), Vercel (hosting and visitor statistics), OpenAI and Google (AI features), Resend (the email with your sign-in code) and Stripe (payments).',
+          'ScrapeCreators helps us read a public TikTok or Instagram post when you import a recipe from it. It receives only the address of that post, not who you are.',
           'Google also counts visits to this website with Google Analytics, but only if you accept cookies or choose only statistics. If you accept, Google can also use those visits for its advertising features.',
           'For ads, Google also decides for itself how it uses this data, under [its own privacy policy](https://policies.google.com/privacy).',
           'Resend receives your email address only to send you that code. Google handles your sign-in if you choose Google, and Apple if you choose Apple. If you get the app from the App Store or Google Play, Apple or Google handles that download under its own privacy policy. The maker of your browser delivers timer alerts.',
