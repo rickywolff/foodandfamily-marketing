@@ -28,7 +28,7 @@ export const PRIVACY: TextPageCopy = {
           'Your account: your email address, your name and profile photo if you sign in with Google or Apple or add them yourself, and your language and settings.',
           'What you add: recipes, photos, notes, ratings, meal plans, templates, cooking days, what you cooked and shopping lists.',
           'What you eat, if you fill it in: allergies, diets and goals. This can say something about your health, so it is always optional.',
-          'Your household: who is in it, and the people you add who do not use the app, with a name, an age, their portion and what they do not eat.',
+          "Your household: who is in it, and the people you add who do not use the app, with a name, a child's date of birth, their portion and what they do not eat.",
           'Feedback you send us, with the kind of screen you sent it from.',
           'Your plan, if you buy Plus: what you bought, its status and its dates. We never see or keep your full card number.',
           'Technical data: IP address, type of device and browser, pages visited, speed, errors, and how often AI features are used.',
@@ -61,7 +61,7 @@ export const PRIVACY: TextPageCopy = {
           'OpenAI reads recipes you import from a link, photo or text, writes recipes you ask for, and works out tags, nutrition and cooking plans.',
           'Google Gemini reads YouTube videos you import and makes recipe photos.',
         ],
-        'They receive the recipe, photo, link or request itself. We do not send your name, email address, allergies, or the names and ages of people in your household along with it, so please leave personal details out of what you type or photograph.',
+        'They receive the recipe, photo, link or request itself. We do not send your name, email address, allergies, or the names, ages and dates of birth of people in your household along with it, so please leave personal details out of what you type or photograph.',
         'Under the terms we use, neither company trains its models on this content. They can keep it for a limited time to detect misuse: up to 30 days at OpenAI, and a limited period at Google.',
       ],
     },
@@ -123,7 +123,7 @@ export const PRIVACY: TextPageCopy = {
     {
       title: '9. Children',
       body: [
-        'You need to be 18 or older to have an account. An adult can add a child to the household with a name and an age, so that portions and cooking tips fit. A nickname works just as well. We use this only inside your household, never send it to AI companies or assistants, and you can remove it at any time.',
+        'You need to be 18 or older to have an account. An adult can add a child to the household with a name and a date of birth, so that portions and cooking tips fit. A nickname works just as well. We use this only inside your household, never send it to AI companies or assistants, and you can remove it at any time.',
       ],
     },
     {
